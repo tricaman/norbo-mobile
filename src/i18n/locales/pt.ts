@@ -190,6 +190,8 @@ const pt = {
     dataDeletion: "exclusão de dados e conta",
     support: "suporte",
     supportSubtitle: "envie-nos um email",
+    rateApp: "avaliar o norbo",
+    rateAppSubtitle: "deixe uma avaliação",
     report: "fazer um relato",
     reportSubtitle: "bugs, conteúdo, saúde do animal de estimação",
     appInfoIos: "norbo para ios",

@@ -3,6 +3,7 @@ import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SettingsCard, SettingsRow } from "@/components/ui/SettingsRow";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { legalUrl } from "@/constants/legal";
+import { openReviewListing, reviewListing } from "@/services/store-review";
 import Constants from "expo-constants";
 import { Linking, Platform, ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -30,6 +31,7 @@ export default function SettingsScreen() {
   const router = useRouter();
 
   const appVersion = Constants.expoConfig?.version ?? "1.0.0";
+  const reviewUrl = reviewListing();
   const platformName = Platform.OS === "ios" ? "ios" : "android";
 
   const handleSupport = async () => {
@@ -116,6 +118,14 @@ export default function SettingsScreen() {
             subtitle={t("settings.supportSubtitle")}
             onPress={() => void handleSupport()}
           />
+          {reviewUrl ? (
+            <SettingsRow
+              iconName="star"
+              label={t("settings.rateApp")}
+              subtitle={t("settings.rateAppSubtitle")}
+              onPress={() => void openReviewListing(reviewUrl)}
+            />
+          ) : null}
         </SettingsCard>
 
         <View style={styles.appInfo}>

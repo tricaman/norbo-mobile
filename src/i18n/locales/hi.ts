@@ -190,6 +190,8 @@ const hi = {
     dataDeletion: "डेटा और खाता हटाना",
     support: "सहायता",
     supportSubtitle: "हमें ईमेल लिखें",
+    rateApp: "norbo को रेट करें",
+    rateAppSubtitle: "रेटिंग दें",
     report: "रिपोर्ट करें",
     reportSubtitle: "बग, सामग्री, पालतू स्वास्थ्य",
     appInfoIos: "iOS के लिए norbo",

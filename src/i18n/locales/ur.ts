@@ -190,6 +190,8 @@ const ur = {
     dataDeletion: "ڈیٹا اور اکاؤنٹ حذف کرنا",
     support: "سپورٹ",
     supportSubtitle: "ہمیں ای میل کریں",
+    rateApp: "norbo کو ریٹ کریں",
+    rateAppSubtitle: "ریٹنگ دیں",
     report: "رپورٹ کریں",
     reportSubtitle: "بگ، مواد، پالتو جانور کی صحت",
     appInfoIos: "iOS کے لیے norbo",

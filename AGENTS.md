@@ -396,6 +396,109 @@ API — so there the CTA opens the App Store page.
 - **Local testing**: `EXPO_PUBLIC_APP_UPDATE_DEV_LEVEL=available|required` in
   `.env` forces the level and simulates the download (no store involved).
 
+## IN-APP REVIEW
+
+Native review prompt via `expo-store-review`, which fronts SKStoreReviewController
+on iOS and Play In-App Review on Android. Ported from dit-mobile, except for the
+trigger moment and the settings row (both below). Decision record:
+`docs/adr/001-*`.
+
+- `src/utils/review-prompt.ts` holds the decisions and imports NOTHING from
+  react-native or expo, so `node --test` can load it: `decideAutomaticPrompt`
+  (`start-clock` / `wait` / `ask`) and `reviewListingUrl` (what the settings row
+  opens, if anything). `src/services/store-review.ts` owns the native calls, the
+  moment and the timestamp.
+- It fires on a MOMENT, never on launch: `onCareTaskCompleted()`, called by
+  `useCompleteReminder` (`src/hooks/useReminders.ts`) and `useCompletePetEvent`
+  (`src/hooks/usePetEvents.ts`). Every in-app "complete" goes through those two
+  hooks: a new "done" button uses them instead of calling
+  `remindersApi.complete` / `petEventsApi.complete` itself, or it never prompts.
+  The "done" action of a reminder push calls the API directly and must stay
+  out: it can run in the background.
+- Only a completion while `AppState.currentState === "active"` counts: the
+  request can resolve after the user left, and an ask armed then would never
+  see a "background" event, so it would fire on the next open.
+- The decision is taken when the task completes. `start-clock` stores `now` and
+  asks nothing: both the first completed task (no timestamp yet) and a
+  timestamp in the future (clock moved backwards, restored backup) restart the
+  clock, so the first sheet lands at a completion 7 days later or more, never on
+  day one. `wait` does nothing. Only `ask` arms the sheet,
+  `REVIEW_MOMENT_DELAY_MS` (3s) later.
+- One armed ask at a time. An AppState listener DROPS it when the app goes to
+  `background`: Android pauses JS timers there and fires the overdue one on
+  resume, after `AppState.currentState` already reads "active". `inactive` keeps
+  it (transient on iOS). At fire time the decision and the foreground state are
+  checked again.
+- The throttle timestamp lives in MMKV (`createMMKV({ id: "norbo-review" })`).
+  The automatic ask spends the slot BEFORE `requestReview()` and refunds it only
+  on a rejection (Android: Play's flow failed; iOS: no foreground scene), i.e.
+  when nothing was shown. Spending first is what stops a completion during
+  Play's flow from arming a second one, and a flow that never settles from
+  blocking anything: there is no in-flight flag to get stuck.
+- The automatic prompt is native-sheet-only (`isAvailableAsync()`, false on
+  TestFlight) and never falls back to the store listing: throwing the user out
+  to the store unasked is worse than skipping the run.
+- The "rate norbo" settings row NEVER calls `requestReview()`. Both stores cap
+  the sheet (iOS 3 a year, Play an undisclosed quota) and then show nothing, so
+  a tap would look broken; Apple and Google both say to link to the listing
+  instead. It opens `fallbackStoreUrl()`, built from `extra.appStoreId` /
+  `extra.androidPackageId` (the update gate falls back to the same helper),
+  with `action=write-review` appended on iOS after any query the url already
+  has. It restarts the weekly clock BEFORE opening: iOS can suspend norbo during
+  the hand-off. `ios.appStoreUrl` / `android.playStoreUrl` stay unset, so
+  `StoreReview.storeUrl()` and `hasAction()` are never used.
+- The row shows only in PRODUCTION builds (`extra.appVariant === "production"`):
+  the store ids point at the production app in every variant, so a UAT or dev
+  build would send testers to review the public listing.
+- iOS shows the sheet freely in debug builds (simulator or Xcode install,
+  submit disabled), never on TestFlight, and caps it at 3 per user per year in
+  production. Android shows it only for an app installed from Play (an
+  internal-testing track works) and usually no-ops on a sideloaded APK. Absence
+  of a sheet is not evidence of a bug.
+- Library edge on Android: `expo-store-review` reads the current activity
+  inside Play's task listener, after `requestReviewFlow` returns. If the
+  activity was destroyed in those seconds (the user left and the system
+  reclaimed it, or "Don't keep activities"), it throws outside the promise and
+  the app crashes. The foreground check right before the call narrows the
+  window; JS cannot close it.
+- Loading is not fail-open: the static import runs `requireNativeModule`, which
+  throws on a binary built before the dependency, so an existing dev client
+  crashes on launch. Rebuild after pulling. Store builds always carry the module
+  (no OTA).
+
+## TESTS
+
+`pnpm test` runs Node's built-in runner over `src/**/*.test.ts`
+(`node --test`), with no jest, no vitest and no babel: Node strips the types
+itself, which needs Node 22.18+ (`engines`; `.nvmrc` pins 24). A test file
+that does not match the pattern (a `.test.mts`, a typo) is silently skipped:
+the runner reports `tests 0` and still exits 0, so check the count.
+
+Only dependency-free modules are testable this way, which is the point: pure
+decision logic goes in `src/utils/` and the react-native glue stays in
+`src/services/`. A test imports its subject with the explicit `.ts` extension
+(`./review-prompt.ts`) because Node's ESM resolver wants a real filename.
+
+`pnpm typecheck` runs two TypeScript programs, tests first:
+
+- `tsconfig.test.json`: the test files and everything they import, with
+  `types: ["node"]`, `allowImportingTsExtensions`, `erasableSyntaxOnly` and
+  `verbatimModuleSyntax`, so tsc rejects what Node's strip-only loader rejects:
+  an `enum`, a namespace, a parameter property, a type imported without
+  `import type`, or a tested module importing a file that has one (the enums in
+  `src/types/`). It must stay at 0 errors.
+- `tsconfig.json` (the app): `types: []` keeps `@types/node` out, so Node-only
+  APIs (`Buffer`, `__dirname`, `node:fs`) fail to typecheck in app code as they
+  would fail on Hermes, and `setTimeout` keeps returning a number. Test files
+  are excluded. `@types/node` is pinned to the 24 line, the runtime's.
+
+The app program currently reports 10 PRE-EXISTING errors (`useForm`,
+`useExpenseNudge`, the pet event forms, the weights screen, `Toast`,
+`onboarding/terms`), given the gitignored `.expo/types/router.d.ts` that
+`expo start` writes for typed routes. Without it (a fresh clone), `useSegments()`
+falls back to `[string]` and tsc adds 4 TS2493 in `src/app/_layout.tsx`: 14.
+That is the baseline: a clean run is 10 (or 14), not 0.
+
 ## BADGES / GAMIFICATION
 
 Entry point: profile tab → `/badges` (`src/app/badges/index.tsx`, registered in

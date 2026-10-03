@@ -2,11 +2,9 @@ import { NorboPressable } from "@/components/CustomPressable";
 import { CATEGORY_META } from "@/components/pets/wizard/category-meta";
 import { PetCategoryIcon } from "@/components/pets/wizard/PetCategoryIcon";
 import { IconSymbol } from "@/components/ui/IconSymbol";
-import { useMutation } from "@/hooks/useMutation";
-import { remindersApi } from "@/services/reminders.api";
+import { useCompleteReminder } from "@/hooks/useReminders";
 import { ReminderSubjectType, type Reminder } from "@/types/reminder.types";
 import type { Pet } from "@/types/pet.types";
-import { useQueryClient } from "@tanstack/react-query";
 import { format, isPast, isToday, isTomorrow, parseISO } from "date-fns";
 import { enUS, it as itLocale } from "date-fns/locale";
 import { Image } from "expo-image";
@@ -52,22 +50,12 @@ export function HomeReminderRow({
 }: HomeReminderRowProps) {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
-  const queryClient = useQueryClient();
   const dateLocale = i18n.language.startsWith("it") ? itLocale : enUS;
 
   const due = parseISO(reminder.dueAt);
   const overdue = isPast(due) && !isToday(due);
 
-  const { mutate: complete, isPending } = useMutation({
-    mutationFn: () => remindersApi.complete(reminder.id),
-    showErrorToast: true,
-    triggerHaptics: true,
-    // The bare prefix covers the home section, /reminders and the pet-detail
-    // "next reminder" tile in one go.
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["reminders"] });
-    },
-  });
+  const { mutate: complete, isPending } = useCompleteReminder();
 
   const dayLabel = isToday(due)
     ? t("petDetail.timeline.pillToday")
@@ -144,7 +132,7 @@ export function HomeReminderRow({
       <NorboPressable
         scale="row"
         haptic="medium"
-        onPress={() => complete()}
+        onPress={() => complete(reminder.id)}
         disabled={isPending}
         style={[
           styles.completeBtn,

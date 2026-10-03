@@ -189,6 +189,8 @@ const zh = {
     dataDeletion: "删除数据和账号",
     support: "支持",
     supportSubtitle: "给我们发邮件",
+    rateApp: "为 norbo 评分",
+    rateAppSubtitle: "留下评分",
     report: "提交报告",
     reportSubtitle: "错误、内容、宠物健康",
     appInfoIos: "iOS 版 norbo",

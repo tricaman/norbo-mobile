@@ -1047,6 +1047,8 @@ const it = {
     dataDeletion: "eliminazione dati e account",
     support: "supporto",
     supportSubtitle: "scrivici una mail",
+    rateApp: "valuta norbo",
+    rateAppSubtitle: "lascia una valutazione",
     report: "fai una segnalazione",
     reportSubtitle: "bug, contenuti, salute pet",
     appInfoIos: "norbo per ios",

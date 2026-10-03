@@ -190,6 +190,8 @@ const ro = {
     dataDeletion: "ștergerea datelor și a contului",
     support: "suport",
     supportSubtitle: "scrie-ne un email",
+    rateApp: "evaluează norbo",
+    rateAppSubtitle: "lasă o evaluare",
     report: "faceti o raportare",
     reportSubtitle: "erori, continut, sanatate animale de companie",
     appInfoIos: "norbo pentru ios",

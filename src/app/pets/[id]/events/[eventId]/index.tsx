@@ -6,6 +6,7 @@ import { Screen } from "@/components/ui/Screen";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useMutation } from "@/hooks/useMutation";
+import { useCompletePetEvent } from "@/hooks/usePetEvents";
 import { petEventsApi } from "@/services/pet-events.api";
 import type { PetEvent } from "@/types/pet-event.types";
 import { PetEventStatus } from "@/types/pet-event.types";
@@ -47,17 +48,8 @@ function EventDetail({ petId, event }: { petId: string; event: PetEvent }) {
 
   const isScheduled = event.status === PetEventStatus.SCHEDULED;
 
-  const { mutate: completeMutation } = useMutation({
-    mutationFn: () => petEventsApi.complete(petId, event.id),
-    showSuccessToast: true,
-    successMessage: t("petDetail.timeline.completeSuccess"),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["pet-events", petId] });
-      void queryClient.invalidateQueries({
-        queryKey: ["pet-events", petId, event.id],
-      });
-      router.back();
-    },
+  const { mutate: completeMutation } = useCompletePetEvent(petId, {
+    onSuccess: () => router.back(),
   });
 
   const { mutate: deleteMutation } = useMutation({
@@ -189,7 +181,7 @@ function EventDetail({ petId, event }: { petId: string; event: PetEvent }) {
                 { backgroundColor: theme.colors.primary },
               ]}
               haptic="medium"
-              onPress={() => completeMutation()}
+              onPress={() => completeMutation(event.id)}
             >
               <IconSymbol
                 name="checkmark.circle.fill"

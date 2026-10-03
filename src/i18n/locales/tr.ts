@@ -190,6 +190,8 @@ const tr = {
     dataDeletion: "veri ve hesap silme",
     support: "destek",
     supportSubtitle: "bize e-posta yaz",
+    rateApp: "norbo'yu değerlendir",
+    rateAppSubtitle: "puan ver",
     report: "rapor yap",
     reportSubtitle: "hatalar, içerik, evcil hayvan sağlığı",
     appInfoIos: "ios için norbo",

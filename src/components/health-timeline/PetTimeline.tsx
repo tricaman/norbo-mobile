@@ -3,6 +3,7 @@ import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useMutation } from "@/hooks/useMutation";
+import { useCompletePetEvent } from "@/hooks/usePetEvents";
 import { petEventsApi } from "@/services/pet-events.api";
 import type { PetEvent, PetEventTimeline } from "@/types/pet-event.types";
 import { PetEventStatus } from "@/types/pet-event.types";
@@ -67,14 +68,7 @@ export function PetTimeline({
     getNextPageParam: (last: PetEventTimeline) => last.nextCursor ?? undefined,
   });
 
-  const { mutate: completeMutation } = useMutation({
-    mutationFn: (eventId: string) => petEventsApi.complete(petId, eventId),
-    showSuccessToast: true,
-    successMessage: t("petDetail.timeline.completeSuccess"),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["pet-events", petId] });
-    },
-  });
+  const { mutate: completeMutation } = useCompletePetEvent(petId);
 
   const { mutate: cancelMutation } = useMutation({
     mutationFn: (eventId: string) => petEventsApi.cancel(petId, eventId),

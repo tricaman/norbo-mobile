@@ -190,6 +190,8 @@ const bn = {
     dataDeletion: "ডেটা ও অ্যাকাউন্ট মুছে ফেলা",
     support: "সহায়তা",
     supportSubtitle: "আমাদের ইমেইল করুন",
+    rateApp: "norbo রেট করুন",
+    rateAppSubtitle: "রেটিং দিন",
     report: "রিপোর্ট করুন",
     reportSubtitle: "বাগ, বিষয়বস্তু, পোষা প্রাণী স্বাস্থ্য",
     appInfoIos: "iOS এর জন্য norbo",

@@ -189,6 +189,8 @@ const ru = {
     dataDeletion: "удаление данных и аккаунта",
     support: "поддержка",
     supportSubtitle: "напиши нам письмо",
+    rateApp: "оценить norbo",
+    rateAppSubtitle: "оставить оценку",
     report: "сделать отчет",
     reportSubtitle: "ошибки, контент, здоровье питомца",
     appInfoIos: "norbo для ios",

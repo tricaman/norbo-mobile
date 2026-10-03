@@ -6,6 +6,7 @@ import { Screen } from "@/components/ui/Screen";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useMutation } from "@/hooks/useMutation";
+import { useCompleteReminder } from "@/hooks/useReminders";
 import { remindersApi } from "@/services/reminders.api";
 import type { Reminder } from "@/types/reminder.types";
 import { ReminderStatus } from "@/types/reminder.types";
@@ -52,18 +53,11 @@ function ReminderDetail({
     reminder.status === ReminderStatus.PENDING ||
     reminder.status === ReminderStatus.SNOOZED;
 
-  const { mutate: completeMutation, isPending: isCompleting } = useMutation({
-    mutationFn: () => remindersApi.complete(reminder.id),
-    showSuccessToast: true,
-    successMessage: t("reminders.toast.done"),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["reminders"] });
-      void queryClient.invalidateQueries({
-        queryKey: ["reminders", "detail", reminder.id],
-      });
-      router.back();
-    },
-  });
+  const { mutate: completeMutation, isPending: isCompleting } =
+    useCompleteReminder({
+      showSuccessToast: true,
+      onSuccess: () => router.back(),
+    });
 
   const { mutate: snoozeMutation, isPending: isSnoozing } = useMutation({
     mutationFn: (until: string) => remindersApi.snooze(reminder.id, until),
@@ -354,7 +348,7 @@ function ReminderDetail({
               haptic="success"
               disabled={isWorking}
               onPress={() => {
-                completeMutation();
+                completeMutation(reminder.id);
               }}
             >
               <IconSymbol

@@ -190,6 +190,8 @@ const id = {
     dataDeletion: "penghapusan data dan akun",
     support: "dukungan",
     supportSubtitle: "kirim email kepada kami",
+    rateApp: "beri rating norbo",
+    rateAppSubtitle: "beri penilaian",
     report: "buat laporan",
     reportSubtitle: "bug, konten, kesehatan hewan peliharaan",
     appInfoIos: "norbo untuk ios",

@@ -1019,6 +1019,8 @@ const en = {
     dataDeletion: "data & account deletion",
     support: "support",
     supportSubtitle: "drop us an email",
+    rateApp: "rate norbo",
+    rateAppSubtitle: "leave a rating",
     report: "make a report",
     reportSubtitle: "bugs, content, pet health",
     appInfoIos: "norbo for ios",

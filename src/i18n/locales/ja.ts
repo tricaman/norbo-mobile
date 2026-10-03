@@ -189,6 +189,8 @@ const ja = {
     dataDeletion: "データとアカウントの削除",
     support: "サポート",
     supportSubtitle: "メールでお問い合わせ",
+    rateApp: "norbo を評価",
+    rateAppSubtitle: "評価を送る",
     report: "報告する",
     reportSubtitle: "バグ、コンテンツ、ペットの健康",
     appInfoIos: "iOS 用 norbo",

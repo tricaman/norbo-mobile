@@ -4,6 +4,7 @@ import { ReminderItem } from "@/components/reminders/ReminderItem";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useMutation } from "@/hooks/useMutation";
+import { useCompleteReminder } from "@/hooks/useReminders";
 import { remindersApi } from "@/services/reminders.api";
 import type {
   Reminder,
@@ -151,13 +152,8 @@ export function RemindersList(): React.JSX.Element {
     );
   }, [query.data]);
 
-  const { mutate: doneMutation } = useMutation({
-    mutationFn: (id: string) => remindersApi.complete(id),
+  const { mutate: doneMutation } = useCompleteReminder({
     showSuccessToast: true,
-    successMessage: t("reminders.toast.done"),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["reminders"] });
-    },
   });
 
   const { mutate: snoozeMutation } = useMutation({

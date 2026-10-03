@@ -32,7 +32,7 @@ Two people. One signal. A dit (ping sent) or a dah (ping acknowledged). Nothing 
 ### Node / package manager
 
 ```bash
-node --version   # 20+
+node --version   # 22.18+ (pnpm test strips TypeScript natively; .nvmrc pins 24)
 pnpm --version   # 9+
 ```
 

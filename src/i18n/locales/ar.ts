@@ -189,6 +189,8 @@ const ar = {
     dataDeletion: "حذف البيانات والحساب",
     support: "الدعم",
     supportSubtitle: "أرسل لنا بريداً إلكترونياً",
+    rateApp: "قيّم norbo",
+    rateAppSubtitle: "اترك تقييمًا",
     report: "تقديم بلاغ",
     reportSubtitle: "الأخطاء والمحتوى وصحة الحيوان الأليف",
     appInfoIos: "norbo لـ iOS",

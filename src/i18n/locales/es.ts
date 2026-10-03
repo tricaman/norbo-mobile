@@ -190,6 +190,8 @@ const es = {
     dataDeletion: "eliminación de datos y cuenta",
     support: "soporte",
     supportSubtitle: "escríbenos un correo",
+    rateApp: "valora norbo",
+    rateAppSubtitle: "deja una valoración",
     report: "hacer un informe",
     reportSubtitle: "errores, contenido, salud de mascotas",
     appInfoIos: "norbo para ios",
