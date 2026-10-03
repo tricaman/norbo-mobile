@@ -1,5 +1,6 @@
 Novità di questa versione:
 
+• Novità: valuta norbo dalle impostazioni e lascia una recensione direttamente sullo store.
 • Nuova grafica della tab Servizi: gli strumenti in evidenza e premium si riconoscono a colpo d'occhio.
 • Etichette e colori più coerenti in tutta la lista dei servizi.
 • Piccoli ritocchi visivi nelle schede dei luoghi.

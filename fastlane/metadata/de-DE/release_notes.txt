@@ -1,5 +1,6 @@
 Neu in dieser Version:
 
+• Neu: Bewerte norbo in den Einstellungen und schreib direkt im Store eine Rezension.
 • Neues Design im Service-Tab: hervorgehobene und Premium-Tools erkennst du jetzt auf einen Blick.
 • Einheitlichere Bezeichnungen und Farben in der gesamten Liste.
 • Kleine optische Verbesserungen in den Orte-Karten.

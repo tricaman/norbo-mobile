@@ -1,5 +1,6 @@
 Noutăți în această versiune:
 
+• Nou: evaluează norbo din Setări și lasă o recenzie direct în magazin.
 • Aspect nou pentru tabul Servicii: instrumentele recomandate și premium se recunosc dintr-o privire.
 • Etichete și culori mai consecvente în toată lista de servicii.
 • Mici retușuri vizuale în fișele locurilor.

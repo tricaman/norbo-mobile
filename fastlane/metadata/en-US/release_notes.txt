@@ -1,5 +1,6 @@
 What's new in this version:
 
+• New: rate norbo from Settings and leave a review straight on the store.
 • Fresh look for the Services tab: featured and premium tools are now easy to spot at a glance.
 • More consistent labels and colours across the whole services list.
 • Small visual refinements in the places sheets.

@@ -1,5 +1,6 @@
 Novedades de esta versión:
 
+• Novedad: valora norbo desde Ajustes y deja tu reseña directamente en la tienda.
 • Nuevo aspecto de la pestaña Servicios: las herramientas destacadas y premium se reconocen de un vistazo.
 • Etiquetas y colores más coherentes en toda la lista de servicios.
 • Pequeños retoques visuales en las fichas de lugares.

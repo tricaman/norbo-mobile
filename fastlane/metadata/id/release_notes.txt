@@ -1,5 +1,6 @@
 Yang baru di versi ini:
 
+• Baru: beri rating norbo dari Pengaturan dan tulis ulasan langsung di store.
 • Tampilan baru tab Layanan: alat unggulan dan premium kini langsung terlihat.
 • Label dan warna lebih konsisten di seluruh daftar layanan.
 • Sentuhan visual kecil pada kartu tempat.

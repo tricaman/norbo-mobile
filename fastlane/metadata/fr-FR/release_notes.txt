@@ -1,5 +1,6 @@
 Nouveautés de cette version :
 
+• Nouveau : notez norbo depuis les Paramètres et laissez un avis directement sur le store.
 • Nouveau design de l'onglet Services : les outils en vedette et premium se repèrent d'un coup d'œil.
 • Libellés et couleurs plus cohérents dans toute la liste.
 • Petites retouches visuelles dans les fiches des lieux.
