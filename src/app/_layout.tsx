@@ -1,5 +1,6 @@
 import { UpdateGate } from "@/components/app/UpdateGate";
 import { ToastProvider } from "@/components/ui/ToastProvider";
+import { useSeasonSync } from "@/hooks/useSeason";
 import "@/i18n/i18n";
 import {
   handleInitialNotification,
@@ -214,6 +215,7 @@ export default function RootLayout() {
 }
 
 function AppInner() {
+  useSeasonSync();
   const { theme } = useUnistyles();
 
   return (

@@ -1675,6 +1675,10 @@ const fr = {
     empty: "aucune invitation pour le moment",
     emptySubtitle: "le premier ami que vous invitez apparaîtra ici",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "fermer le message de vœux",
+  },
 } as const;
 
 export default fr;

@@ -1,4 +1,5 @@
 import { NorboPressable } from "@/components/CustomPressable";
+import { SeasonParticles } from "@/components/season";
 import { PetCategoryIcon } from "@/components/pets/wizard/PetCategoryIcon";
 import { CATEGORY_META } from "@/components/pets/wizard/category-meta";
 import { Dropdown } from "@/components/ui/Dropdown";
@@ -399,6 +400,9 @@ function PetDetailContent({ pet, petId }: { pet: Pet; petId: string }) {
               />
             </Animated.View>
           )}
+
+          {/* Under the scrim, name and buttons; the grief rule is checked inside. */}
+          <SeasonParticles field="hero" pet={pet} />
 
           <NorboPressable
             style={[styles.heroBtn, { top: insets.top + 10, left: 16 }]}

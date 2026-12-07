@@ -1650,6 +1650,10 @@ const es = {
     empty: "aún no hay invitaciones",
     emptySubtitle: "el primer amigo que invites aparecerá aquí",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "cerrar felicitación",
+  },
 } as const;
 
 export default es;

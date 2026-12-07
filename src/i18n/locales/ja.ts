@@ -1623,6 +1623,10 @@ const ja = {
     empty: "招待はまだありません",
     emptySubtitle: "最初に招待した友達がここに表示されます",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "あいさつを閉じる",
+  },
 } as const;
 
 export default ja;

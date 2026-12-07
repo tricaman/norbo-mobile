@@ -1,5 +1,6 @@
 import { UpdateHeaderButton } from "@/components/app/UpdateHeaderButton";
 import { NorboPressable } from "@/components/CustomPressable";
+import { SeasonEmblem } from "@/components/season";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { remindersApi } from "@/services/reminders.api";
@@ -57,6 +58,7 @@ export function HomeGreeting({ onPressAdd }: HomeGreetingProps) {
     <PageTitle
       title={greeting}
       subtitle={subtitle}
+      titleAccessory={<SeasonEmblem size={22} />}
       right={
         // The home tab renders its own header, so the update icon (silent
         // unless an update is available — see `UpdateGate`) is mounted here

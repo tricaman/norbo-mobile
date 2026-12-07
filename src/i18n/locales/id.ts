@@ -1636,6 +1636,10 @@ const id = {
     empty: "belum ada undangan",
     emptySubtitle: "teman pertama yang kamu undang akan muncul di sini",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "tutup ucapan",
+  },
 } as const;
 
 export default id;

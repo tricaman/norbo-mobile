@@ -1641,6 +1641,10 @@ const pt = {
     empty: "nenhum convite ainda",
     emptySubtitle: "o primeiro amigo que você convidar aparecerá aqui",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "fechar a mensagem de boas-festas",
+  },
 } as const;
 
 export default pt;

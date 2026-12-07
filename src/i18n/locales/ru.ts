@@ -1638,6 +1638,10 @@ const ru = {
     empty: "приглашений пока нет",
     emptySubtitle: "первый приглашённый друг появится здесь",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "закрыть поздравление",
+  },
 } as const;
 
 export default ru;

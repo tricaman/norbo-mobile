@@ -7,6 +7,11 @@ interface ScreenProps {
   children: React.ReactNode;
   edges?: ReadonlyArray<Edge>;
   style?: StyleProp<ViewStyle>;
+  /**
+   * Layers behind the content, edge to edge and under the status bar: the
+   * season's particle band.
+   */
+  background?: React.ReactNode;
 }
 
 /**
@@ -21,9 +26,10 @@ interface ScreenProps {
  * background color set on it would never update at runtime. The inner
  * SafeAreaView stays transparent and only applies the safe-area insets.
  */
-export function Screen({ children, edges, style }: ScreenProps) {
+export function Screen({ children, edges, style, background }: ScreenProps) {
   return (
     <View style={styles.outer}>
+      {background}
       <SafeAreaView style={[styles.safe, style]} edges={edges}>
         {children}
       </SafeAreaView>

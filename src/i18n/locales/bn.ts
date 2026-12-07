@@ -1625,6 +1625,10 @@ const bn = {
     emptySubtitle:
       "আপনি প্রথম যে বন্ধুকে আমন্ত্রণ জানাবেন তিনি এখানে দেখা যাবে",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "শুভেচ্ছা বার্তা বন্ধ করুন",
+  },
 } as const;
 
 export default bn;

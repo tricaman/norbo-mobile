@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/Card";
 import { PetCategoryIcon } from "@/components/pets/wizard/PetCategoryIcon";
+import { PetSeasonBadge } from "@/components/season";
 import { CATEGORY_META } from "@/components/pets/wizard/category-meta";
 import type { Pet } from "@/types/pet.types";
 import { formatPetAge } from "@/utils/age";
@@ -67,6 +68,8 @@ export function PetCard({ pet, onPress, style }: PetCardProps) {
             <Text style={styles.ageBadgeText}>{age}</Text>
           </View>
         ) : null}
+
+        <PetSeasonBadge pet={pet} />
       </View>
 
       {/* ── Info area ───────────────────────────── */}

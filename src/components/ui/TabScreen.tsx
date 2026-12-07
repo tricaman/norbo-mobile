@@ -1,3 +1,4 @@
+import { SeasonParticles } from "@/components/season";
 import { Screen } from "@/components/ui/Screen";
 import { TabHeader } from "@/components/ui/TabHeader";
 import { springs } from "@/hooks/useSpring";
@@ -61,7 +62,11 @@ export function TabScreen({
   }));
 
   return (
-    <Screen edges={edges} style={style}>
+    <Screen
+      edges={edges}
+      style={style}
+      background={<SeasonParticles field="band" />}
+    >
       {title && <TabHeader title={title} right={right} />}
       <Animated.View style={animStyle}>{children}</Animated.View>
     </Screen>

@@ -1640,6 +1640,10 @@ const it = {
     changePhoto: "cambia foto",
     removePhoto: "rimuovi foto",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "chiudi gli auguri",
+  },
 } as const;
 
 export default it;

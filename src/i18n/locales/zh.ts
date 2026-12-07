@@ -1580,6 +1580,10 @@ const zh = {
     empty: "暂无邀请",
     emptySubtitle: "你邀请的第一位好友会显示在这里",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "关闭问候",
+  },
 } as const;
 
 export default zh;

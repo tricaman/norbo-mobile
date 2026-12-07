@@ -1639,6 +1639,10 @@ const tr = {
     empty: "henüz davet yok",
     emptySubtitle: "davet ettiğin ilk arkadaş burada görünecek",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "kutlama mesajını kapat",
+  },
 } as const;
 
 export default tr;

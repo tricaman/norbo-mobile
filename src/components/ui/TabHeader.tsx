@@ -1,4 +1,5 @@
 import { UpdateHeaderButton } from "@/components/app/UpdateHeaderButton";
+import { SeasonEmblem } from "@/components/season";
 import React from "react";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -20,7 +21,10 @@ interface TabHeaderProps {
 export function TabHeader({ title, right }: TabHeaderProps) {
   return (
     <View style={styles.header}>
-      <Text style={styles.title}>{title}</Text>
+      <View style={styles.titleRow}>
+        <Text style={styles.title}>{title}</Text>
+        <SeasonEmblem size={22} />
+      </View>
       <View style={styles.actions}>
         <UpdateHeaderButton />
         {right}
@@ -37,6 +41,11 @@ const styles = StyleSheet.create((theme) => ({
     paddingHorizontal: theme.spacing["3xl"],
     paddingTop: theme.spacing.xl,
     paddingBottom: theme.spacing.lg,
+  },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.spacing.sm,
   },
   actions: {
     flexDirection: "row",

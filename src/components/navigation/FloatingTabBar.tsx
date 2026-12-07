@@ -1,3 +1,4 @@
+import { TabBarOrnament } from "@/components/season";
 import { setTabDirection } from "@/utils/tabDirection";
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import React, { useState } from "react";
@@ -42,6 +43,7 @@ export function FloatingTabBar({
           </Svg>
         </View>
       )}
+      <TabBarOrnament centerGap={CUTOUT_RADIUS + 4} />
       <View style={styles.tabRow}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];

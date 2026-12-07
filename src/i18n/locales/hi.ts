@@ -1631,6 +1631,10 @@ const hi = {
     empty: "अभी तक कोई आमंत्रण नहीं",
     emptySubtitle: "आपके द्वारा आमंत्रित पहला मित्र यहाँ दिखाई देगा",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "शुभकामना संदेश बंद करें",
+  },
 } as const;
 
 export default hi;

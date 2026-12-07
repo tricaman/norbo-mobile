@@ -1646,6 +1646,10 @@ const ro = {
     empty: "nicio invitație încă",
     emptySubtitle: "primul prieten pe care îl inviți va apărea aici",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "închide felicitarea",
+  },
 } as const;
 
 export default ro;

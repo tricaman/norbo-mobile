@@ -1603,6 +1603,10 @@ const ar = {
     empty: "لا توجد دعوات بعد",
     emptySubtitle: "سيظهر أول صديق تدعوه هنا",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "إغلاق التهنئة",
+  },
 } as const;
 
 export default ar;

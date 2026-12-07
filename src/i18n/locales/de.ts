@@ -1654,6 +1654,10 @@ const de = {
     empty: "noch keine Einladungen",
     emptySubtitle: "Der erste Freund, den du einlädst, wird hier angezeigt",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "grußkarte schließen",
+  },
 } as const;
 
 export default de;

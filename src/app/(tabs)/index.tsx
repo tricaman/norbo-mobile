@@ -1,6 +1,7 @@
 import { NorboPressable } from "@/components/CustomPressable";
 import { HomeGreeting } from "@/components/home/HomeGreeting";
 import { HomeRemindersSection } from "@/components/home/HomeRemindersSection";
+import { SeasonGreeting, SeasonParticles } from "@/components/season";
 import { PetCard } from "@/components/pets/PetCard";
 import { PetsEmptyHero } from "@/components/pets/PetsEmptyHero";
 import { IconSymbol } from "@/components/ui/IconSymbol";
@@ -73,7 +74,7 @@ export default function HomeScreen() {
   }, [queryClient]);
 
   return (
-    <Screen edges={["top"]}>
+    <Screen edges={["top"]} background={<SeasonParticles field="band" />}>
       <QueryBoundary query={query} isEmpty={() => false}>
         {(pets, { isFetching }) => (
           <ScrollView
@@ -90,6 +91,7 @@ export default function HomeScreen() {
             showsVerticalScrollIndicator={false}
           >
             <HomeGreeting onPressAdd={() => router.push("/pets/new")} />
+            <SeasonGreeting />
 
             {pets.length === 0 ? (
               <PetsEmptyHero

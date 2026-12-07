@@ -1622,6 +1622,10 @@ const ur = {
     empty: "ابھی کوئی دعوت نہیں",
     emptySubtitle: "آپ کا پہلا دعوت شدہ دوست یہاں نظر آئے گا",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "مبارکباد کا پیغام بند کریں",
+  },
 } as const;
 
 export default ur;

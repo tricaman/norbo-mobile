@@ -1584,6 +1584,10 @@ const en = {
     changePhoto: "change photo",
     removePhoto: "remove photo",
   },
+  season: {
+    // Screen-reader label of the close button on the seasonal greeting card.
+    closeGreeting: "close greeting",
+  },
 } as const;
 
 export default en;
