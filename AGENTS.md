@@ -534,3 +534,48 @@ Entry point: profile tab → `/badges` (`src/app/badges/index.tsx`, registered i
 - The `achievements` toggle in `src/app/settings/notifications.tsx` opts out of
   unlock pushes. `src/types/preferences.schema.ts` is a hand-kept mirror of the
   API's `preferences.schema.ts` — change both together.
+
+## SEASONAL THEMES
+
+Holiday looks scheduled from the admin panel (norbo-api
+`/seasonal-themes/current`). Ported from dit; the spaces are norbo's.
+
+- **Packs** live in `src/seasons/packs/*` (key, emblem path, light and dark
+  accent at 4.5:1 on the app background, particle look) and are registered in
+  `src/seasons/packs/index.ts`. A key this build does not ship resolves to
+  no season: older builds never error.
+- **Rules** are pure and tested in `src/seasons/season.utils.ts`
+  (`node --test`; explicit `.ts` imports, hence `allowImportingTsExtensions`
+  in `tsconfig.json`): `resolveSeason`, `particleCount` (band 8/12/18, hero
+  10/18/28 by intensity, times pack density), `endTimerDelay` (capped at
+  2^31 - 1 ms), `decoratesPet`, `isRtlLanguage`, `driftPath`.
+- **Data**: `useSeason()` reads the query (10 min stale, key includes the
+  device `regionCode` from expo-localization, never expo-location);
+  `useSeasonSync()` in the root `AppInner` refetches on foreground (manual
+  `AppState` listener) and re-reads the clock at `endsAt`, so the theme ends
+  on time offline. `seasons.store.ts` (MMKV `norbo-seasons`) only keeps the
+  dismissed greeting ids.
+- **Spaces** (`src/components/season/*`), each behind its admin switch:
+  `TabBarOrnament` (in `FloatingTabBar`, parting around the services
+  button), `SeasonParticles field="band"` (the `background` slot of
+  `Screen`, used by `TabScreen` and Home), `SeasonEmblem` (in `TabHeader`
+  and, through `PageTitle`'s `titleAccessory`, beside Home's greeting),
+  `SeasonGreeting` (Home, under the header; mirrors itself for ar / ur),
+  `PetSeasonBadge` (inside `PetCard`), `SeasonParticles field="hero"` (the
+  pet page hero, under scrim and buttons, bright palette in both themes).
+- **Never decorated**: health events, weights, booklet, expense figures,
+  reminders, forms, settings, map, tools, onboarding, errors. **Grief rule**:
+  a pet with `lifeStatus === "DECEASED"` is never decorated anywhere;
+  `decoratesPet` is checked inside `PetSeasonBadge` and `SeasonParticles`
+  from the pet itself, so the memories list (which reuses `PetCard`) and the
+  memorial stay untouched.
+- Particles draw only while their screen is focused (`useFocusEffect`), hold
+  still under Reduce Motion, never take touches, and every decoration is
+  hidden from screen readers; the greeting's close button uses
+  `season.closeGreeting` (all 16 locales).
+- A new theme color token needs a full reload (Unistyles + Skia), not Fast
+  Refresh.
+- **React Compiler gotcha**: the compiler keys a memo on what its body READS,
+  not on the deps array. `useSeason` must read `clock` inside the memo
+  (`Math.max(clock, Date.now())`); listing it as a dep without reading it left
+  an ended theme on screen until the next refetch.
