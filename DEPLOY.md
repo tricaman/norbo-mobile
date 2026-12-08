@@ -1,17 +1,17 @@
-# Deploy — norbo-mobile
+# Deploy: norbo-mobile
 
 Guida operativa per produrre una release (iOS TestFlight/App Store, Android Play Console).
 
 ---
 
-## 0. Quadro generale — app, varianti, flusso
+## 0. Quadro generale: app, varianti, flusso
 
 Ci sono **tre varianti** (controllate da `APP_VARIANT` in `app.config.ts`), ognuna con
 bundle id e app store diversi:
 
 | Variante       | `APP_VARIANT` | Bundle id                        | App su store                              | Uso                          |
 | -------------- | ------------- | -------------------------------- | ----------------------------------------- | ---------------------------- |
-| development    | `development` | `app.mariustrica.norbo.dev`      | —                                         | dev locale / dev client      |
+| development    | `development` | `app.mariustrica.norbo.dev`      | (nessuno)                                 | dev locale / dev client      |
 | **preview (UAT)** | `preview`  | `app.mariustrica.norbo.preview`  | **norbo (UAT)** · App Store id `6794883790` | test interni su TestFlight    |
 | **production** | `production`  | `app.mariustrica.norbo`          | **Norbo: animali e promemoria** · id `6794615057` | rilascio pubblico            |
 
@@ -39,7 +39,7 @@ diverso, firma diversa). UAT è un ambiente di test parallelo, non uno stadio de
 
 > 🔵 **Punto chiave iOS.** L'app **prod** ha il suo canale TestFlight. Carichi lì l'IPA prod
 > (`fastlane ios prod`), lo testi in TestFlight, e quando è tutto in regola fai **Submit for
-> Review** di **quella stessa identica build** — nessuna nuova compilazione tra test e store.
+> Review** di **quella stessa identica build**, senza nuove compilazioni tra test e store.
 > `fastlane ios prod` **carica ma NON manda in review** (`skip_submission`): il submit è un
 > gesto manuale e deliberato su App Store Connect (vedi §7).
 
@@ -79,7 +79,7 @@ diverso, firma diversa). UAT è un ambiente di test parallelo, non uno stadio de
 
 ---
 
-## 2. Bump versione — primo passo di ogni release
+## 2. Bump versione: primo passo di ogni release
 
 > 🔴 Incrementa **PRIMA** di buildare, rispetto allo **store** (non al file).
 
@@ -89,13 +89,13 @@ diverso, firma diversa). UAT è un ambiente di test parallelo, non uno stadio de
 - iOS PROD  → App Store Connect → app prod → TestFlight/App Store → ultimo `buildNumber`.
 - Android   → Play Console → track attivo → ultimo `versionCode`.
 
-Puoi leggerli anche via API (comodo, niente login web) — vedi §9.
+Puoi leggerli anche via API (comodo, niente login web): vedi §9.
 
 Poi incrementa in `app.config.ts` (valori **monotoni crescenti**):
 
-- `version` — semver visibile all'utente (iOS + Android)
-- `ios.buildNumber` (string) — **= ultimo `buildNumber` sullo store di quell'app + 1**
-- `android.versionCode` (int) — **= ultimo `versionCode` sullo store + 1**
+- `version`: semver visibile all'utente (iOS + Android)
+- `ios.buildNumber` (string): **= ultimo `buildNumber` sullo store di quell'app + 1**
+- `android.versionCode` (int): **= ultimo `versionCode` sullo store + 1**
 
 > ⚠️ `buildNumber` iOS è **per-app**: UAT e prod hanno cronologie separate. Se UAT è al build 5 e
 > prod è al build 2, per una nuova prod parti da 3, non da 6. Guarda sempre lo store dell'app target.
@@ -105,7 +105,7 @@ Poi incrementa in `app.config.ts` (valori **monotoni crescenti**):
 
 ---
 
-## 3. iOS — build & upload su TestFlight (fastlane)
+## 3. iOS: build e upload su TestFlight (fastlane)
 
 ### 3.0 Prerequisiti iOS (una tantum)
 
@@ -123,7 +123,7 @@ Poi incrementa in `app.config.ts` (valori **monotoni crescenti**):
   - `fastlane ios beta|prod` → **xcpretty** va in `invalid byte sequence in US-ASCII
     (ArgumentError)` al primo byte non-ASCII emesso da xcodebuild (~10 s dopo l'inizio
     dell'archive). Siccome gym lancia la pipeline con `set -o pipefail`, l'esito è
-    **fallimento anche se xcodebuild avrebbe compilato bene** — e te ne accorgi solo alla
+    **fallimento anche se xcodebuild avrebbe compilato bene**, e te ne accorgi solo alla
     fine. Sintomo: log di gym congelato a un orario fisso mentre `fastlane` risulta ancora
     "vivo". Verifica rapida: `ruby -e 'puts Encoding.default_external'` → deve dire `UTF-8`.
 - **Portachiavi sbloccato per `codesign`**, altrimenti la build si appende in silenzio.
@@ -138,7 +138,7 @@ Poi incrementa in `app.config.ts` (valori **monotoni crescenti**):
   ps -o etime=,%cpu= -p <pid-xcodebuild> # 0.0% CPU = attesa, non lentezza
   ```
 
-  Sblocco immediato: clicca **"Consenti sempre"** sul dialog — la build **riprende dal punto
+  Sblocco immediato: clicca **"Consenti sempre"** sul dialog: la build **riprende dal punto
   esatto**, niente ricompilazione. Prevenzione una tantum (la password la digiti tu):
 
   ```bash
@@ -149,7 +149,7 @@ Poi incrementa in `app.config.ts` (valori **monotoni crescenti**):
 > EAS build/submit **non è utilizzabile**: il `projectId` in `app.config.ts` dà `Entity not
 > authorized` per l'account corrente. Usiamo la build locale + fastlane descritta qui.
 
-### 3.1 Prebuild iOS nella variante giusta — OBBLIGATORIO
+### 3.1 Prebuild iOS nella variante giusta (OBBLIGATORIO)
 
 ```bash
 # UAT / preview:
@@ -214,9 +214,9 @@ viene mandata in review.
 
 ---
 
-## 4. Android — build (locale) & upload su Play Console
+## 4. Android: build (locale) e upload su Play Console
 
-### 4.1 Prebuild produzione — OBBLIGATORIO
+### 4.1 Prebuild produzione (OBBLIGATORIO)
 
 > 🔴 Serve **tutto** `.env.prod`, non solo `APP_VARIANT`. `ANDROID_MAPS_API_KEY` viene
 > letta da `app.config.ts` **in Node, al prebuild**, e iniettata nel manifest. Con il solo
@@ -329,7 +329,7 @@ compila release notes → rollout.
 
 > 🔴 **Data safety (Play) e App Privacy (ASC): controllali a ogni release che tocca
 > dipendenze, endpoint o campi persistiti.** Le risposte esatte, con l'evidenza nel codice,
-> stanno in **[`docs/PLAY-DATA-SAFETY.md`](docs/PLAY-DATA-SAFETY.md)** — non ricompilare il
+> stanno in **[`docs/PLAY-DATA-SAFETY.md`](docs/PLAY-DATA-SAFETY.md)**: non ricompilare il
 > modulo a memoria.
 >
 > Il **versionCode 20 è stato rigettato** proprio per questo: il modulo non dichiarava
@@ -354,8 +354,8 @@ compila release notes → rollout.
 > pubblicate. Prima di lanciarlo verifica che locale e ASC coincidano.
 >
 > 🔴 **`app_version` è OBBLIGATORIO nel lane** (dal 2026-08-10). Senza, `deliver` sceglie
-> da solo la versione "editabile" più recente su ASC — che può essere quella già
-> **WAITING_FOR_REVIEW**, non la prossima in preparazione — e ne sovrascrive le note di
+> da solo la versione "editabile" più recente su ASC, che può essere quella già
+> **WAITING_FOR_REVIEW** e non la prossima in preparazione, e ne sovrascrive le note di
 > rilascio con quelle sbagliate. Peggio: se passi tu stesso un `app_version` che punta a
 > una versione **non ancora esistente** su ASC, `deliver` **non ne crea una nuova**: rinomina
 > silenziosamente `versionString` di quella stessa versione editabile (build **invariato**),
@@ -363,7 +363,7 @@ compila release notes → rollout.
 > davvero il 2026-08-10 con 1.9.0/build 6 → risolto ripristinando a mano `versionString` e
 > `whatsNew` via Spaceship (`ConnectAPI.patch_app_store_version` / localization `.update`).
 > Su questo account **non esiste un modo per creare una versione ASC "next" mentre una è
-> WAITING_FOR_REVIEW** tramite `deliver` — bisogna aspettare che la review precedente si
+> WAITING_FOR_REVIEW** tramite `deliver`: bisogna aspettare che la review precedente si
 > concluda (o crearla a mano su App Store Connect) prima di poter pubblicare le note della
 > build successiva.
 >
@@ -385,7 +385,7 @@ compila release notes → rollout.
 
 ---
 
-## 9. Utility — leggere lo store via API (senza login web)
+## 9. Utility: leggere lo store via API (senza login web)
 
 Utile per il bump (§2): l'ultimo buildNumber di ogni app, letto con l'ASC API key.
 
@@ -407,11 +407,11 @@ end
 
 App id: **UAT** `6794883790` · **PROD** `6794615057` · Team `XFS75S4BYM`.
 
-### Android — versionCode già sullo store (Play API)
+### Android: versionCode già sullo store (Play API)
 
 Il service account è in `fastlane/google-play-sa.json`. **Da lanciare sempre prima di
 buildare** (§2): il `versionCode` in `app.config.ts` può essere già pubblicato, e un AAB
-duplicato viene rifiutato all'upload — build da rifare.
+duplicato viene rifiutato all'upload e la build va rifatta.
 
 ```bash
 cd norbo-mobile

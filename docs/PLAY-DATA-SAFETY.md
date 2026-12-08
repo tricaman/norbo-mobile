@@ -69,14 +69,14 @@ unzip -p android/app/build/outputs/bundle/release/app-release-*.aab \
 
 ### 2.3 Tipi di dato dichiarati
 
-**Shared = No per tutti.** Firebase, Cloudflare R2 e Brevo sono *service provider* che
+**Shared = No per tutti.** Firebase, Cloudflare R2 e Amazon SES sono *service provider* che
 trattano per conto dello sviluppatore: Google esclude esplicitamente questi trasferimenti
 dalla definizione di "sharing".
 
 | Categoria → Tipo | Collected | Ephemeral | Req./Opt. | Purposes | Evidenza |
 |---|---|---|---|---|---|
 | **Device or other IDs** | Sì | No | Required | App functionality | FID (Firebase Installations); token FCM e `deviceId` UUID → `src/services/push-registration.ts:22-28,68-72`; persistiti in `PushToken`, `norbo-api/prisma/schema.prisma:458-471` |
-| Personal info → Email address | Sì | No | Required | App functionality, Account management, Developer communications | `user.email` (`schema.prisma:92`); Brevo per OTP/verifica |
+| Personal info → Email address | Sì | No | Required | App functionality, Account management, Developer communications | `user.email` (`schema.prisma:92`); Amazon SES per OTP/verifica |
 | Personal info → Name | Sì | No | Optional | App functionality, Account management | `user.name` (`schema.prisma:93`) |
 | Personal info → User IDs | Sì | No | Required | App functionality, Account management | `user.id`; ID provider OAuth in tabella `account` (`schema.prisma:176-192`) |
 | Personal info → Other info | Sì | No | Optional | App functionality | `Invite.email` (`schema.prisma:1153`); `PetBooklet.vetName/vetClinic/vetPhone` (`schema.prisma:317-319`) |
