@@ -105,7 +105,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       // NON aggiungere NSLocationAlwaysAndWhenInUseUsageDescription: un
       // permesso dichiarato ma mai richiesto attira scrutinio in App Review.
       NSLocationWhenInUseUsageDescription:
-        "norbo uses your location to show dog parks and dog-friendly places near you.",
+        "norbo uses your location to center the map on dog parks, vets, pet shops and other places for pets near you.",
     },
   },
   android: {
@@ -156,7 +156,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       "expo-location",
       {
         locationWhenInUsePermission:
-          "norbo uses your location to show dog parks and dog-friendly places near you.",
+          "norbo uses your location to center the map on dog parks, vets, pet shops and other places for pets near you.",
         isIosBackgroundLocationEnabled: false,
         isAndroidBackgroundLocationEnabled: false,
         isAndroidForegroundServiceEnabled: false,
