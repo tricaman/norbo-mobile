@@ -316,6 +316,11 @@ Quando la build **prod** in TestFlight è validata:
 **App Store Connect** → app prod → sezione **App Store** → seleziona **la stessa build** testata →
 compila metadati/release notes → **Add for Review** / **Submit for Review**.
 
+From the CLI: `fastlane ios metadata app_version:X.Y.Z submit:true build_number:N` uploads
+`fastlane/metadata/` and submits that build (used for 1.14.0 / build 12). `deliver` re-uploads
+EVERY metadata file, so first check that local descriptions/keywords match ASC (see the warnings
+below); the version must already exist on ASC in `PREPARE_FOR_SUBMISSION`.
+
 > È la **stessa identica build** già su TestFlight: nessun rebuild, nessun cambio di bit tra ciò
 > che hai testato e ciò che va in review. Questo è il valore del flusso: testi ⇒ submitti l'uguale.
 
