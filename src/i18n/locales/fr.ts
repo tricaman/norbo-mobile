@@ -162,7 +162,7 @@ const fr = {
     emailError: "entrez un email valide",
     continueWith: "continuer avec {{provider}}",
     continueWithEmail: "continuer avec l'email",
-    tagline: "la nouvelle expérience norbo",
+    tagline: "rappels, santé et dépenses",
     signingIn: "connexion en cours...",
     socialLoginFailed: "échec de la connexion. veuillez réessayer",
     or: "ou",
@@ -258,8 +258,6 @@ const fr = {
     quietHoursEnable: "activer les heures silencieuses",
     quietHoursStart: "de",
     quietHoursEnd: "à",
-    disclaimer:
-      "les vraies notifications arriveront dans les prochaines mises à jour. pour l'instant nous sauvegardons seulement tes préférences.",
     saveError: "échec de l'enregistrement, réessaye",
     achievements: "étapes clés",
     achievementsSubtitle: "quand vous débloquez un nouveau niveau de badge",

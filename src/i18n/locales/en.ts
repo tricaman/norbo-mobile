@@ -30,7 +30,7 @@ const en = {
       NEW: "new",
       BETA: "beta",
     },
-    subtitle: "tools, picked for who lives with you",
+    subtitle: "tools picked for the pets you live with",
     forYourPets: "for your pets",
     forEveryone: "for everyone",
     worksWithoutProfile: "works without a profile",
@@ -43,7 +43,7 @@ const en = {
     prefilledTapToEdit: "prefilled · tap to edit",
     selectPet: "select pet",
     estimatesDisclaimer:
-      "estimates only — they don't replace your vet's advice",
+      "estimates only: they don't replace your vet's advice",
     empty: "no tools available yet",
   },
 
@@ -69,7 +69,7 @@ const en = {
   tools: {
     dogCalorieNeeds: {
       title: "dog calorie needs",
-      description: "indicative daily energy requirement estimate",
+      description: "estimated daily energy needs",
       weight: "weight",
       age: "age",
       months: "months",
@@ -80,7 +80,7 @@ const en = {
       neuteredYes: "neutered",
       neuteredNo: "intact",
       result: "daily needs",
-      disclaimer: "indicative value, not a substitute for your vet",
+      disclaimer: "rough estimate, not a substitute for your vet",
     },
     aquariumVolume: {
       title: "aquarium volume",
@@ -94,7 +94,7 @@ const en = {
       effective: "effective volume",
       stocking: "max stocking",
       stockingUnit: "cm of fish",
-      disclaimer: "indicative value (freshwater)",
+      disclaimer: "rough estimate (freshwater)",
     },
     reptileEnvironmentGuide: {
       title: "reptile environment guide",
@@ -106,11 +106,11 @@ const en = {
       humidity: "humidity",
       uvb: "UVB lamp",
       notes: "notes",
-      disclaimer: "indicative values, not a substitute for your vet",
+      disclaimer: "rough estimates, not a substitute for your vet",
     },
     petAgeHumanYears: {
       title: "age in human years",
-      description: "converts your pet's age into indicative human years",
+      description: "converts your pet's age into approximate human years",
       age: "age",
       months: "months",
       size: "size",
@@ -119,11 +119,11 @@ const en = {
       large: "large",
       result: "human age",
       years: "years",
-      disclaimer: "indicative value, not a substitute for your vet",
+      disclaimer: "rough estimate, not a substitute for your vet",
     },
     common: {
       addPetTitle: "add a pet",
-      addPetSubtitle: "link this tool to your animal",
+      addPetSubtitle: "link this tool to your pet",
     },
     unitConverter: {
       weight: "weight",
@@ -201,7 +201,7 @@ const en = {
         lilyValley: "Lily of the valley is cardiotoxic.",
         euphorbia: "Euphorbia latex is irritating and toxic.",
         rhubarb: "Rhubarb leaves are rich in oxalic acid.",
-        spinachOxalate: "Spinach oxalates bind calcium: occasional only.",
+        spinachOxalate: "Spinach oxalates bind calcium: feed only occasionally.",
         icebergLettuce: "Iceberg lettuce is nutrient-poor: avoid as a staple.",
         dandelion: "Dandelion is an excellent food for tortoises.",
         hibiscus: "Hibiscus flowers and leaves are safe and well liked.",
@@ -211,7 +211,7 @@ const en = {
     bodyConditionScore: {
       unsupported: "scale not available for this category",
       disclaimer:
-        "Indicative tool, not a substitute for your vet's assessment.",
+        "An estimate only, not a substitute for your vet's assessment.",
       scale: { wsava: "WSAVA scale", henneke: "Henneke scale" },
       q: {
         ribs: "ribs",
@@ -254,8 +254,8 @@ const en = {
       result: "water intake",
       daily: "water per day",
       factorsTitle: "factors that increase the need",
-      factors: "temperature, activity, lactation, dry vs wet food.",
-      disclaimer: "indicative value, not a substitute for your vet.",
+      factors: "temperature, activity, lactation, dry or wet food.",
+      disclaimer: "rough estimate, not a substitute for your vet.",
     },
     dogActivityGuide: {
       size: "size",
@@ -276,7 +276,7 @@ const en = {
     puppyMilestoneTracker: {
       noPuppies: "available for dogs with a birth date and under 24 months",
       size: "size",
-      weeks: "{{from}}–{{to}} weeks",
+      weeks: "{{from}}-{{to}} weeks",
       status: {
         passed: "passed",
         current: "in progress",
@@ -287,7 +287,7 @@ const en = {
         socialization: "primary socialization",
         milkTeeth: "milk teeth",
         adultTeeth: "adult teeth",
-        sexualMaturity: "sexual maturity (indicative)",
+        sexualMaturity: "sexual maturity (approximate)",
       },
     },
     dogIdealWeight: {
@@ -297,7 +297,7 @@ const en = {
       unknownSex: "n/a",
       idealRange: "ideal weight",
       current: "current",
-      disclaimer: "indicative value, not a substitute for your vet.",
+      disclaimer: "rough estimate, not a substitute for your vet.",
       status: { under: "underweight", ideal: "in range", over: "overweight" },
       breed: {
         labradorRetriever: "Labrador Retriever",
@@ -325,7 +325,7 @@ const en = {
       rule: "n+1 rule: one box per cat, plus one.",
       minSize: "minimum size",
       notes: {
-        placement: "place in quiet, separate spots.",
+        placement: "put them in quiet, separate spots.",
         cleaning: "scoop daily, wash weekly.",
         size: "the box should be ~1.5× the cat's length.",
       },
@@ -337,18 +337,18 @@ const en = {
       target: "calorie target",
       wetFood: "wet food",
       dryFood: "dry food",
-      disclaimer: "indicative values, not a substitute for your vet.",
+      disclaimer: "rough estimates, not a substitute for your vet.",
     },
     catWaterIntake: {
       weight: "weight",
-      foodType: "prevalent food",
+      foodType: "main diet",
       dry: "dry",
       wet: "wet",
       mixed: "mixed",
       result: "water need",
       total: "total need",
-      freeWater: "to add as free water",
-      disclaimer: "indicative values, not a substitute for your vet.",
+      freeWater: "as drinking water",
+      disclaimer: "rough estimates, not a substitute for your vet.",
       notes: {
         fountain: "a fountain encourages many cats to drink.",
         bowl: "wide bowl, away from food.",
@@ -371,23 +371,23 @@ const en = {
     },
     safeTemperaturesSmall: {
       safeRange: "safe range",
-      heatRisk: "heat-stroke risk",
+      heatRisk: "heatstroke risk",
       torporRisk: "torpor/hibernation risk",
       notes: {
-        heat: "in heat, provide shade, ventilation and fresh water.",
-        heatSensitive: "very heat-sensitive: avoid exceeding the threshold.",
+        heat: "in hot weather, provide shade, ventilation and fresh water.",
+        heatSensitive: "very sensitive to heat: keep the temperature below the threshold.",
         torpor:
           "below the threshold it may enter torpor: dangerous if unexpected.",
-        cues: "distress cues: apathy, laboured breathing, hiding.",
+        cues: "signs of distress: lethargy, labored breathing, hiding.",
       },
     },
     smallMammalRation: {
       weight: "weight",
-      result: "indicative ration",
+      result: "approximate ration",
       hay: "hay",
-      pellet: "pellet",
+      pellet: "pellets",
       veg: "fresh vegetables",
-      disclaimer: "indicative values, not a substitute for your vet.",
+      disclaimer: "rough estimates, not a substitute for your vet.",
       notes: {
         hayUnlimited: "always available",
         hayNone: "not needed",
@@ -397,7 +397,7 @@ const en = {
         guineaVitC:
           "guinea pigs can't make vitamin C: offer vitamin-C-rich vegetables (e.g. bell pepper).",
         ferretCarnivore:
-          "ferrets are obligate carnivores: high-protein specific food.",
+          "ferrets are obligate carnivores: feed a high-protein food made for ferrets.",
         chinchillaDry: "dry, fibrous diet; avoid sugars.",
       },
     },
@@ -418,11 +418,11 @@ const en = {
     rabbitHaySupply: {
       weight: "rabbit weight",
       currentStock: "current hay stock",
-      result: "autonomy",
+      result: "supply left",
       daysLeft: "days left",
       days: "days",
       reorderDate: "reorder date",
-      disclaimer: "indicative value.",
+      disclaimer: "rough estimate.",
       reminderTitle: "Reorder hay for {{name}}",
     },
     bird: {
@@ -439,10 +439,10 @@ const en = {
       count: "number of birds",
       dimensions: "minimum dimensions (W×D×H)",
       barSpacing: "bar spacing",
-      disclaimer: "indicative values, not a substitute for your avian vet.",
+      disclaimer: "rough estimates, not a substitute for your avian vet.",
       notes: {
         perches: "natural perches of varying diameter.",
-        flight: "favour width and horizontal flight over height.",
+        flight: "favor width over height, for horizontal flight.",
         outOfCage: "allow daily free flight outside the cage.",
         zinc: "avoid galvanized cages or lead paint (toxic metals).",
         macawMore:
@@ -454,9 +454,9 @@ const en = {
       weight: "weight",
       dryFood: "pellets / seeds",
       freshVeg: "fresh vegetables",
-      diet: "diet basis",
-      weightHint: "typical weight for this group: {{min}}–{{max}} g",
-      disclaimer: "indicative values, not a substitute for your avian vet.",
+      diet: "main diet",
+      weightHint: "typical weight for this group: {{min}}-{{max}} g",
+      disclaimer: "rough estimates, not a substitute for your avian vet.",
       dietKind: {
         seedBased: "quality seed mix + vegetables",
         seedOrPellet: "seeds and/or pellets + vegetables",
@@ -464,7 +464,7 @@ const en = {
         checkSpecies: "check for the species",
       },
       notes: {
-        pelletShare: "for parrots, pellets should be 60–70% of the diet.",
+        pelletShare: "for parrots, pellets should be 60-70% of the diet.",
         treatLimit: "oily seeds and fruit as treats, under 10%.",
         guardValues:
           "lories, mynas and other species have special diets: ask your avian vet.",
@@ -478,7 +478,7 @@ const en = {
       daylight: "daylight hours",
       sleep: "sleep hours",
       hazards: "hazards to avoid",
-      disclaimer: "indicative values, not a substitute for your avian vet.",
+      disclaimer: "rough estimates, not a substitute for your avian vet.",
       hazard: {
         ptfe: "fumes from overheated non-stick pans (PTFE/Teflon): lethal.",
         aerosols: "sprays, scented candles and smoke irritate the airways.",
@@ -503,7 +503,7 @@ const en = {
       weight: "weight",
       preyType: "prey type",
       preySize: "prey size",
-      preyWeight: "indicative prey weight",
+      preyWeight: "approximate prey weight",
       interval: "feeding interval",
       intervalUnit: "days",
       prey: {
@@ -520,7 +520,7 @@ const en = {
         sizeAppropriate: "prey sized to the body",
       },
       notes: {
-        girthRodent: "prey ≈ the body's width at its widest point (1–1.15×).",
+        girthRodent: "prey ≈ the body's width at its widest point (1-1.15×).",
         garterDiet: "varied diet: earthworms, fish, occasional rodents.",
         garterThiaminase: "avoid thiaminase-rich fish (e.g. goldfish).",
         thawed: "prefer thawed prey, never live without supervision.",
@@ -530,7 +530,7 @@ const en = {
         slowMetabolism: "slow metabolism: do not overfeed.",
         hognoseScenting: "may need scented prey.",
       },
-      disclaimer: "indicative values, not a substitute for your vet.",
+      disclaimer: "rough estimates, not a substitute for your vet.",
     },
     turtleTankCalculator: {
       species: {
@@ -547,12 +547,12 @@ const en = {
       baskingTemp: "basking area",
       uvb: "UVB lamp",
       tortoiseHint: "for tortoises see the reptile environment guide.",
-      disclaimer: "indicative values, not a substitute for your vet.",
+      disclaimer: "rough estimates, not a substitute for your vet.",
       notes: {
-        uvbRequired: "UVB needed 10–12 hours a day.",
-        filtration: "filter rated for 2–3 times the volume.",
-        baskingDock: "a dry basking area always accessible.",
-        muskShallow: "poor swimmer: shallower water and grips to surface.",
+        uvbRequired: "UVB needed 10-12 hours a day.",
+        filtration: "filter rated for 2-3 times the volume.",
+        baskingDock: "a dry basking area it can always reach.",
+        muskShallow: "poor swimmer: keep the water shallower and add grips to reach the surface.",
         mapWaterQuality: "very sensitive to water quality.",
       },
     },
@@ -569,7 +569,7 @@ const en = {
       humidity: "humidity",
       water: "water",
       tank: "tank / terrarium",
-      disclaimer: "indicative values, not a substitute for an exotics vet.",
+      disclaimer: "rough estimates, not a substitute for an exotics vet.",
     },
     farm: {
       species: {
@@ -597,7 +597,7 @@ const en = {
       run: "outdoor run",
       nestBoxes: "nest boxes",
       roost: "roost length",
-      disclaimer: "indicative values for backyard keeping.",
+      disclaimer: "rough estimates for backyard keeping.",
       notes: {
         minimums: "these are minimums: more space is always better.",
         ventilation: "ensure draft-free ventilation and predator protection.",
@@ -609,9 +609,9 @@ const en = {
       birdCount: "number of birds",
       result: "daily requirement",
       perDay: "L/day",
-      disclaimer: "indicative range, not a substitute for a vet or agronomist.",
+      disclaimer: "rough range, not a substitute for a vet or agronomist.",
       notes: {
-        heat: "in hot weather the requirement rises a lot.",
+        heat: "in hot weather they need much more water.",
         lactation: "lactating animals drink much more.",
         clean: "fresh, clean water always available.",
       },
@@ -620,16 +620,16 @@ const en = {
       weight: "weight",
       currentStock: "forage stock",
       dailyRange: "forage per day",
-      daysLeft: "days of autonomy",
+      daysLeft: "days of supply",
       days: "days",
       reorderDate: "reorder date",
       reminderTitle: "Reorder forage for {{name}}",
       disclaimer:
-        "indicative values, not a substitute for a vet or agronomist.",
+        "rough estimates, not a substitute for a vet or agronomist.",
       notes: {
         dryMatter: "dry-matter basis: fresh forage weighs more.",
-        donkeyStraw: "donkeys: high-fibre, low-calorie forage (straw mix).",
-        horseFibre: "never below 1.5% of body weight in long fibre.",
+        donkeyStraw: "donkeys: high-fiber, low-calorie forage (straw mix).",
+        horseFibre: "never below 1.5% of body weight in long fiber.",
       },
     },
     horseWeightEstimator: {
@@ -651,8 +651,8 @@ const en = {
       delta: "temperature rise",
       result: "recommended heater",
       split: "better with two heaters",
-      splitNote: "two smaller heaters heat more evenly and add redundancy.",
-      disclaimer: "indicative sizing; always use a separate thermometer.",
+      splitNote: "two smaller heaters heat more evenly, and if one fails the other keeps working.",
+      disclaimer: "rough sizing; always use a separate thermometer.",
     },
     places: {
       kind: {
@@ -661,7 +661,7 @@ const en = {
         DOG_FRIENDLY_VENUE: "dog-friendly venue",
         DOG_GREEN_AREA: "green area",
         DOG_TRAIL: "trail",
-        VETERINARY: "veterinary",
+        VETERINARY: "vet",
         PET_SHOP: "pet shop",
         PET_GROOMING: "grooming",
         ANIMAL_SHELTER: "shelter / rescue",
@@ -684,7 +684,7 @@ const en = {
       // Android ONLY: on iOS no message may precede the system prompt (App
       // Review 5.1.1(iv)); the "why" lives in Info.plist.
       locationRationale: "we use your location only to center the map on places near you. it is never stored or shared.",
-      locationDenied: "location unavailable — enable it in settings",
+      locationDenied: "location unavailable: enable it in settings",
       detail: {
         fenced: "fenced",
         offLeash: "off-leash",
@@ -702,14 +702,14 @@ const en = {
         openInMaps: "open in maps",
         reportIssue: "report an issue",
       },
-      dataDisclaimer: "community data from openstreetmap — may be incomplete or out of date.",
+      dataDisclaimer: "community data from openstreetmap, which may be incomplete or out of date.",
       search: {
-        placeholder: "search a place or address",
+        placeholder: "search for a place or address",
         sectionPlaces: "places",
         sectionAddresses: "addresses",
         cityCount: "{{count}} places",
-        empty: "no results — try the name of the town",
-        degraded: "address search unavailable — showing our places only",
+        empty: "no results. try the name of the town",
+        degraded: "address search unavailable, showing our places only",
       },
       addPlace: {
         title: "add a place",
@@ -718,8 +718,8 @@ const en = {
         submit: "submit",
         submitted: "thanks! your place will appear after review",
         duplicate: "a similar place already exists nearby",
-        limit: "daily submission limit reached, try tomorrow",
-        moderationNote: "submissions are reviewed before appearing on the map.",
+        limit: "daily limit reached, try again tomorrow",
+        moderationNote: "each submitted place is reviewed before it appears on the map.",
       },
     },
   },
@@ -737,19 +737,19 @@ const en = {
       greenIguana: "green iguana",
       blueTongueSkink: "blue-tongued skink",
       notes: {
-        uvbRequired: "UVB needed 10–12 hours a day.",
+        uvbRequired: "UVB needed 10-12 hours a day.",
         uvbLow: "low-intensity UVB optional but recommended.",
         brumation:
           "winter brumation for healthy adults: research it well first.",
         brumationVet: "some subspecies should not brumate: ask your vet.",
-        outdoorAccess: "outdoor access in summer is very beneficial.",
+        outdoorAccess: "time outdoors in summer does it a lot of good.",
         heatSensitive: "above 28 °C it is in danger: never use heat rocks.",
         mistingCycle: "evening misting, dry during the day.",
         ventilation: "ventilated (screen) terrarium, never a closed aquarium.",
-        nightDrop: "a night-time temperature drop is necessary.",
+        nightDrop: "it needs a nighttime temperature drop.",
         dripWater: "drinks only droplets: dripper or misting.",
         adultSize: "as an adult it needs very large spaces.",
-        subspeciesHumidity: "correct humidity depends on the subspecies.",
+        subspeciesHumidity: "the right humidity depends on the subspecies.",
       },
     },
     amphibian: {
@@ -765,9 +765,9 @@ const en = {
         noDistilled: "never distilled or pure RO water.",
         gentleFlow: "gentle filter flow.",
         coolWater: "above 20 °C it is at risk: cool down in summer.",
-        shallowDish: "a shallow water dish always present.",
+        shallowDish: "always keep a shallow water dish.",
         mistDaily: "mist every day.",
-        nightDrop: "a slight night-time temperature drop.",
+        nightDrop: "a slight nighttime temperature drop.",
         landArea: "a land area for resting.",
         burrow: "deep substrate for burrowing.",
       },
@@ -834,7 +834,7 @@ const en = {
     fieldReceipt: "receipt (optional)",
     fieldEvent: "link to event (optional)",
     categories: {
-      VET: "veterinary",
+      VET: "vet",
       FOOD: "food",
       ACCESSORIES: "accessories",
       GROOMING: "grooming",
@@ -948,7 +948,7 @@ const en = {
     sendAndShare: "invite and share",
     invalidEmail: "enter a valid email",
     shareMessage:
-      "Fancy trying Norbo with me? It's the app where I keep everything about my pet in order: {{link}}",
+      "Want to try Norbo with me? It's the app I use to keep track of everything about my pet: {{link}}",
     sent_one: "{{count}} invitation",
     sent_other: "{{count}} invitations",
     statusPending: "pending",
@@ -975,7 +975,7 @@ const en = {
     title: "notifications",
     empty: "no notifications yet",
     emptySubtitle: "notifications will appear here",
-    markAllRead: "mark all",
+    markAllRead: "mark all read",
   },
   auth: {
     signOut: "sign out",
@@ -991,7 +991,7 @@ const en = {
     emailError: "enter a valid email",
     continueWith: "continue with {{provider}}",
     continueWithEmail: "continue with email",
-    tagline: "the new norbo experience",
+    tagline: "reminders, health & expenses",
     signingIn: "signing in...",
     socialLoginFailed: "sign-in failed. please try again",
     or: "or",
@@ -1080,7 +1080,7 @@ const en = {
     title: "notifications",
     sectionLabel: "reminders",
     healthReminders: "health reminders",
-    healthRemindersSubtitle: "vaccines, parasites, vet visits",
+    healthRemindersSubtitle: "vaccines, parasite treatments, vet visits",
     maintenanceReminders: "care reminders",
     maintenanceRemindersSubtitle: "food, grooming, routine",
     achievements: "milestones",
@@ -1089,8 +1089,6 @@ const en = {
     quietHoursEnable: "enable quiet hours",
     quietHoursStart: "from",
     quietHoursEnd: "to",
-    disclaimer:
-      "actual notifications will arrive in upcoming releases. for now we are just saving your preferences.",
     saveError: "couldn't save, try again",
   },
   editInfo: {
@@ -1117,15 +1115,15 @@ const en = {
     mismatch: "email does not match",
   },
   toolsDisclaimer: {
-    title: "tools & calculators disclaimer",
-    intro: "the tools in the services section are a helpful aid, not veterinary advice. please read and accept before you start using them.",
+    title: "tools disclaimer",
+    intro: "the tools in the services section can help, but they are not veterinary advice. please read and accept this before you start using them.",
     readLink: "read the full disclaimer",
     summaryTitle: "in short",
-    point1: "results are indicative estimates based on general formulas and average reference values.",
+    point1: "results are rough estimates based on general formulas and average reference values.",
     point2: "they are not veterinary advice, a diagnosis, or a prescription.",
-    point3: "always talk to your vet about your pet's health, nutrition, or wellbeing.",
-    point4: "in an emergency, contact your vet right away — don't rely on the tools.",
-    checkbox: "i understand the tools give indicative estimates and don't replace a veterinarian.",
+    point3: "always talk to your vet about your pet's health, nutrition, or well-being.",
+    point4: "in an emergency, don't rely on the tools: contact your vet right away.",
+    checkbox: "i understand the tools give rough estimates and don't replace a vet.",
     continue: "continue",
     error: "couldn't save your acceptance. please try again.",
   },
@@ -1137,7 +1135,7 @@ const en = {
     zeroTolerance:
       "norbo has a zero-tolerance policy toward abusive behavior and inappropriate content. any user who posts offensive material or harasses others will be removed and may be reported to the competent authorities.",
     checkbox:
-      "i accept the terms of service and commit to not publish offensive content.",
+      "i accept the terms of service and agree not to post offensive content.",
     continue: "continue",
     error: "couldn't save your acceptance. please try again.",
   },
@@ -1178,7 +1176,7 @@ const en = {
       "add your pet to keep their whole story together: vaccines, visits, photos, expenses.",
     emptyCta: "add a pet",
     addButton: "add",
-    deleteConfirmTitle: "delete pet",
+    deleteConfirmTitle: "delete pet?",
     deleteConfirmMessage: "delete {{name}}? this cannot be undone.",
     deleteConfirmOk: "delete",
     deleteConfirmCancel: "cancel",
@@ -1189,7 +1187,7 @@ const en = {
 
   memorial: {
     markAsMemory: "mark as memory",
-    markAsMemorySubtitle: "data will be kept safe",
+    markAsMemorySubtitle: "their data stays safe",
     empathyTitle: "we're with you",
     empathyMessage:
       "the memories of {{name}} will always be here, safe and sound. you can come back to relive every moment together.",
@@ -1201,7 +1199,7 @@ const en = {
     continue: "continue",
     safeMessage: "the memories of {{name}} are safe here",
     restore: "restore",
-    restoreConfirmTitle: "restore pet",
+    restoreConfirmTitle: "restore pet?",
     restoreConfirmMessage: "bring {{name}} back to active pets?",
     restoreConfirmOk: "restore",
     restoreConfirmCancel: "cancel",
@@ -1321,7 +1319,7 @@ const en = {
     cost: "cost (optional)",
     attachments: "attachments (optional)",
     saveNew: "add event",
-    saveSuccess: "Event saved successfully",
+    saveSuccess: "event saved",
     saveEdit: "save changes",
     newTitle: "new event",
     editTitle: "edit event",
@@ -1416,7 +1414,7 @@ const en = {
       PENDING: "pending",
       DONE: "done",
       SNOOZED: "snoozed",
-      CANCELLED: "cancelled",
+      CANCELLED: "canceled",
     },
     snoozedUntil: "snoozed until {{date}}",
     completedAt: "completed on {{date}}",
@@ -1478,7 +1476,7 @@ const en = {
       actionEdit: "edit",
       actionDelete: "delete",
       completeSuccess: "marked as done",
-      cancelSuccess: "cancelled",
+      cancelSuccess: "canceled",
       deleteSuccess: "deleted",
       deleteConfirmTitle: "delete event?",
       deleteConfirmMessage: "this action cannot be undone.",
@@ -1534,7 +1532,7 @@ const en = {
       editTitle: "edit booklet",
       placeholder: "optional",
       allergiesPlaceholder: "separate with a comma",
-      vetSection: "reference vet",
+      vetSection: "regular vet",
       insuranceSection: "insurance",
       healthSection: "health data",
       fields: {

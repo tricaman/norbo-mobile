@@ -162,7 +162,7 @@ const bn = {
     emailError: "একটি বৈধ ইমেল প্রবেশ করুন",
     continueWith: "{{provider}} এর সাথে চলুন",
     continueWithEmail: "ইমেল দিয়ে চলুন",
-    tagline: "norbo এর নতুন অভিজ্ঞতা",
+    tagline: "রিমাইন্ডার, স্বাস্থ্য ও খরচ",
     signingIn: "সাইন ইন করছি...",
     socialLoginFailed: "সাইন ইন ব্যর্থ হয়েছে। আবার চেষ্টা করুন",
     or: "বা",
@@ -258,8 +258,6 @@ const bn = {
     quietHoursEnable: "নীরব সময় সক্রিয় করুন",
     quietHoursStart: "থেকে",
     quietHoursEnd: "পর্যন্ত",
-    disclaimer:
-      "প্রকৃত বিজ্ঞপ্তি পরবর্তী আপডেটে আসবে। এখন আমরা শুধু আপনার পছন্দ সংরক্ষণ করছি।",
     saveError: "সংরক্ষণ ব্যর্থ, আবার চেষ্টা করুন",
     achievements: "মাইলফলক",
     achievementsSubtitle: "যখন আপনি একটি নতুন ব্যাজ স্তর আনলক করেন",

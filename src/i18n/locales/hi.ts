@@ -162,7 +162,7 @@ const hi = {
     emailError: "वैध ईमेल दर्ज करें",
     continueWith: "{{provider}} के साथ जारी रखें",
     continueWithEmail: "ईमेल के साथ जारी रखें",
-    tagline: "norbo का नया अनुभव",
+    tagline: "रिमाइंडर, स्वास्थ्य और खर्च",
     signingIn: "साइन इन कर रहे हैं...",
     socialLoginFailed: "साइन इन विफल रहा। पुनः प्रयास करें",
     or: "या",
@@ -258,8 +258,6 @@ const hi = {
     quietHoursEnable: "शांत समय सक्षम करें",
     quietHoursStart: "से",
     quietHoursEnd: "तक",
-    disclaimer:
-      "वास्तविक सूचनाएं अगले अपडेट में आएंगी। अभी हम केवल आपकी प्राथमिकताएँ सहेज रहे हैं।",
     saveError: "सहेज नहीं सका, पुनः प्रयास करें",
     achievements: "मील के पत्थर",
     achievementsSubtitle: "जब आप नया बैज स्तर अनलॉक करते हैं",

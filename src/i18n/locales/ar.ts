@@ -161,7 +161,7 @@ const ar = {
     emailError: "أدخل بريداً إلكترونياً صحيحاً",
     continueWith: "متابعة مع {{provider}}",
     continueWithEmail: "متابعة مع البريد الإلكتروني",
-    tagline: "تجربة norbo الجديدة",
+    tagline: "تذكيرات وصحة ونفقات",
     signingIn: "جاري تسجيل الدخول...",
     socialLoginFailed: "فشل تسجيل الدخول. حاول مرة أخرى",
     or: "أو",
@@ -256,8 +256,6 @@ const ar = {
     quietHoursEnable: "تفعيل ساعات الهدوء",
     quietHoursStart: "من",
     quietHoursEnd: "إلى",
-    disclaimer:
-      "ستصل الإشعارات الفعلية في التحديثات القادمة. حالياً نحفظ تفضيلاتك فقط.",
     saveError: "فشل الحفظ، أعد المحاولة",
     achievements: "الإنجازات",
     achievementsSubtitle: "عندما تفتح مستوى شارة جديد",

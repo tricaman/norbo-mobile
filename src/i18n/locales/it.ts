@@ -31,7 +31,7 @@ const it = {
       NEW: "novità",
       BETA: "beta",
     },
-    subtitle: "strumenti, scelti per chi vive con te",
+    subtitle: "strumenti scelti per chi vive con te",
     forYourPets: "per i tuoi animali",
     forEveryone: "per tutti",
     worksWithoutProfile: "funziona senza profilo",
@@ -44,7 +44,7 @@ const it = {
     prefilledTapToEdit: "precompilato · tocca per cambiare",
     selectPet: "scegli animale",
     estimatesDisclaimer:
-      "solo stime — non sostituiscono il parere del veterinario",
+      "solo stime: non sostituiscono il parere del veterinario",
     empty: "ancora nessuno strumento disponibile",
   },
 
@@ -111,7 +111,7 @@ const it = {
     },
     petAgeHumanYears: {
       title: "età in anni umani",
-      description: "converte l'età del pet in anni umani indicativi",
+      description: "converte l'età dell'animale in anni umani indicativi",
       age: "età",
       months: "mesi",
       size: "taglia",
@@ -123,7 +123,7 @@ const it = {
       disclaimer: "valore indicativo, non sostituisce il veterinario",
     },
     common: {
-      addPetTitle: "aggiungi un pet",
+      addPetTitle: "aggiungi un animale",
       addPetSubtitle: "collega questo strumento al tuo animale",
     },
     unitConverter: {
@@ -263,7 +263,7 @@ const it = {
       result: "fabbisogno idrico",
       daily: "acqua al giorno",
       factorsTitle: "fattori che aumentano il fabbisogno",
-      factors: "temperatura, attività, allattamento, cibo secco vs umido.",
+      factors: "temperatura, attività, allattamento, tipo di cibo (secco o umido).",
       disclaimer: "valore indicativo, non sostituisce il veterinario.",
     },
     dogActivityGuide: {
@@ -285,7 +285,7 @@ const it = {
     puppyMilestoneTracker: {
       noPuppies: "disponibile per cani con data di nascita e meno di 24 mesi",
       size: "taglia",
-      weeks: "{{from}}–{{to}} settimane",
+      weeks: "{{from}}-{{to}} settimane",
       status: {
         passed: "superata",
         current: "in corso",
@@ -334,8 +334,8 @@ const it = {
       rule: "regola n+1: una lettiera per gatto, più una.",
       minSize: "dimensione minima",
       notes: {
-        placement: "posiziona in luoghi tranquilli e separati.",
-        cleaning: "rimuovi i bisogni ogni giorno, lava settimanalmente.",
+        placement: "mettile in luoghi tranquilli e separati.",
+        cleaning: "togli i bisogni ogni giorno e lava la lettiera una volta a settimana.",
         size: "la lettiera dovrebbe essere ~1,5× la lunghezza del gatto.",
       },
     },
@@ -360,7 +360,7 @@ const it = {
       disclaimer: "valori indicativi, non sostituiscono il veterinario.",
       notes: {
         fountain: "una fontanella invoglia molti gatti a bere.",
-        bowl: "ciotola larga, lontano dal cibo.",
+        bowl: "ciotola larga, lontana dal cibo.",
         separation: "tieni acqua e lettiera in zone separate.",
       },
     },
@@ -384,10 +384,10 @@ const it = {
       torporRisk: "rischio letargo/torpore",
       notes: {
         heat: "con il caldo offri ombra, ventilazione e acqua fresca.",
-        heatSensitive: "molto sensibile al caldo: evita oltre la soglia.",
+        heatSensitive: "molto sensibile al caldo: tieni la temperatura sotto la soglia.",
         torpor:
           "sotto la soglia può entrare in torpore: pericoloso se inatteso.",
-        cues: "segnali di disagio: apatia, respiro affannoso, nascondersi.",
+        cues: "segnali di disagio: apatia, respiro affannoso, tendenza a nascondersi.",
       },
     },
     smallMammalRation: {
@@ -406,7 +406,7 @@ const it = {
         guineaVitC:
           "i porcellini non sintetizzano la vitamina C: offri verdure che ne sono ricche (es. peperone).",
         ferretCarnivore:
-          "il furetto è carnivoro obbligato: alimento specifico ad alto contenuto proteico.",
+          "il furetto è un carnivoro obbligato: serve un alimento specifico ricco di proteine.",
         chinchillaDry: "dieta secca e fibrosa, evita zuccheri.",
       },
     },
@@ -453,7 +453,7 @@ const it = {
         perches: "posatoi naturali di diametro variabile.",
         flight:
           "privilegia larghezza e volo orizzontale rispetto all'altezza.",
-        outOfCage: "prevedi volo libero quotidiano fuori dalla gabbia.",
+        outOfCage: "fallo volare libero fuori dalla gabbia ogni giorno.",
         zinc: "evita gabbie zincate o vernici al piombo (metalli tossici).",
         macawMore:
           "ara e cacatua grandi richiedono spazi molto maggiori o voliere.",
@@ -465,7 +465,7 @@ const it = {
       dryFood: "pellet / semi",
       freshVeg: "verdure fresche",
       diet: "base della dieta",
-      weightHint: "peso tipico per questo gruppo: {{min}}–{{max}} g",
+      weightHint: "peso tipico per questo gruppo: {{min}}-{{max}} g",
       disclaimer: "valori indicativi, non sostituiscono il veterinario aviare.",
       dietKind: {
         seedBased: "mix di semi di qualità + verdure",
@@ -475,7 +475,7 @@ const it = {
       },
       notes: {
         pelletShare:
-          "per i pappagalli i pellet dovrebbero essere il 60–70% della dieta.",
+          "per i pappagalli i pellet dovrebbero essere il 60-70% della dieta.",
         treatLimit: "semi grassi e frutta come premi, sotto il 10%.",
         guardValues:
           "lori, maina e altre specie hanno diete speciali: chiedi al veterinario aviare.",
@@ -495,7 +495,7 @@ const it = {
         aerosols: "spray, candele profumate e fumo irritano le vie aeree.",
         drafts: "correnti d'aria e sbalzi termici (finestre, condizionatori).",
         nightFrights:
-          "le calopsitte soffrono di paure notturne: luce notturna soffusa.",
+          "le calopsitte soffrono di paure notturne: lascia accesa una luce soffusa.",
         heavyMetals: "zinco e piombo (gabbie, giochi): tossici se rosicchiati.",
         mirrorsWindows:
           "vetri e specchi: rischio collisione durante il volo libero.",
@@ -534,7 +534,7 @@ const it = {
       },
       notes: {
         girthRodent:
-          "preda ≈ larghezza del corpo nel punto più largo (1–1,15×).",
+          "preda ≈ larghezza del corpo nel punto più largo (1-1,15×).",
         garterDiet: "dieta varia: lombrichi, pesce, occasionali roditori.",
         garterThiaminase: "evita pesce ricco di tiaminasi (es. pesce rosso).",
         thawed: "preferisci prede decongelate, mai vive senza supervisione.",
@@ -558,14 +558,14 @@ const it = {
       tankVolume: "volume minimo vasca",
       waterDepth: "profondità minima acqua",
       waterTemp: "temperatura acqua",
-      baskingTemp: "zona basking",
+      baskingTemp: "zona calda",
       uvb: "lampada UVB",
       tortoiseHint:
         "per le tartarughe di terra vedi la guida ambiente rettili.",
       disclaimer: "valori indicativi, non sostituiscono il veterinario.",
       notes: {
-        uvbRequired: "UVB necessaria 10–12 ore al giorno.",
-        filtration: "filtro dimensionato per 2–3 volte il volume.",
+        uvbRequired: "UVB necessaria 10-12 ore al giorno.",
+        filtration: "filtro dimensionato per 2-3 volte il volume.",
         baskingDock: "zona emersa asciutta sempre accessibile.",
         muskShallow:
           "nuotatrice mediocre: acqua più bassa e appigli per emergere.",
@@ -640,8 +640,8 @@ const it = {
       dailyRange: "foraggio al giorno",
       daysLeft: "giorni di autonomia",
       days: "giorni",
-      reorderDate: "data riordino",
-      reminderTitle: "Riordina foraggio per {{name}}",
+      reorderDate: "data di riacquisto",
+      reminderTitle: "Riacquisto foraggio per {{name}}",
       disclaimer:
         "valori indicativi, non sostituiscono veterinario o agronomo.",
       notes: {
@@ -657,7 +657,7 @@ const it = {
       howToMeasure:
         "circonferenza subito dietro il gomito; lunghezza dalla punta della spalla alla punta della natica.",
       result: "peso stimato",
-      tip: "usa questo peso nei tool acqua e foraggio.",
+      tip: "usa questo peso negli strumenti per acqua e foraggio.",
       disclaimer:
         "stima per cavalli adulti (Carroll & Huntington). nastro barimetrico o bilancia sono più precisi.",
     },
@@ -666,12 +666,12 @@ const it = {
       roomTemp: "temperatura stanza",
       targetTemp: "temperatura obiettivo",
       volumeHint:
-        "calcola il volume con il tool volume acquario e inseriscilo qui.",
+        "calcola il volume con lo strumento volume acquario e inseriscilo qui.",
       delta: "salto termico",
       result: "riscaldatore consigliato",
       split: "meglio due riscaldatori",
       splitNote:
-        "due riscaldatori più piccoli scaldano in modo uniforme e danno ridondanza.",
+        "due riscaldatori più piccoli scaldano in modo uniforme e, se uno si guasta, c'è l'altro.",
       disclaimer:
         "dimensionamento indicativo; usa sempre un termometro separato.",
     },
@@ -705,7 +705,7 @@ const it = {
       // SOLO Android: su iOS nessun messaggio può precedere il prompt di
       // sistema (App Review 5.1.1(iv)), il "perché" sta in Info.plist.
       locationRationale: "usiamo la tua posizione solo per centrare la mappa sui luoghi vicino a te. non viene mai salvata né condivisa.",
-      locationDenied: "posizione non disponibile — attivala nelle impostazioni",
+      locationDenied: "posizione non disponibile: attivala nelle impostazioni",
       detail: {
         fenced: "recintata",
         offLeash: "senza guinzaglio",
@@ -723,14 +723,14 @@ const it = {
         openInMaps: "apri in mappe",
         reportIssue: "segnala un problema",
       },
-      dataDisclaimer: "dati della community openstreetmap — possono essere incompleti o non aggiornati.",
+      dataDisclaimer: "dati della community openstreetmap: possono essere incompleti o non aggiornati.",
       search: {
         placeholder: "cerca un luogo o un indirizzo",
         sectionPlaces: "luoghi",
         sectionAddresses: "indirizzi",
         cityCount: "{{count}} luoghi",
-        empty: "nessun risultato — prova con il nome del comune",
-        degraded: "ricerca indirizzi non disponibile — mostriamo solo i nostri luoghi",
+        empty: "nessun risultato, prova con il nome del comune",
+        degraded: "ricerca indirizzi non disponibile: mostriamo solo i nostri luoghi",
       },
       addPlace: {
         title: "aggiungi un luogo",
@@ -740,7 +740,7 @@ const it = {
         submitted: "grazie! il luogo apparirà dopo la revisione",
         duplicate: "esiste già un luogo simile nelle vicinanze",
         limit: "limite giornaliero raggiunto, riprova domani",
-        moderationNote: "gli inserimenti vengono revisionati prima di apparire sulla mappa.",
+        moderationNote: "ogni luogo inviato viene revisionato prima di apparire sulla mappa.",
       },
     },
   },
@@ -758,20 +758,20 @@ const it = {
       greenIguana: "iguana verde",
       blueTongueSkink: "scinco dalla lingua blu",
       notes: {
-        uvbRequired: "UVB necessaria 10–12 ore al giorno.",
+        uvbRequired: "UVB necessaria 10-12 ore al giorno.",
         uvbLow: "UVB a bassa intensità opzionale ma consigliata.",
         brumation:
           "brumazione invernale per adulti sani: informati bene prima.",
         brumationVet:
           "alcune sottospecie non vanno in brumazione: chiedi al veterinario.",
-        outdoorAccess: "accesso esterno in estate molto benefico.",
-        heatSensitive: "sopra i 28 °C è in pericolo: mai heat rock.",
+        outdoorAccess: "in estate stare all'aperto fa molto bene.",
+        heatSensitive: "sopra i 28 °C è in pericolo: mai pietre riscaldanti (heat rock).",
         mistingCycle: "nebulizzazione serale, asciutto di giorno.",
         ventilation: "terrario ventilato (rete), mai acquario chiuso.",
         nightDrop: "calo notturno di temperatura necessario.",
         dripWater: "beve solo gocce: dripper o nebulizzazione.",
         adultSize: "da adulta richiede spazi molto grandi.",
-        subspeciesHumidity: "umidità corretta dipende dalla sottospecie.",
+        subspeciesHumidity: "l'umidità corretta dipende dalla sottospecie.",
       },
     },
     amphibian: {
@@ -784,7 +784,7 @@ const it = {
       generic: "anfibio (generico)",
       notes: {
         dechlorinated: "usa sempre acqua declorata (biocondizionatore).",
-        noDistilled: "mai acqua distillata o solo osmosi.",
+        noDistilled: "mai acqua distillata o di sola osmosi.",
         gentleFlow: "flusso del filtro delicato.",
         coolWater: "sopra i 20 °C è a rischio: raffredda in estate.",
         shallowDish: "ciotola d'acqua bassa sempre presente.",
@@ -816,11 +816,11 @@ const it = {
 
   expenses: {
     title: "spese",
-    subtitle: "totale di tutti i tuoi pet",
+    subtitle: "totale di tutti i tuoi animali",
     periodMonth: "questo mese",
     periodYear: "quest'anno",
     periodAll: "sempre",
-    petAll: "tutti i pet",
+    petAll: "tutti gli animali",
     petFilterTitle: "animali",
     heroLabelMonth: "questo mese",
     heroLabelYear: "quest'anno",
@@ -906,7 +906,7 @@ const it = {
     },
     actions: {
       done: "fatto",
-      snooze: "snooze",
+      snooze: "posticipa",
       edit: "modifica",
       delete: "elimina",
     },
@@ -966,13 +966,13 @@ const it = {
     title: "invita gli amici",
     entrySubtitle: "porta un amico su norbo",
     intro:
-      "Scrivi l'email di un amico e condividigli il link. Quando si iscriverà con quell'indirizzo, l'invito risulterà accettato.",
+      "Scrivi l'email di un amico e mandagli il link. Quando si iscriverà con quell'indirizzo, l'invito sarà segnato come accettato.",
     formLabel: "email dell'amico",
     emailPlaceholder: "nome@esempio.it",
     sendAndShare: "invita e condividi",
     invalidEmail: "inserisci un'email valida",
     shareMessage:
-      "Ti va di provare Norbo con me? È l'app dove tengo in ordine tutto del mio animale: {{link}}",
+      "Ti va di provare Norbo con me? È l'app in cui tengo in ordine tutto quello che riguarda il mio animale: {{link}}",
     sent_one: "{{count}} invito",
     sent_other: "{{count}} inviti",
     statusPending: "in attesa",
@@ -999,12 +999,12 @@ const it = {
     title: "notifiche",
     empty: "ancora nessuna notifica",
     emptySubtitle: "le notifiche appariranno qui",
-    markAllRead: "segna tutte",
+    markAllRead: "segna come lette",
   },
 
   auth: {
     signOut: "esci",
-    otpTitle: "inserisci codice",
+    otpTitle: "inserisci il codice",
     otpSubtitle: "abbiamo inviato un codice a 6 cifre a {{email}}",
     otpVerify: "verifica",
     otpResend: "rinvia codice",
@@ -1017,7 +1017,7 @@ const it = {
     emailError: "inserisci un'email valida",
     continueWith: "continua con {{provider}}",
     continueWithEmail: "continua con l'email",
-    tagline: "la nuova esperienza norbo",
+    tagline: "promemoria, salute e spese",
     signingIn: "accesso in corso...",
     socialLoginFailed: "accesso non riuscito. riprova",
     or: "oppure",
@@ -1034,7 +1034,7 @@ const it = {
     title: "impostazioni",
     preferencesSection: "preferenze",
     notifications: "notifiche",
-    notificationsSubtitle: "promemoria, orari silenzio",
+    notificationsSubtitle: "promemoria, orari di silenzio",
     theme: "tema",
     themeSubtitle: "chiaro, scuro, sistema",
     language: "lingua",
@@ -1046,11 +1046,11 @@ const it = {
     privacyPolicy: "informativa privacy",
     dataDeletion: "eliminazione dati e account",
     support: "supporto",
-    supportSubtitle: "scrivici una mail",
+    supportSubtitle: "scrivici un'email",
     rateApp: "valuta norbo",
     rateAppSubtitle: "lascia una valutazione",
     report: "fai una segnalazione",
-    reportSubtitle: "bug, contenuti, salute pet",
+    reportSubtitle: "bug, contenuti, salute degli animali",
     appInfoIos: "norbo per ios",
     appInfoAndroid: "norbo per android",
     version: "versione {{version}}",
@@ -1084,18 +1084,18 @@ const it = {
     editProfileSubtitle: "nome, foto",
     preferencesSection: "preferenze",
     notifications: "notifiche",
-    notificationsSubtitle: "promemoria, orari silenzio",
+    notificationsSubtitle: "promemoria, orari di silenzio",
     theme: "tema",
     themeSubtitle: "chiaro, scuro, sistema",
     language: "lingua",
     languageSubtitle: "italiano",
     dataSection: "i tuoi dati",
-    deleteAccount: "cancella account",
+    deleteAccount: "elimina account",
     legalSection: "legale e supporto",
     termsOfService: "termini di servizio",
     privacyPolicy: "informativa privacy",
     support: "supporto",
-    supportSubtitle: "scrivici una mail",
+    supportSubtitle: "scrivici un'email",
     signOut: "esci",
   },
 
@@ -1118,12 +1118,10 @@ const it = {
     maintenanceRemindersSubtitle: "cibo, igiene, attività di routine",
     achievements: "traguardi",
     achievementsSubtitle: "quando sblocchi un nuovo livello di un badge",
-    quietHoursSection: "orari silenzio",
-    quietHoursEnable: "attiva orari silenzio",
+    quietHoursSection: "orari di silenzio",
+    quietHoursEnable: "attiva orari di silenzio",
     quietHoursStart: "dalle",
     quietHoursEnd: "alle",
-    disclaimer:
-      "le notifiche reali arriveranno con i prossimi aggiornamenti. al momento stiamo solo salvando le tue preferenze.",
     saveError: "salvataggio non riuscito, riprova",
   },
 
@@ -1154,14 +1152,14 @@ const it = {
   },
 
   toolsDisclaimer: {
-    title: "disclaimer strumenti e calcolatori",
+    title: "avvertenze sugli strumenti",
     intro: "gli strumenti nella sezione servizi sono un supporto utile, non un consiglio veterinario. leggi e accetta prima di iniziare a usarli.",
-    readLink: "leggi il disclaimer completo",
+    readLink: "leggi l'informativa completa",
     summaryTitle: "in breve",
     point1: "i risultati sono stime indicative basate su formule generali e valori medi di riferimento.",
     point2: "non sono un consiglio veterinario, una diagnosi o una prescrizione.",
     point3: "parla sempre con il tuo veterinario per la salute, l'alimentazione o il benessere del tuo animale.",
-    point4: "in caso di emergenza contatta subito il veterinario — non affidarti agli strumenti.",
+    point4: "in caso di emergenza non affidarti agli strumenti: contatta subito il veterinario.",
     checkbox: "capisco che gli strumenti danno stime indicative e non sostituiscono un veterinario.",
     continue: "continua",
     error: "non è stato possibile salvare l'accettazione. riprova.",
@@ -1172,7 +1170,7 @@ const it = {
       "prima di iniziare a usare norbo, leggi e accetta i nostri termini di servizio.",
     readLink: "leggi i termini di servizio completi",
     zeroTolerance:
-      "norbo applica una politica di tolleranza zero verso comportamenti abusivi e contenuti inappropriati. ogni utente che pubblica materiale offensivo o molesta altri verrà rimosso e potrà essere segnalato alle autorità competenti.",
+      "norbo applica una politica di tolleranza zero verso comportamenti abusivi e contenuti inappropriati. ogni utente che pubblica materiale offensivo o molesta altre persone verrà rimosso e potrà essere segnalato alle autorità competenti.",
     checkbox:
       "accetto i termini di servizio e mi impegno a non pubblicare contenuti offensivi.",
     continue: "continua",
@@ -1183,13 +1181,13 @@ const it = {
   onboarding: {
     welcomeTitle: "benvenuto in norbo",
     welcomeBody:
-      "norbo ti aiuta a prenderti cura dei tuoi animali: promemoria salute, scadenze, e tutto in un posto solo.",
+      "norbo ti aiuta a prenderti cura dei tuoi animali: promemoria per la salute e scadenze, tutto in un posto solo.",
     themeStepTitle: "scegli il tema",
-    themeStepBody: "puoi sempre cambiarlo in seguito dalle impostazioni.",
-    notificationsStepTitle: "abilita le notifiche",
+    themeStepBody: "puoi cambiarlo quando vuoi dalle impostazioni.",
+    notificationsStepTitle: "attiva le notifiche",
     notificationsStepBody:
       "ti avviseremo per scadenze importanti come vaccini e antiparassitari. puoi disattivarle in qualsiasi momento.",
-    notificationsEnable: "abilita notifiche",
+    notificationsEnable: "attiva notifiche",
     notificationsDenied:
       "non hai concesso il permesso. puoi sempre attivarle dalle impostazioni di sistema.",
     skip: "salta",
@@ -1214,13 +1212,13 @@ const it = {
   },
 
   pets: {
-    title: "i miei pet",
+    title: "i miei animali",
     emptyTitle: "iniziamo dal primo amico",
     emptySubtitle:
       "aggiungi il tuo animale per tenere insieme tutta la sua storia: vaccini, visite, foto, spese.",
-    emptyCta: "aggiungi un pet",
+    emptyCta: "aggiungi un animale",
     addButton: "aggiungi",
-    deleteConfirmTitle: "elimina animale",
+    deleteConfirmTitle: "elimina animale?",
     deleteConfirmMessage:
       "vuoi eliminare {{name}}? questa azione non può essere annullata.",
     deleteConfirmOk: "elimina",
@@ -1244,11 +1242,11 @@ const it = {
     continue: "continua",
     safeMessage: "i ricordi di {{name}} sono al sicuro qui",
     restore: "ripristina",
-    restoreConfirmTitle: "ripristina pet",
-    restoreConfirmMessage: "vuoi riportare {{name}} tra i pet attivi?",
+    restoreConfirmTitle: "ripristina animale?",
+    restoreConfirmMessage: "vuoi riportare {{name}} tra gli animali attivi?",
     restoreConfirmOk: "ripristina",
     restoreConfirmCancel: "annulla",
-    restoreSuccess: "{{name}} è di nuovo tra i pet attivi",
+    restoreSuccess: "{{name}} è di nuovo tra gli animali attivi",
     restoreExpired: "il periodo di ripristino di 14 giorni è scaduto",
     anniversaryOptIn: "ricordami l'anniversario",
     managementSection: "gestione",
@@ -1368,7 +1366,7 @@ const it = {
     cost: "costo (opzionale)",
     attachments: "allegati (opzionale)",
     saveNew: "aggiungi evento",
-    saveSuccess: "Evento salvato con successo",
+    saveSuccess: "evento salvato",
     saveEdit: "salva modifiche",
     newTitle: "nuovo evento",
     editTitle: "modifica evento",
@@ -1411,7 +1409,7 @@ const it = {
     sectionLatest: "ultima",
     sectionHistory: "cronologia",
     empty: "nessuna pesata registrata",
-    addCta: "registra prima pesata",
+    addCta: "registra la prima pesata",
     addAnother: "aggiungi pesata",
     statLatest: "ultima pesata",
     deleteConfirmTitle: "elimina pesata?",
@@ -1428,7 +1426,7 @@ const it = {
     removeTitle: "rimuovi allegato?",
     removeMessage: "verrà rimosso da questo evento.",
     removeConfirm: "rimuovi",
-    errorTitle: "upload fallito",
+    errorTitle: "caricamento non riuscito",
   },
 
   reminderForm: {
@@ -1480,18 +1478,18 @@ const it = {
     types: {
       BUG: "bug o problema",
       INAPPROPRIATE_CONTENT: "contenuto inappropriato",
-      PET_HEALTH: "problema di salute del pet",
+      PET_HEALTH: "salute di un animale",
     },
     typeDescriptions: {
       BUG: "qualcosa non funziona come previsto",
       INAPPROPRIATE_CONTENT: "contenuto offensivo o abusivo",
-      PET_HEALTH: "un problema di salute riguardante un pet",
+      PET_HEALTH: "un problema di salute di un animale",
     },
     subjectLabel: "oggetto",
     subjectPlaceholder: "descrivi brevemente il problema",
     bodyLabel: "dettagli",
     bodyPlaceholder: "raccontaci di più...",
-    petLabel: "pet collegato (opzionale)",
+    petLabel: "animale collegato (opzionale)",
     submit: "invia segnalazione",
     success: "segnalazione inviata, grazie",
     subjectRequired: "inserisci un oggetto",
@@ -1588,7 +1586,7 @@ const it = {
         "le vaccinazioni e i trattamenti contrassegnati appariranno qui",
       saveSuccess: "libretto salvato",
       editTitle: "modifica libretto",
-      placeholder: "facoltativo",
+      placeholder: "opzionale",
       allergiesPlaceholder: "separa con una virgola",
       vetSection: "veterinario di riferimento",
       insuranceSection: "assicurazione",
@@ -1625,14 +1623,14 @@ const it = {
     addPhotos: "aggiungi foto",
     removePhoto: "rimuovi foto",
     setCover: "imposta come copertina",
-    deleteConfirmTitle: "eliminare l'album?",
+    deleteConfirmTitle: "elimina album?",
     deleteConfirmMessage:
       "questa azione non può essere annullata. le foto non verranno eliminate.",
     deleteConfirmOk: "elimina",
     emptyAlbum: "nessuna foto",
     emptyAlbumSubtitle: "aggiungi foto a questo album",
     noAlbums: "nessun album",
-    noAlbumsSubtitle: "crea un album per organizzare le foto del tuo pet",
+    noAlbumsSubtitle: "crea un album per organizzare le foto del tuo animale",
     photoCount: "{{count}} foto",
     photoCount_plural: "{{count}} foto",
   },

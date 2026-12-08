@@ -161,7 +161,7 @@ const ru = {
     emailError: "введите действительный email",
     continueWith: "продолжить с {{provider}}",
     continueWithEmail: "продолжить с email",
-    tagline: "новый опыт норбо",
+    tagline: "напоминания, здоровье, расходы",
     signingIn: "вход в систему...",
     socialLoginFailed: "не удалось войти. попробуйте ещё раз",
     or: "или",
@@ -257,8 +257,6 @@ const ru = {
     quietHoursEnable: "включить тихие часы",
     quietHoursStart: "с",
     quietHoursEnd: "до",
-    disclaimer:
-      "настоящие уведомления появятся в следующих обновлениях. пока мы только сохраняем твои настройки.",
     saveError: "не удалось сохранить, попробуй ещё раз",
     achievements: "достижения",
     achievementsSubtitle: "когда вы открываете новый уровень значка",

@@ -162,7 +162,7 @@ const ur = {
     emailError: "درست ای میل درج کریں",
     continueWith: "{{provider}} کے ساتھ جاری رکھیں",
     continueWithEmail: "ای میل کے ساتھ جاری رکھیں",
-    tagline: "norbo کا نیا تجربہ",
+    tagline: "یاد دہانی، صحت اور اخراجات",
     signingIn: "سائن ان کر رہے ہیں...",
     socialLoginFailed: "سائن ان ناکام ہوگیا۔ دوبارہ کوشش کریں",
     or: "یا",
@@ -258,8 +258,6 @@ const ur = {
     quietHoursEnable: "خاموش اوقات فعال کریں",
     quietHoursStart: "سے",
     quietHoursEnd: "تک",
-    disclaimer:
-      "اصل اطلاعات اگلی اپڈیٹس میں آئیں گی۔ ابھی ہم صرف آپ کی ترجیحات محفوظ کر رہے ہیں۔",
     saveError: "محفوظ نہ ہو سکا، دوبارہ کوشش کریں",
     achievements: "سنگ میل",
     achievementsSubtitle: "جب آپ نیا بیج درجہ کھولیں",

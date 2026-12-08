@@ -162,7 +162,7 @@ const de = {
     emailError: "geben sie eine gültige e-mail ein",
     continueWith: "fortfahren mit {{provider}}",
     continueWithEmail: "fortfahren mit e-mail",
-    tagline: "das neue norbo-erlebnis",
+    tagline: "erinnerungen, gesundheit, ausgaben",
     signingIn: "melden Sie sich an...",
     socialLoginFailed: "Anmeldung fehlgeschlagen. Bitte erneut versuchen",
     or: "oder",
@@ -258,8 +258,6 @@ const de = {
     quietHoursEnable: "ruhezeiten aktivieren",
     quietHoursStart: "von",
     quietHoursEnd: "bis",
-    disclaimer:
-      "echte benachrichtigungen kommen in den nächsten updates. aktuell speichern wir nur deine einstellungen.",
     saveError: "speichern fehlgeschlagen, versuche es erneut",
     achievements: "Meilensteine",
     achievementsSubtitle: "wenn du eine neue Abzeichenstufe freischaltest",

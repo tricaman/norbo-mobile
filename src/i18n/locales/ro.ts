@@ -119,7 +119,7 @@ const ro = {
     },
     toast: {
       done: "reamintire finalizata",
-      snoozed: "amanat pana maine",
+      snoozed: "amânat până mâine",
       deleted: "reamintire stearsa",
     },
     fab: "reamintire noua",
@@ -162,7 +162,7 @@ const ro = {
     emailError: "introduceti un email valid",
     continueWith: "continuati cu {{provider}}",
     continueWithEmail: "continuati cu email",
-    tagline: "experienta noua norbo",
+    tagline: "memento-uri, sănătate, costuri",
     signingIn: "se conecteaza...",
     socialLoginFailed: "conectarea a esuat. incearca din nou",
     or: "sau",
@@ -258,8 +258,6 @@ const ro = {
     quietHoursEnable: "activează orele liniștite",
     quietHoursStart: "de la",
     quietHoursEnd: "până la",
-    disclaimer:
-      "notificările reale vor veni în actualizările următoare. momentan doar salvăm preferințele tale.",
     saveError: "salvarea a eșuat, încearcă din nou",
     achievements: "puncte de reper",
     achievementsSubtitle: "când deblochezi un nou nivel de insignă",
@@ -643,7 +641,7 @@ const ro = {
       deleteConfirmCancel: "anuleaza",
       loadMore: "incarca mai mult",
       pillToday: "azi",
-      pillTomorrow: "maine",
+      pillTomorrow: "mâine",
       types: {
         VACCINATION: "vaccinare",
         VET_VISIT: "vizita la medic veterinar",

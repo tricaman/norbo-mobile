@@ -162,7 +162,7 @@ const tr = {
     emailError: "geçerli bir e-posta girin",
     continueWith: "{{provider}} ile devam et",
     continueWithEmail: "e-posta ile devam et",
-    tagline: "yeni norbo deneyimi",
+    tagline: "hatırlatıcı, sağlık, gider",
     signingIn: "oturum açılıyor...",
     socialLoginFailed: "oturum açılamadı. lütfen tekrar deneyin",
     or: "veya",
@@ -258,8 +258,6 @@ const tr = {
     quietHoursEnable: "sessiz saatleri aç",
     quietHoursStart: "başlangıç",
     quietHoursEnd: "bitiş",
-    disclaimer:
-      "gerçek bildirimler sonraki güncellemelerle gelecek. şimdilik sadece tercihlerini kaydediyoruz.",
     saveError: "kaydedilemedi, tekrar dene",
     achievements: "hedefler",
     achievementsSubtitle: "yeni bir rozet seviyesi açtığında",

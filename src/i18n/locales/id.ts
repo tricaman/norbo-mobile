@@ -162,7 +162,7 @@ const id = {
     emailError: "masukkan email yang valid",
     continueWith: "lanjutkan dengan {{provider}}",
     continueWithEmail: "lanjutkan dengan email",
-    tagline: "pengalaman norbo yang baru",
+    tagline: "pengingat, kesehatan, biaya",
     signingIn: "sedang masuk...",
     socialLoginFailed: "gagal masuk. silakan coba lagi",
     or: "atau",
@@ -258,8 +258,6 @@ const id = {
     quietHoursEnable: "aktifkan jam tenang",
     quietHoursStart: "dari",
     quietHoursEnd: "sampai",
-    disclaimer:
-      "notifikasi nyata akan datang di pembaruan berikutnya. saat ini kami hanya menyimpan preferensimu.",
     saveError: "gagal menyimpan, coba lagi",
     achievements: "pencapaian",
     achievementsSubtitle: "saat kamu membuka tingkat lencana baru",

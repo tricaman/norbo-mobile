@@ -161,7 +161,7 @@ const ja = {
     emailError: "有効なメールアドレスを入力してください",
     continueWith: "{{provider}} で続行",
     continueWithEmail: "メールで続行",
-    tagline: "新しい norbo エクスペリエンス",
+    tagline: "リマインダー・健康・費用",
     signingIn: "サインイン中...",
     socialLoginFailed: "サインインに失敗しました。もう一度お試しください",
     or: "または",
@@ -256,8 +256,6 @@ const ja = {
     quietHoursEnable: "サイレントアワーを有効化",
     quietHoursStart: "開始",
     quietHoursEnd: "終了",
-    disclaimer:
-      "実際の通知は今後のアップデートで届きます。現在は設定のみ保存しています。",
     saveError: "保存に失敗しました、もう一度お試しください",
     achievements: "マイルストーン",
     achievementsSubtitle: "新しいバッジのティアを解除したとき",

@@ -24,6 +24,7 @@ interface Props {
   onNavigate: (screen: AuthScreenType) => void;
 }
 
+/** Sign-in landing screen: logo, social providers and the email option. */
 export function LandingView({ onNavigate }: Props) {
   const { theme } = useUnistyles();
   const { t } = useTranslation();
@@ -83,7 +84,7 @@ export function LandingView({ onNavigate }: Props) {
             </View>
           ) : (
             <>
-              {/* Sign in with Apple — native sheet, iOS only, above the other
+              {/* Sign in with Apple: native sheet, iOS only, above the other
                   providers per App Store §4.8 / Apple HIG. */}
               {Platform.OS === "ios" && (
                 <AppleAuthentication.AppleAuthenticationButton
@@ -166,6 +167,7 @@ const styles = StyleSheet.create((theme) => ({
     fontSize: 11,
     letterSpacing: 3,
     textTransform: "lowercase" as const,
+    textAlign: "center" as const,
     color: theme.colors.textTertiary,
   },
   social: {

@@ -162,7 +162,7 @@ const pt = {
     emailError: "insira um email válido",
     continueWith: "continuar com {{provider}}",
     continueWithEmail: "continuar com email",
-    tagline: "a nova experiência norbo",
+    tagline: "lembretes, saúde e gastos",
     signingIn: "entrando...",
     socialLoginFailed: "falha ao entrar. tente novamente",
     or: "ou",
@@ -259,8 +259,6 @@ const pt = {
     quietHoursEnable: "ativar horário silencioso",
     quietHoursStart: "de",
     quietHoursEnd: "até",
-    disclaimer:
-      "notificações reais chegarão nas próximas atualizações. por enquanto estamos só salvando suas preferências.",
     saveError: "falha ao salvar, tente de novo",
     achievements: "conquistas",
     achievementsSubtitle: "quando você desbloquear um novo nível de emblema",

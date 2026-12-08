@@ -1,4 +1,3 @@
-import { Description } from "@/components/ui/Description";
 import { Screen } from "@/components/ui/Screen";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SettingsCard, SettingsRow } from "@/components/ui/SettingsRow";
@@ -12,21 +11,16 @@ import {
 } from "@/types/preferences.schema";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, Switch, Text, View } from "react-native";
+import { ScrollView, Switch } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 const DEFAULT_QUIET_HOURS: QuietHours = { start: "22:00", end: "07:00" };
 
 /**
- * Notifications preferences — Identity & Access scaffold.
- *
- * The actual scheduling/delivery infra ships with the Reminder bounded
- * context (Phase 5). For now this screen only persists user intent via
- * `PATCH /auth/me/preferences` and shows a disclaimer making the gap
- * explicit.
+ * Notification preferences, persisted via `PATCH /auth/me/preferences`.
  *
  * Quiet-hours editor is intentionally minimal: a single toggle that
- * commits a default 22:00–07:00 range. A proper time-picker UI is on
+ * commits a default 22:00-07:00 range. A proper time-picker UI is on
  * the backlog (requires `@react-native-community/datetimepicker`).
  */
 export default function NotificationsScreen() {
@@ -142,14 +136,6 @@ export default function NotificationsScreen() {
             }
           />
         </SettingsCard>
-
-        <View style={styles.disclaimerCard}>
-          <Text style={styles.disclaimerText}>
-            {t("notifications.disclaimer")}
-          </Text>
-        </View>
-
-        <Description>{t("common.comingSoon")}</Description>
       </ScrollView>
     </Screen>
   );
@@ -161,15 +147,5 @@ const styles = StyleSheet.create((theme) => ({
     paddingTop: theme.spacing["2xl"],
     paddingBottom: theme.spacing["3xl"],
     gap: theme.spacing.lg,
-  },
-  disclaimerCard: {
-    backgroundColor: theme.colors.warningSoft,
-    padding: theme.spacing.lg,
-    ...theme.card,
-  },
-  disclaimerText: {
-    ...theme.typography.footnote,
-    color: theme.colors.textPrimary,
-    lineHeight: 20,
   },
 }));

@@ -162,7 +162,7 @@ const es = {
     emailError: "ingrese un correo electrónico válido",
     continueWith: "continuar con {{provider}}",
     continueWithEmail: "continuar con correo electrónico",
-    tagline: "la nueva experiencia de norbo",
+    tagline: "recordatorios, salud y gastos",
     signingIn: "iniciando sesión...",
     socialLoginFailed: "no se pudo iniciar sesión. inténtalo de nuevo",
     or: "o",
@@ -259,8 +259,6 @@ const es = {
     quietHoursEnable: "activar horas de silencio",
     quietHoursStart: "desde",
     quietHoursEnd: "hasta",
-    disclaimer:
-      "las notificaciones reales llegarán en próximas actualizaciones. por ahora solo guardamos tus preferencias.",
     saveError: "no se pudo guardar, intenta de nuevo",
     achievements: "hitos",
     achievementsSubtitle: "cuando desbloquees un nuevo nivel de insignia",
