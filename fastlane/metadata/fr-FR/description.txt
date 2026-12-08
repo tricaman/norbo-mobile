@@ -23,8 +23,7 @@ Informations de soin élaborées à la main pour chaque catégorie d'animal. Pas
 VRAIE CONFIDENTIALITÉ
 - Pas de publicité
 - Pas de revente de données à des tiers
-- Exportez toutes vos données quand vous voulez
-- Supprimez compte et données en un clic
+- Supprimez compte et données depuis l'app
 
 GRATUIT
 Norbo est totalement gratuit. Pas d'abonnements, pas d'achats intégrés, pas de paywall.

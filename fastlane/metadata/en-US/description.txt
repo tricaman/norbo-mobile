@@ -1,32 +1,31 @@
-Norbo is the app to organize your pets' lives in one place.
+Norbo organizes your pets' lives in one place.
 
-Vaccines, vet visits, parasite treatments, weight, photos and expenses: everything at hand, with reminders arriving at the right moment. No more scattered notes, missed deadlines, or lost receipts.
+Vaccines, vet visits, parasite treatments, weight, photos and expenses are always at hand, and reminders arrive at the right time. You no longer need scattered notes, and receipts don't get lost.
 
 FOR ANY ANIMAL
-Dogs, cats, rabbits, hamsters, ferrets, parrots, canaries, freshwater and saltwater fish, turtles, snakes, geckos, frogs, stick insects, horses, donkeys, goats, chickens. Norbo is built from day one for any species, not as a dog-and-cat app with the rest tacked on later.
+Dogs, cats, rabbits, hamsters, ferrets, parrots, canaries, freshwater and saltwater fish, turtles, snakes, geckos, frogs, stick insects, horses, donkeys, goats, chickens. Norbo was designed for every species from the start, not as a dog-and-cat app with the rest added later.
 
-SMART REMINDERS
-Schedule the next vaccine, parasite treatment, vet appointment, aquarium water change, or terrarium cleaning. Norbo notifies you at the right time, and one tap on the push notification marks it done — no need to open the app.
+REMINDERS
+Schedule the next vaccine, parasite treatment, vet appointment, aquarium water change or terrarium cleaning. Norbo notifies you at the right time, and you can mark the reminder as done straight from the notification, without opening the app.
 
-COMPLETE HEALTH TIMELINE
-Track vaccines, vet visits, treatments, weight, water parameters, feeding, allergies, medications. Every event has photos, notes, attachments, and cost. When someone asks "which vaccine did they get?" or "how much did they weigh six months ago?" you find it in two seconds.
+HEALTH HISTORY
+Track vaccines, vet visits, treatments, weight, water parameters, feeding, allergies and medications. Each event can hold notes, attachments and a cost. When someone asks "which vaccine did they get?" or "how much did they weigh six months ago?", the answer is right there.
 
-PHOTO ALBUM
-All your pet's photos in one place, organized chronologically.
+PHOTO ALBUMS
+All your pet's photos in one place, sorted by date.
 
-EXPENSE TRACKING
-Vet, food, accessories, grooming: discover what you're really spending, per pet and per category.
+EXPENSES
+Log spending on vet care, food, accessories and grooming, and see how much goes to each pet and each category.
 
-CARE GUIDES
-Handcrafted care information for every animal category. Not a substitute for your vet, but a helping hand to never forget the basics.
+TOOLS AND GUIDES
+The Services section has calculators and guides picked for the animals you keep: food and water needs, toxic foods and plants, minimum cage and terrarium sizes. Results are estimates and don't replace your vet.
 
-SERIOUS PRIVACY
-- No advertising
+PRIVACY
+- No ads
 - No data sold to third parties
-- Export all your data anytime
-- Delete account and data with one tap
+- Delete your account and data from the app whenever you want
 
 FREE
-Norbo is completely free. No subscriptions, no in-app purchases, no paywalls.
+Norbo is free: no subscriptions, in-app purchases or paid features.
 
-Built with care for every species.
+Developed in Italy.

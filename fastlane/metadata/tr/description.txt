@@ -23,8 +23,7 @@ Her hayvan kategorisi için özenle hazırlanmış bakım bilgileri. Veterinerin
 CİDDİ GİZLİLİK
 - Reklam yok
 - Verileriniz üçüncü taraflara satılmaz
-- Tüm verilerinizi istediğiniz zaman dışa aktarın
-- Hesap ve veriler tek dokunuşla silinir
+- Hesap ve veriler doğrudan uygulamadan silinir
 
 ÜCRETSİZ
 Norbo tamamen ücretsizdir. Abonelik yok, uygulama içi satın alma yok, ödeme duvarı yok.

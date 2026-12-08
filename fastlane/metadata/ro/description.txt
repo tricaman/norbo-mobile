@@ -23,8 +23,7 @@ Informații de îngrijire pregătite manual pentru fiecare categorie de animal. 
 CONFIDENȚIALITATE SERIOASĂ
 - Fără reclame
 - Datele tale nu sunt vândute către terți
-- Exportă toate datele oricând
-- Șterge contul și datele cu o singură atingere
+- Șterge contul și datele direct din aplicație
 
 GRATUIT
 Norbo este complet gratuit. Fără abonamente, fără achiziții în aplicație, fără paywall.

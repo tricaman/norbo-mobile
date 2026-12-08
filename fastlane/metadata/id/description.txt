@@ -23,8 +23,7 @@ Informasi perawatan yang dirakit dengan hati-hati untuk setiap kategori hewan. B
 PRIVASI YANG SUNGGUH-SUNGGUH
 - Tanpa iklan
 - Tidak menjual data ke pihak ketiga
-- Ekspor semua data Anda kapan saja
-- Hapus akun dan data dengan satu tap
+- Hapus akun dan data langsung dari aplikasi
 
 GRATIS
 Norbo sepenuhnya gratis. Tanpa langganan, tanpa pembelian dalam aplikasi, tanpa paywall.
