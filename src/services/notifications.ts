@@ -12,6 +12,7 @@ import {
   setBackgroundMessageHandler,
 } from "@react-native-firebase/messaging";
 import { BADGE_DATA_TYPE } from "@/shared/gamification-contract";
+import i18n from "@/i18n";
 import { INBOX_NOTIFICATION_ID_KEY } from "@/shared/notifications-contract";
 import { addDays } from "date-fns";
 import { Linking, Platform } from "react-native";
@@ -21,6 +22,7 @@ import {
 } from "./campaign-targets";
 import { notificationsInboxApi } from "./notifications-inbox.api";
 import { registerPushToken } from "./push-registration";
+import { reminderActionLabels } from "./reminder-action-labels";
 import { remindersApi } from "./reminders.api";
 
 const ANDROID_CHANNEL_DEFAULT = "default";
@@ -28,7 +30,10 @@ const ANDROID_CHANNEL_REMINDERS = "reminders";
 const IOS_CATEGORY_REMINDERS = "REMINDER_ACTIONS";
 
 async function ensureAndroidChannel(): Promise<void> {
-  if (Platform.OS !== "android") return;
+  if (Platform.OS !== "android") {
+    return;
+  }
+
   await notifee.createChannel({
     id: ANDROID_CHANNEL_DEFAULT,
     name: "Notifications",
@@ -43,18 +48,29 @@ async function ensureAndroidChannel(): Promise<void> {
   });
 }
 
+function currentReminderActionLabels(): { done: string; snooze: string } {
+  return reminderActionLabels((key) => i18n.t(key));
+}
+
 async function ensureIosCategories(): Promise<void> {
-  if (Platform.OS !== "ios") return;
+  if (Platform.OS !== "ios") {
+    return;
+  }
+
+  const labels = currentReminderActionLabels();
+
   await notifee.setNotificationCategories([
     {
       id: IOS_CATEGORY_REMINDERS,
       actions: [
-        { id: "done", title: "Done" },
-        { id: "snooze_24h", title: "Tomorrow" },
+        { id: "done", title: labels.done },
+        { id: "snooze_24h", title: labels.snooze },
       ],
     },
   ]);
 }
+
+let _languageListenerAttached = false;
 
 /**
  * Request notification permissions, set up channels/categories, register
@@ -62,12 +78,22 @@ async function ensureIosCategories(): Promise<void> {
  */
 export async function initNotifications(): Promise<void> {
   const settings = await notifee.requestPermission();
+
   if (settings.authorizationStatus === AuthorizationStatus.DENIED) {
     return;
   }
 
   await ensureAndroidChannel();
   await ensureIosCategories();
+
+  // iOS stores category button titles at registration, so a language switch
+  // must re-register them; Android labels are built per notification.
+  if (!_languageListenerAttached) {
+    _languageListenerAttached = true;
+    i18n.on("languageChanged", () => {
+      void ensureIosCategories();
+    });
+  }
 
   await registerPushToken();
 
@@ -93,7 +119,9 @@ export async function initNotifications(): Promise<void> {
 export function getNavTargetFromData(
   data: Record<string, unknown> | undefined,
 ): string | null {
-  if (!data) return null;
+  if (!data) {
+    return null;
+  }
 
   // Checked first: campaign payloads are self-describing, and a campaign
   // linking to a news item also carries `newsId`. Dispatching on the exact
@@ -103,11 +131,13 @@ export function getNavTargetFromData(
   }
 
   const reminderId = data["reminderId"];
+
   if (typeof reminderId === "string" && reminderId) {
     return `/reminder/${reminderId}`;
   }
 
   const newsId = data["newsId"];
+
   if (data["type"] === "news" && typeof newsId === "string" && newsId) {
     return `/news/${newsId}`;
   }
@@ -115,6 +145,7 @@ export function getNavTargetFromData(
   // Badge unlocks. The detail is a sheet, not a route, so the target is the
   // grid screen with the badge pre-selected via a query param.
   const badgeId = data["badgeId"];
+
   if (
     data["type"] === BADGE_DATA_TYPE &&
     typeof badgeId === "string" &&
@@ -128,7 +159,7 @@ export function getNavTargetFromData(
 
 /**
  * Mark the inbox mirror of a tapped push as read, if the payload carries the
- * row id (`INBOX_NOTIFICATION_ID_KEY` — pushes sent before the API injected
+ * row id (`INBOX_NOTIFICATION_ID_KEY`; pushes sent before the API injected
  * it simply lack the key). Never throws, so it is safe to fire-and-forget;
  * resolves `true` only when a row was actually marked, letting callers
  * refresh the inbox/badge caches only when something changed.
@@ -137,12 +168,18 @@ async function markInboxRead(
   data: Record<string, unknown> | undefined,
 ): Promise<boolean> {
   const id = data?.[INBOX_NOTIFICATION_ID_KEY];
-  if (typeof id !== "string" || !id) return false;
+
+  if (typeof id !== "string" || !id) {
+    return false;
+  }
+
   try {
     await notificationsInboxApi.markRead(id);
+
     return true;
   } catch (e) {
     console.warn("[notifications] mark inbox read failed:", e);
+
     return false;
   }
 }
@@ -152,7 +189,11 @@ async function openDeepLink(
   data: Record<string, unknown> | undefined,
 ): Promise<void> {
   const route = getNavTargetFromData(data);
-  if (!route) return;
+
+  if (!route) {
+    return;
+  }
+
   try {
     await Linking.openURL(`norbo://${route.replace(/^\//, "")}`);
   } catch (e) {
@@ -172,6 +213,7 @@ async function displayNotification(
   const title = data["title"] ?? data["notifee_title"] ?? "norbo";
   const body = data["body"] ?? data["notifee_body"] ?? "";
   const isReminder = data["action"] === "reminder";
+  const labels = currentReminderActionLabels();
 
   await notifee.displayNotification({
     title,
@@ -185,8 +227,8 @@ async function displayNotification(
       pressAction: { id: "default" },
       actions: isReminder
         ? [
-            { title: "Done", pressAction: { id: "done" } },
-            { title: "Tomorrow", pressAction: { id: "snooze_24h" } },
+            { title: labels.done, pressAction: { id: "done" } },
+            { title: labels.snooze, pressAction: { id: "snooze_24h" } },
           ]
         : undefined,
     },
@@ -205,14 +247,19 @@ async function handleReminderAction(detail: {
   notification?: { id?: string; data?: Record<string, unknown> };
 }): Promise<void> {
   const reminderId = detail.notification?.data?.["reminderId"];
-  if (typeof reminderId !== "string" || !reminderId) return;
+
+  if (typeof reminderId !== "string" || !reminderId) {
+    return;
+  }
 
   const actionId = detail.pressAction?.id;
+
   try {
     if (actionId === "done") {
       await remindersApi.complete(reminderId);
     } else if (actionId === "snooze_24h") {
       const until = addDays(new Date(), 1).toISOString();
+
       await remindersApi.snooze(reminderId, until);
     }
   } catch (e) {
@@ -250,15 +297,21 @@ export function setupMessageHandlers(opts: MessageHandlerOptions = {}): void {
       // ignore
     }
   }
+
   _fgUnsubscribers = [];
 
   const unsubMessage = onMessage(getMessaging(), async (remoteMessage) => {
-    if (!remoteMessage.data) return;
+    if (!remoteMessage.data) {
+      return;
+    }
+
     const data = remoteMessage.data as Record<string, string>;
+
     // The inbox row was written server-side when the push was delivered, so
-    // let the caller refresh the list and the tab badge — neither polls, and
+    // let the caller refresh the list and the tab badge: neither polls, and
     // the `(tabs)` layout stays mounted, so nothing else would move it.
     opts.onForegroundMessage?.();
+
     try {
       await displayNotification(data);
     } catch (e) {
@@ -273,8 +326,10 @@ export function setupMessageHandlers(opts: MessageHandlerOptions = {}): void {
         await handleReminderAction(
           detail as Parameters<typeof handleReminderAction>[0],
         );
+
         return;
       }
+
       if (type === EventType.PRESS) {
         if (detail.notification?.id) {
           await notifee.cancelNotification(detail.notification.id);
@@ -282,26 +337,29 @@ export function setupMessageHandlers(opts: MessageHandlerOptions = {}): void {
         // Concurrent with navigation: marking read must not delay the deep
         // link, and the cache refresh fires only once the server confirmed.
         void markInboxRead(detail.notification?.data).then((marked) => {
-          if (marked) opts.onInboxRead?.();
+          if (marked) {
+            opts.onInboxRead?.();
+          }
         });
+
         await openDeepLink(detail.notification?.data);
       }
     },
   );
   _fgUnsubscribers.push(unsubForeground);
 
-  // iOS: notifications delivered while the app is in background/killed are
-  // displayed by the OS itself (from the `aps.alert` the worker sends), NOT by
-  // Notifee — so their tap is reported by RN Firebase, not by Notifee's events.
-  // Route it through the same table so tapping a news push opens the article,
-  // matching Android. On Android these pushes are data-only (Notifee-rendered),
-  // so this never fires there — no double handling.
+  // iOS: in background/killed the OS displays the push itself (`aps.alert`),
+  // so the tap is reported by RN Firebase, not by Notifee. Android pushes are
+  // data-only (Notifee-rendered), so this never fires there.
   const unsubOpened = onNotificationOpenedApp(
     getMessaging(),
     async (remoteMessage) => {
       void markInboxRead(remoteMessage?.data).then((marked) => {
-        if (marked) opts.onInboxRead?.();
+        if (marked) {
+          opts.onInboxRead?.();
+        }
       });
+
       await openDeepLink(remoteMessage?.data);
     },
   );
@@ -317,29 +375,40 @@ export async function handleInitialNotification(): Promise<string | null> {
     // Notifee-rendered notifications (Android; iOS foreground) that cold-started
     // the app.
     const initial = await notifee.getInitialNotification();
+
     if (initial?.notification) {
       const { id, data } = initial.notification;
-      if (id) await notifee.cancelNotification(id);
+
+      if (id) {
+        await notifee.cancelNotification(id);
+      }
+
       // Fire-and-forget: cold-start navigation must not wait on the network.
       // The inbox list refetches on tab focus and the badge polls, so the
       // read state converges even without an explicit cache refresh here.
       void markInboxRead(data);
       const route = getNavTargetFromData(data);
-      if (route) return route;
+
+      if (route) {
+        return route;
+      }
     }
 
     // iOS: a notification the OS displayed itself (background/killed, from
     // `aps.alert`) is not a Notifee notification, so a cold-start tap surfaces
     // through RN Firebase instead. Android data-only pushes never reach here.
     const fcmInitial = await getInitialNotification(getMessaging());
+
     if (fcmInitial?.data) {
       void markInboxRead(fcmInitial.data);
+
       return getNavTargetFromData(fcmInitial.data);
     }
 
     return null;
   } catch (e) {
     console.warn("[notifications] handleInitialNotification failed:", e);
+
     return null;
   }
 }
@@ -350,8 +419,12 @@ export async function handleInitialNotification(): Promise<string | null> {
  */
 export function registerBackgroundHandler(): void {
   setBackgroundMessageHandler(getMessaging(), async (remoteMessage) => {
-    if (!remoteMessage.data) return;
+    if (!remoteMessage.data) {
+      return;
+    }
+
     const data = remoteMessage.data as Record<string, string>;
+
     try {
       await displayNotification(data);
     } catch (e) {
@@ -367,16 +440,19 @@ export function registerBackgroundHandler(): void {
       await handleReminderAction(
         detail as Parameters<typeof handleReminderAction>[0],
       );
+
       return;
     }
+
     if (type === EventType.PRESS) {
       if (detail.notification?.id) {
         await notifee.cancelNotification(detail.notification.id);
       }
       // Started before the deep link so it doesn't delay opening the app;
-      // awaited after so the headless task stays alive until the PATCH lands
-      // — by the time `_layout`'s foreground refresh fires, the row is read.
+      // awaited after so the headless task stays alive until the PATCH lands:
+      // by the time `_layout`'s foreground refresh fires, the row is read.
       const marking = markInboxRead(detail.notification?.data);
+
       await openDeepLink(detail.notification?.data);
       await marking;
     }
