@@ -1,6 +1,4 @@
 Neu in dieser Version:
 
-• Neu: Bewerte norbo in den Einstellungen und schreib direkt im Store eine Rezension.
-• Neues Design im Service-Tab: hervorgehobene und Premium-Tools erkennst du jetzt auf einen Blick.
-• Einheitlichere Bezeichnungen und Farben in der gesamten Liste.
-• Kleine optische Verbesserungen in den Orte-Karten.
+• Neu: saisonale Themes. An Feiertagen macht sich norbo schick, mit Schnee, Herzen und Blumen auf der Startseite, in den Tabs und auf den Karten deiner Tiere.
+• Ein kurzer Gruß von uns auf der Startseite, in deiner Sprache. Mit einem Tipp geschlossen.

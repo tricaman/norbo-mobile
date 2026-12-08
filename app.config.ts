@@ -56,7 +56,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: appName,
   slug: "norbo",
-  version: "1.13.0",
+  version: "1.14.0",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   scheme: "norbo",
@@ -66,10 +66,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     supportsTablet: true,
     bundleIdentifier,
     // Numerazione PER-APP e indipendente da UAT: la fonte di verità è lo store
-    // dell'app prod, non questo file. Ultimo su TestFlight prod: 10 (1.12.0,
-    // letto via ASC API il 2026-10-03). Ultimo UAT: 7 (cronologia separata,
+    // dell'app prod, non questo file. Ultimo su App Store prod: 11 (1.13.0,
+    // letto via ASC API il 2026-12-08). Ultimo UAT: 7 (cronologia separata,
     // non confrontare i due numeri).
-    buildNumber: "11",
+    buildNumber: "12",
     googleServicesFile: `./${firebaseDir}/GoogleService-Info.plist`,
     // Adds the `com.apple.developer.applesignin` entitlement (["Default"]) at
     // prebuild for every variant — required by the native Sign in with Apple
@@ -116,9 +116,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     predictiveBackGestureEnabled: false,
     package: bundleIdentifier,
     // Fonte di verità = Play Console, non questo file. Il prossimo è il massimo
-    // su TUTTI i track + 1: production 23, alpha 9, beta 7, internal 2 → 24
-    // (letto via Play API il 2026-10-03).
-    versionCode: 24,
+    // su TUTTI i track + 1: production 24, alpha 9, beta 7, internal 2 → 25
+    // (letto via Play API il 2026-12-08).
+    versionCode: 25,
     googleServicesFile: `./${firebaseDir}/google-services.json`,
     // Google Maps SDK key (tool "luoghi dog friendly") — SOLO Android: iOS usa
     // Apple Maps (PROVIDER_DEFAULT) e non richiede chiavi. ECCEZIONE alla

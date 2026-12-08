@@ -1,6 +1,4 @@
 Nouveautés de cette version :
 
-• Nouveau : notez norbo depuis les Paramètres et laissez un avis directement sur le store.
-• Nouveau design de l'onglet Services : les outils en vedette et premium se repèrent d'un coup d'œil.
-• Libellés et couleurs plus cohérents dans toute la liste.
-• Petites retouches visuelles dans les fiches des lieux.
+• Nouveau : les thèmes de saison. Pendant les fêtes, norbo se pare de neige, de cœurs et de fleurs sur l'accueil, les onglets et les fiches de vos animaux.
+• Un petit message de notre part sur l'accueil, dans votre langue. Il se ferme d'un geste.

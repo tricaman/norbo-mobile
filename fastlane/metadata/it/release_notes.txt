@@ -1,6 +1,4 @@
 Novità di questa versione:
 
-• Novità: valuta norbo dalle impostazioni e lascia una recensione direttamente sullo store.
-• Nuova grafica della tab Servizi: gli strumenti in evidenza e premium si riconoscono a colpo d'occhio.
-• Etichette e colori più coerenti in tutta la lista dei servizi.
-• Piccoli ritocchi visivi nelle schede dei luoghi.
+• Novità: i temi stagionali. Durante le feste norbo si veste a tema, con neve, cuori e fiori sulla Home, sulle schede e sulle card dei tuoi animali.
+• Un breve saluto da parte nostra in Home, nella tua lingua. Lo chiudi con un tocco.

@@ -1,6 +1,4 @@
 Noutăți în această versiune:
 
-• Nou: evaluează norbo din Setări și lasă o recenzie direct în magazin.
-• Aspect nou pentru tabul Servicii: instrumentele recomandate și premium se recunosc dintr-o privire.
-• Etichete și culori mai consecvente în toată lista de servicii.
-• Mici retușuri vizuale în fișele locurilor.
+• Nou: teme de sezon. De sărbători norbo se îmbracă de gală, cu zăpadă, inimioare și flori pe ecranul principal, în file și pe cardurile animalelor tale.
+• Un scurt mesaj de la noi pe ecranul principal, în limba ta. Îl închizi cu o atingere.

@@ -1,6 +1,4 @@
 Novidades desta versão:
 
-• Novo: avalie o norbo pelas Configurações e deixe sua avaliação direto na loja.
-• Novo visual da aba Serviços: as ferramentas em destaque e premium ficam fáceis de identificar.
-• Rótulos e cores mais consistentes em toda a lista de serviços.
-• Pequenos ajustes visuais nas fichas de lugares.
+• Novo: temas sazonais. Nas datas especiais o norbo se enfeita, com neve, corações e flores na tela inicial, nas abas e nos cartões dos seus animais.
+• Uma breve mensagem nossa na tela inicial, no seu idioma. Feche com um toque.

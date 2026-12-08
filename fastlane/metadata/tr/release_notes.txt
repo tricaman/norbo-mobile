@@ -1,6 +1,4 @@
 Bu sürümdeki yenilikler:
 
-• Yeni: norbo'yu Ayarlar'dan değerlendirin ve doğrudan mağazada yorum bırakın.
-• Hizmetler sekmesi yenilendi: öne çıkan ve premium araçlar artık ilk bakışta belli oluyor.
-• Tüm hizmet listesinde daha tutarlı etiketler ve renkler.
-• Yer kartlarında küçük görsel iyileştirmeler.
+• Yeni: mevsimlik temalar. Özel günlerde norbo süslenir; ana sayfada, sekmelerde ve hayvanlarının kartlarında kar, kalpler ve çiçekler.
+• Ana sayfada, senin dilinde bizden kısa bir mesaj. Tek dokunuşla kapat.
