@@ -1,4 +1,5 @@
 What's new in this version:
 
-• New: seasonal themes. During the holidays norbo dresses up, with snow, hearts and flowers on Home, the tabs and your pets' cards.
-• A short greeting from us on Home, in your language. Close it with one tap.
+• Expenses now use your phone's currency, or the one you already use, and you can type cents with a comma or a point.
+• Texts, dates and plurals revised in all 16 languages. In Arabic and Urdu the app now reads from right to left.
+• Fixed the terms of service link at sign-up and a few missing icons.

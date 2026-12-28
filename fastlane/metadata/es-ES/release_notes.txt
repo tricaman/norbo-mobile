@@ -1,4 +1,5 @@
 Novedades de esta versión:
 
-• Nuevo: temas de temporada. En las fiestas norbo se viste para la ocasión, con nieve, corazones y flores en Inicio, las pestañas y las fichas de tus animales.
-• Un breve saludo nuestro en Inicio, en tu idioma. Se cierra con un toque.
+• Los gastos usan ahora la moneda de tu teléfono, o la que ya utilizas, y puedes escribir los céntimos con coma o con punto.
+• Hemos completado las traducciones que faltaban y las fechas ya aparecen en español.
+• Corregidos el enlace a los términos de servicio al registrarte y algunos iconos que faltaban.

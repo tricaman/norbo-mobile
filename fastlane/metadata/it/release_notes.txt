@@ -1,4 +1,5 @@
 Novità di questa versione:
 
-• Novità: i temi stagionali. Durante le feste norbo si veste a tema, con neve, cuori e fiori sulla Home, sulle schede e sulle card dei tuoi animali.
-• Un breve saluto da parte nostra in Home, nella tua lingua. Lo chiudi con un tocco.
+• Le spese ora usano la valuta del tuo telefono, o quella che usi già, e puoi scrivere i centesimi con la virgola.
+• Testi, date e plurali rivisti in tutte le 16 lingue. In arabo e urdu l'app si legge da destra a sinistra.
+• Corretti il link ai termini di servizio durante la registrazione e alcune icone mancanti.

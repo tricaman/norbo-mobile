@@ -1,4 +1,5 @@
 Neu in dieser Version:
 
-• Neu: saisonale Themes. An Feiertagen macht sich norbo schick, mit Schnee, Herzen und Blumen auf der Startseite, in den Tabs und auf den Karten deiner Tiere.
-• Ein kurzer Gruß von uns auf der Startseite, in deiner Sprache. Mit einem Tipp geschlossen.
+• Ausgaben stehen jetzt in der Währung deines Telefons oder in der, die du schon nutzt, und Cent kannst du mit Komma oder Punkt eingeben.
+• Fehlende Übersetzungen ergänzt, Datumsangaben stehen jetzt auf Deutsch.
+• Behoben: der Link zu den Nutzungsbedingungen bei der Anmeldung und einige fehlende Symbole.

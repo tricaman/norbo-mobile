@@ -1,4 +1,5 @@
 Bu sürümdeki yenilikler:
 
-• Yeni: mevsimlik temalar. Özel günlerde norbo süslenir; ana sayfada, sekmelerde ve hayvanlarının kartlarında kar, kalpler ve çiçekler.
-• Ana sayfada, senin dilinde bizden kısa bir mesaj. Tek dokunuşla kapat.
+• Giderler artık telefonunun para birimini ya da zaten kullandığın para birimini kullanıyor; kuruşları virgülle veya noktayla yazabilirsin.
+• Eksik çeviriler tamamlandı ve tarihler artık Türkçe.
+• Kayıt sırasındaki hizmet şartları bağlantısı ve bazı eksik simgeler düzeltildi.

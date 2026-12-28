@@ -1,4 +1,5 @@
 Novidades desta versão:
 
-• Novo: temas sazonais. Nas datas especiais o norbo se enfeita, com neve, corações e flores na tela inicial, nas abas e nos cartões dos seus animais.
-• Uma breve mensagem nossa na tela inicial, no seu idioma. Feche com um toque.
+• As despesas agora usam a moeda do seu celular, ou a que você já usa, e os centavos podem ser digitados com vírgula ou ponto.
+• Completamos as traduções que faltavam, e as datas aparecem em português.
+• Corrigidos o link dos termos de serviço no cadastro e alguns ícones que faltavam.

@@ -1,4 +1,5 @@
 Yang baru di versi ini:
 
-• Baru: tema musiman. Saat hari raya, norbo berdandan dengan salju, hati, dan bunga di Beranda, tab, dan kartu hewanmu.
-• Ucapan singkat dari kami di Beranda, dalam bahasamu. Tutup dengan sekali ketuk.
+• Pengeluaran kini memakai mata uang ponselmu, atau yang sudah kamu pakai, dan angka desimal bisa ditulis dengan koma atau titik.
+• Terjemahan yang belum ada sudah dilengkapi, dan tanggal kini tampil dalam bahasa Indonesia.
+• Memperbaiki tautan ketentuan layanan saat mendaftar dan beberapa ikon yang hilang.
