@@ -1,6 +1,6 @@
 import { isRtlLanguage } from "@/seasons/season.utils";
 import { reloadAppAsync } from "expo";
-import { I18nManager } from "react-native";
+import { I18nManager, Platform, Settings } from "react-native";
 import { createMMKV } from "react-native-mmkv";
 
 const storage = createMMKV({ id: "norbo-layout" });
@@ -34,6 +34,12 @@ export function syncLayoutDirection(language: string): void {
     storage.remove(REQUESTED_KEY);
 
     return;
+  }
+
+  if (Platform.OS === "ios") {
+    // iOS aligns a text by the language of the app, not by the layout. Read
+    // when the app opens, so it takes effect from the next launch.
+    Settings.set({ AppleLanguages: [language] });
   }
 
   I18nManager.allowRTL(rtl);

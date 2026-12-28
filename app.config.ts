@@ -164,7 +164,19 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     "expo-font",
-    "expo-localization",
+    [
+      "expo-localization",
+      {
+        // Without the list iOS takes the app as English only: it lists no
+        // other language on the App Store and aligns Arabic text to the left.
+        supportedLocales: {
+          ios: [
+            "en", "ar", "bn", "de", "es", "fr", "hi", "id",
+            "it", "ja", "pt-BR", "ro", "ru", "tr", "ur", "zh-Hans",
+          ],
+        },
+      },
+    ],
     "@react-native-community/datetimepicker",
     [
       "expo-splash-screen",
