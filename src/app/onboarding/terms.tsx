@@ -24,7 +24,7 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
  * - This screen has no back button: the user cannot bypass it.
  */
 export default function OnboardingTermsScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const setUser = useAuthStore((s) => s.setUser);
   const user = useAuthStore((s) => s.user);
@@ -62,7 +62,9 @@ export default function OnboardingTermsScreen() {
           style={styles.linkRow}
           scale="row"
           haptic="light"
-          onPress={() => void Linking.openURL(TERMS_URL)}
+          onPress={() =>
+            void Linking.openURL(legalUrl("terms", i18n.language))
+          }
         >
           <IconSymbol
             name="doc.text"
