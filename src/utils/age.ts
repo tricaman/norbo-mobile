@@ -31,19 +31,19 @@ export function formatPetAge(
   const days = differenceInDays(now, birth);
   if (days < 7) {
     if (days < 1) return null;
-    return `${days} ${t(days === 1 ? "petDetail.ageDay" : "petDetail.ageDays")}`;
+    return t("petDetail.ageDays", { count: days });
   }
 
   const weeks = differenceInWeeks(now, birth);
   if (weeks < 8) {
-    return `${weeks} ${t(weeks === 1 ? "petDetail.ageWeek" : "petDetail.ageWeeks")}`;
+    return t("petDetail.ageWeeks", { count: weeks });
   }
 
   const months = differenceInMonths(now, birth);
   if (months < 24) {
-    return `${months} ${t(months === 1 ? "petDetail.ageMonth" : "petDetail.ageMonths")}`;
+    return t("petDetail.ageMonths", { count: months });
   }
 
   const years = differenceInYears(now, birth);
-  return `${years} ${t(years === 1 ? "petDetail.ageYear" : "petDetail.ageYears")}`;
+  return t("petDetail.ageYears", { count: years });
 }

@@ -3,10 +3,10 @@ import { CATEGORY_META } from "@/components/pets/wizard/category-meta";
 import { PetCategoryIcon } from "@/components/pets/wizard/PetCategoryIcon";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { useCompleteReminder } from "@/hooks/useReminders";
+import { formatDate } from "@/i18n/format-date";
 import { ReminderSubjectType, type Reminder } from "@/types/reminder.types";
 import type { Pet } from "@/types/pet.types";
 import { format, isPast, isToday, isTomorrow, parseISO } from "date-fns";
-import { enUS, it as itLocale } from "date-fns/locale";
 import { Image } from "expo-image";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -50,7 +50,6 @@ export function HomeReminderRow({
 }: HomeReminderRowProps) {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
-  const dateLocale = i18n.language.startsWith("it") ? itLocale : enUS;
 
   const due = parseISO(reminder.dueAt);
   const overdue = isPast(due) && !isToday(due);
@@ -61,8 +60,8 @@ export function HomeReminderRow({
     ? t("petDetail.timeline.pillToday")
     : isTomorrow(due)
       ? t("petDetail.timeline.pillTomorrow")
-      : format(due, "d MMM", { locale: dateLocale });
-  const dateSubtitle = `${dayLabel} · ${format(due, "HH:mm", { locale: dateLocale })}`;
+      : formatDate(due, "dayMonth", i18n.language);
+  const dateSubtitle = `${dayLabel} · ${format(due, "HH:mm")}`;
 
   const title = pet ? `${pet.name} · ${reminder.title}` : reminder.title;
   const meta = pet ? CATEGORY_META[pet.category] : null;

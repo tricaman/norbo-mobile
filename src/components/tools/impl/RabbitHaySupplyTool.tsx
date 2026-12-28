@@ -4,11 +4,12 @@ import { QueryBoundary } from "@/components/ui/QueryBoundary";
 import { useSmallMammals } from "@/hooks/useDogs";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useWeightHistory } from "@/hooks/useWeightHistory";
+import { formatDate } from "@/i18n/format-date";
 import { careKnowledgeApi } from "@/services/care-knowledge.api";
 import type { ServiceToolInput } from "@/shared/services-contract";
 import type { HayConfig } from "@/types/care-knowledge.types";
 import { useQuery } from "@tanstack/react-query";
-import { addDays, format } from "date-fns";
+import { addDays } from "date-fns";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
@@ -21,7 +22,7 @@ const RabbitHaySupplyTool: ToolComponent<"rabbit-hay-supply"> = ({
   initialInputs,
   onInputsChange,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { smallMammals } = useSmallMammals();
   const [petId, setPetId] = React.useState<string | null>(null);
   const selected = smallMammals.find((p) => p.id === petId) ?? smallMammals[0] ?? null;
@@ -104,7 +105,7 @@ const RabbitHaySupplyTool: ToolComponent<"rabbit-hay-supply"> = ({
               />
               <ToolResultCard
                 label={t("tools.rabbitHaySupply.reorderDate")}
-                value={format(reorderDate, "dd/MM/yyyy")}
+                value={formatDate(reorderDate, "medium", i18n.language)}
                 caption={t("tools.rabbitHaySupply.disclaimer")}
               />
               {selected ? (

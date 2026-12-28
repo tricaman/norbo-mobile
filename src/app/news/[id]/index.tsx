@@ -6,9 +6,8 @@ import { Screen } from "@/components/ui/Screen";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useNewsItem } from "@/hooks/useNews";
+import { formatDate } from "@/i18n/format-date";
 import type { NewsItem } from "@/types/news.types";
-import { format, parseISO } from "date-fns";
-import { enUS, it as itLocale } from "date-fns/locale";
 import { Image } from "expo-image";
 import { useLocalSearchParams } from "expo-router";
 import React from "react";
@@ -35,15 +34,12 @@ function NewsArticle({ item }: { item: NewsItem }): React.JSX.Element {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const insets = useSafeAreaInsets();
-  const dateLocale = i18n.language?.startsWith("it") ? itLocale : enUS;
 
   const color = NEWS_CATEGORY_COLORS[item.category] ?? theme.colors.primary;
   const categoryLabel = t(
     `news.categories.${item.category}` as "news.categories.PRODUCT",
   );
-  const dateLabel = format(parseISO(item.publishedAt), "d MMMM yyyy", {
-    locale: dateLocale,
-  });
+  const dateLabel = formatDate(item.publishedAt, "full", i18n.language);
 
   return (
     <>

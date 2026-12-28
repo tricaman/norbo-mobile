@@ -4,11 +4,11 @@ import { IconSymbol } from "@/components/ui/IconSymbol";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useMutation } from "@/hooks/useMutation";
 import { useCompletePetEvent } from "@/hooks/usePetEvents";
+import { formatDate } from "@/i18n/format-date";
 import { petEventsApi } from "@/services/pet-events.api";
 import type { PetEvent, PetEventTimeline } from "@/types/pet-event.types";
 import { PetEventStatus } from "@/types/pet-event.types";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { format, parseISO } from "date-fns";
 import { useRouter } from "expo-router";
 import React, { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -33,12 +33,12 @@ type ListItem =
   | { kind: "section"; label: string }
   | { kind: "event"; event: PetEvent };
 
-function groupByMonth(events: PetEvent[]): ListItem[] {
+function groupByMonth(events: PetEvent[], language: string): ListItem[] {
   const items: ListItem[] = [];
   let lastKey = "";
   for (const event of events) {
     const raw = event.occurredAt ?? event.scheduledFor;
-    const monthKey = raw ? format(parseISO(raw), "MMMM yyyy") : "";
+    const monthKey = raw ? formatDate(raw, "monthYear", language) : "";
     if (monthKey !== lastKey) {
       items.push({ kind: "section", label: monthKey });
       lastKey = monthKey;
@@ -53,7 +53,7 @@ export function PetTimeline({
   onScroll,
   contentInsetTop = 0,
 }: PetTimelineProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -116,11 +116,11 @@ export function PetTimeline({
         kind: "section",
         label: t("petDetail.timeline.sectionPast"),
       });
-      items.push(...groupByMonth(allPast));
+      items.push(...groupByMonth(allPast, i18n.language));
     }
 
     return items;
-  }, [allUpcoming, allPast, t]);
+  }, [allUpcoming, allPast, t, i18n.language]);
 
   const handlePress = useCallback(
     (event: PetEvent) => {

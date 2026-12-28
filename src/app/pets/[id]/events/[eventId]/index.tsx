@@ -1,5 +1,6 @@
 import { queryClient } from "@/app/_layout";
 import { NorboPressable } from "@/components/CustomPressable";
+import { formatCurrency } from "@/components/expenses/money";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { QueryBoundary } from "@/components/ui/QueryBoundary";
 import { Screen } from "@/components/ui/Screen";
@@ -7,11 +8,11 @@ import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useMutation } from "@/hooks/useMutation";
 import { useCompletePetEvent } from "@/hooks/usePetEvents";
+import { formatDate } from "@/i18n/format-date";
 import { petEventsApi } from "@/services/pet-events.api";
 import type { PetEvent } from "@/types/pet-event.types";
 import { PetEventStatus } from "@/types/pet-event.types";
 import { useQuery } from "@tanstack/react-query";
-import { format, parseISO } from "date-fns";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -41,7 +42,7 @@ export default function EventDetailScreen() {
 }
 
 function EventDetail({ petId, event }: { petId: string; event: PetEvent }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -84,7 +85,7 @@ function EventDetail({ petId, event }: { petId: string; event: PetEvent }) {
     `petDetail.timeline.types.${event.type}` as "petDetail.timeline.types.VACCINATION",
   );
   const dateStr = event.occurredAt ?? event.scheduledFor;
-  const dateLabel = dateStr ? format(parseISO(dateStr), "d MMMM yyyy") : "";
+  const dateLabel = dateStr ? formatDate(dateStr, "full", i18n.language) : "";
 
   return (
     <>
@@ -167,7 +168,7 @@ function EventDetail({ petId, event }: { petId: string; event: PetEvent }) {
             <Text
               style={[styles.costText, { color: theme.colors.textPrimary }]}
             >
-              {event.cost} {event.currency}
+              {formatCurrency(event.cost, event.currency, i18n.language)}
             </Text>
           </View>
         ) : null}

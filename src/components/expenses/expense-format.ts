@@ -16,19 +16,6 @@ export const EXPENSE_CATEGORY_ICON: Record<ExpenseCategory, string> = {
   [ExpenseCategory.OTHER]: "creditcard",
 };
 
-export function formatCurrency(amount: number, currency: string): string {
-  const safeCurrency = currency || "EUR";
-  try {
-    return new Intl.NumberFormat(undefined, {
-      style: "currency",
-      currency: safeCurrency,
-      maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
-    }).format(amount);
-  } catch {
-    return `${amount.toFixed(2)} ${safeCurrency}`;
-  }
-}
-
 export function formatTrendPercent(percent: number | null): string | null {
   if (percent === null) return null;
   const rounded = Math.round(percent);

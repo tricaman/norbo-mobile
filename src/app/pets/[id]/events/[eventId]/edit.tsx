@@ -1,4 +1,5 @@
 import { queryClient } from "@/app/_layout";
+import { parseAmount } from "@/components/expenses/money";
 import type { EventFormValues } from "@/components/health-timeline/EventForm";
 import {
   buildExtra,
@@ -90,7 +91,7 @@ function EditForm({ petId, event }: { petId: string; event: PetEvent }) {
       petEventsApi.update(petId, event.id, {
         title: values.title,
         description: values.description ?? undefined,
-        cost: values.cost ? parseFloat(values.cost) : undefined,
+        cost: values.cost ? parseAmount(values.cost) : undefined,
         mediaAssetIds: values.mediaAssetIds ?? [],
         occurredAt:
           values.mode === "past" && values.occurredAt

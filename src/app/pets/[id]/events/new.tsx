@@ -1,4 +1,5 @@
 import { queryClient } from "@/app/_layout";
+import { parseAmount } from "@/components/expenses/money";
 import type { EventFormValues } from "@/components/health-timeline/EventForm";
 import {
   buildExtra,
@@ -7,6 +8,7 @@ import {
 } from "@/components/health-timeline/EventForm";
 import { Screen } from "@/components/ui/Screen";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
+import { getExpenseCurrency } from "@/hooks/useExpenseCurrency";
 import { useForm } from "@/hooks/useForm";
 import { useMutation } from "@/hooks/useMutation";
 import { expensesApi } from "@/services/expenses.api";
@@ -48,13 +50,14 @@ export default function NewEventScreen() {
   });
 
   const { mutate, isPending } = useMutation({
-    mutationFn: (values: EventFormValues) =>
+    mutationFn: async (values: EventFormValues) =>
       petEventsApi.create(petId, {
         mode: values.mode,
         type: values.type,
         title: values.title,
         description: values.description ?? undefined,
-        cost: values.cost ? parseFloat(values.cost) : undefined,
+        cost: values.cost ? parseAmount(values.cost) : undefined,
+        currency: values.cost ? await getExpenseCurrency() : undefined,
         mediaAssetIds:
           values.mediaAssetIds && values.mediaAssetIds.length > 0
             ? values.mediaAssetIds
@@ -79,7 +82,7 @@ export default function NewEventScreen() {
       router.back();
 
       // Inline expense creation — fire-and-forget; event save already succeeded.
-      const cost = parseFloat(values.cost ?? "0");
+      const cost = parseAmount(values.cost ?? "0");
       if (
         values.createExpense &&
         values.mode === "past" &&
@@ -95,13 +98,11 @@ export default function NewEventScreen() {
         // created event lives at `response.data`.
         const createdEventId = response.data.id;
 
-        // Currency is intentionally omitted so the backend can apply the
-        // user's preferred currency. Hardcoding "EUR" here was producing
-        // mixed-currency summaries that couldn't be aggregated correctly.
         void expensesApi
           .create({
             petId,
             amount: cost,
+            currency: response.data.currency,
             category,
             occurredAt: values.occurredAt.toISOString(),
             petEventId: createdEventId,

@@ -6,10 +6,11 @@ import {
   ToolSection,
 } from "@/components/tools/ui";
 import { useDebounce } from "@/hooks/useDebounce";
+import { formatDate } from "@/i18n/format-date";
 import { petsApi } from "@/services/pets.api";
 import type { ServiceToolInput } from "@/shared/services-contract";
 import { useQuery } from "@tanstack/react-query";
-import { addDays, format } from "date-fns";
+import { addDays } from "date-fns";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
@@ -23,7 +24,7 @@ const FoodConsumptionTool: ToolComponent<"food-consumption"> = ({
   initialInputs,
   onInputsChange,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const petsQuery = useQuery({
     queryKey: ["pets"],
     queryFn: () => petsApi.list().then((r) => r.data),
@@ -95,7 +96,7 @@ const FoodConsumptionTool: ToolComponent<"food-consumption"> = ({
           />
           <ToolResultCard
             label={t("tools.foodConsumption.reorderDate")}
-            value={format(reorderDate, "dd/MM/yyyy")}
+            value={formatDate(reorderDate, "medium", i18n.language)}
           />
           {pet ? (
             <ConsumableReminderButton

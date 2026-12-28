@@ -728,7 +728,8 @@ const it = {
         placeholder: "cerca un luogo o un indirizzo",
         sectionPlaces: "luoghi",
         sectionAddresses: "indirizzi",
-        cityCount: "{{count}} luoghi",
+        cityCount_one: "{{count}} luogo",
+        cityCount_other: "{{count}} luoghi",
         empty: "nessun risultato, prova con il nome del comune",
         degraded: "ricerca indirizzi non disponibile: mostriamo solo i nostri luoghi",
       },
@@ -1206,8 +1207,8 @@ const it = {
   homeGreeting: {
     helloWithName: "ciao, {{name}}",
     helloFallback: "ciao",
-    todayOne: "1 cosa oggi",
-    todayMany: "{{count}} cose oggi",
+    today_one: "{{count}} cosa oggi",
+    today_other: "{{count}} cose oggi",
     allClear: "tutto sotto controllo",
   },
 
@@ -1497,14 +1498,14 @@ const it = {
   },
 
   petDetail: {
-    ageDay: "giorno",
-    ageDays: "giorni",
-    ageWeek: "settimana",
-    ageWeeks: "settimane",
-    ageMonth: "mese",
-    ageMonths: "mesi",
-    ageYear: "anno",
-    ageYears: "anni",
+    ageDays_one: "{{count}} giorno",
+    ageDays_other: "{{count}} giorni",
+    ageWeeks_one: "{{count}} settimana",
+    ageWeeks_other: "{{count}} settimane",
+    ageMonths_one: "{{count}} mese",
+    ageMonths_other: "{{count}} mesi",
+    ageYears_one: "{{count}} anno",
+    ageYears_other: "{{count}} anni",
     sterilized: "sterilizzato/a",
     editPhoto: "modifica foto",
     tabs: {
@@ -1513,7 +1514,6 @@ const it = {
       expenses: "spese",
       weight: "peso",
       booklet: "libretto",
-      care: "cura",
     },
     stats: {
       weight: "peso",
@@ -1555,7 +1555,6 @@ const it = {
       },
     },
     photos: {
-      empty: "le foto compariranno qui",
       addPhoto: "aggiungi foto",
     },
     expenses: {
@@ -1570,9 +1569,6 @@ const it = {
       latest: "peso attuale",
       chartMinData: "registra almeno 2 pesate per vedere il grafico",
       history: "storico",
-    },
-    care: {
-      empty: "i consigli di cura arriveranno presto",
     },
     booklet: {
       identitySection: "dati identificativi",
@@ -1631,8 +1627,8 @@ const it = {
     emptyAlbumSubtitle: "aggiungi foto a questo album",
     noAlbums: "nessun album",
     noAlbumsSubtitle: "crea un album per organizzare le foto del tuo animale",
-    photoCount: "{{count}} foto",
-    photoCount_plural: "{{count}} foto",
+    photoCount_one: "{{count}} foto",
+    photoCount_other: "{{count}} foto",
   },
   avatar: {
     changePhoto: "cambia foto",

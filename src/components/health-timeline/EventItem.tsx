@@ -1,10 +1,12 @@
 import { NorboPressable } from "@/components/CustomPressable";
+import { formatCurrency } from "@/components/expenses/money";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { springs } from "@/hooks/useSpring";
+import { formatDate } from "@/i18n/format-date";
+import { FORWARD } from "@/i18n/layout-direction";
 import type { PetEvent } from "@/types/pet-event.types";
 import { PetEventStatus, PetEventType } from "@/types/pet-event.types";
-import { format, isToday, isTomorrow, parseISO } from "date-fns";
-import { enUS, it as itLocale } from "date-fns/locale";
+import { isToday, isTomorrow, parseISO } from "date-fns";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Text, View } from "react-native";
@@ -77,7 +79,6 @@ export function EventItem({
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const translateX = useSharedValue(0);
-  const dateLocale = i18n.language.startsWith("it") ? itLocale : enUS;
 
   const isScheduled = event.status === PetEventStatus.SCHEDULED;
   const isCancelled = event.status === PetEventStatus.CANCELLED;
@@ -88,11 +89,14 @@ export function EventItem({
   const panGesture = Gesture.Pan()
     .activeOffsetX([-10, 10])
     .onUpdate((e) => {
-      const clamped = Math.max(-totalActionWidth, Math.min(0, e.translationX));
+      const clamped = Math.max(
+        -totalActionWidth,
+        Math.min(0, e.translationX * FORWARD),
+      );
       translateX.value = clamped;
     })
     .onEnd((e) => {
-      if (e.translationX < SWIPE_THRESHOLD) {
+      if (e.translationX * FORWARD < SWIPE_THRESHOLD) {
         translateX.value = withSpring(-totalActionWidth, springs.snappy);
       } else {
         translateX.value = withSpring(0, springs.snappy);
@@ -101,7 +105,12 @@ export function EventItem({
     .runOnJS(false);
 
   const animatedRow = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.value }],
+    transform: [{ translateX: translateX.value * FORWARD }],
+  }));
+
+  // At rest a long label would peek out from behind the card's round corner.
+  const animatedActions = useAnimatedStyle(() => ({
+    opacity: translateX.value < 0 ? 1 : 0,
   }));
 
   function close() {
@@ -129,9 +138,7 @@ export function EventItem({
 
   const dateStr = event.occurredAt ?? event.scheduledFor;
   const date = dateStr ? parseISO(dateStr) : null;
-  const dateLabel = date
-    ? format(date, "d MMM yyyy", { locale: dateLocale })
-    : "";
+  const dateLabel = date ? formatDate(date, "medium", i18n.language) : "";
 
   const typeLabel = t(
     `petDetail.timeline.types.${event.type}` as "petDetail.timeline.types.VACCINATION",
@@ -153,7 +160,9 @@ export function EventItem({
   return (
     <View style={styles.container}>
       {/* Action buttons revealed on swipe */}
-      <View style={[styles.actions, { width: totalActionWidth }]}>
+      <Animated.View
+        style={[styles.actions, { width: totalActionWidth }, animatedActions]}
+      >
         {isScheduled && onComplete ? (
           <SwipeAction
             icon="checkmark"
@@ -195,7 +204,7 @@ export function EventItem({
           haptic="error"
           onPress={handleDelete}
         />
-      </View>
+      </Animated.View>
 
       {/* Swipeable row */}
       <GestureDetector gesture={panGesture}>
@@ -296,7 +305,7 @@ export function EventItem({
                 style={[styles.cost, { color: theme.colors.textSecondary }]}
                 numberOfLines={1}
               >
-                {`€${event.cost}`}
+                {formatCurrency(event.cost, event.currency, i18n.language)}
               </Text>
             ) : null}
           </NorboPressable>

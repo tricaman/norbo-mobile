@@ -3,6 +3,7 @@ import { IconSymbol } from "@/components/ui/IconSymbol";
 import { PeriodChips, type Period } from "@/components/ui/PeriodChips";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useWeightHistory } from "@/hooks/useWeightHistory";
+import { formatDate } from "@/i18n/format-date";
 import type { PetCategory } from "@/types/pet.types";
 import { formatWeight } from "@/utils/weight";
 import { useRouter } from "expo-router";
@@ -27,7 +28,7 @@ export function PetWeightTab({
   onScroll,
   contentInsetTop = 0,
 }: PetWeightTabProps): React.ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -204,7 +205,7 @@ export function PetWeightTab({
             <Text
               style={[styles.historyDate, { color: theme.colors.textTertiary }]}
             >
-              {new Date(record.occurredAt).toLocaleDateString()}
+              {formatDate(record.occurredAt, "medium", i18n.language)}
             </Text>
           </View>
         ))}

@@ -45,11 +45,7 @@ export function HomeGreeting({ onPressAdd }: HomeGreetingProps) {
     : t("homeGreeting.helloFallback");
 
   const todayLabel =
-    todayCount === 0
-      ? null
-      : todayCount === 1
-        ? t("homeGreeting.todayOne")
-        : t("homeGreeting.todayMany", { count: todayCount });
+    todayCount === 0 ? null : t("homeGreeting.today", { count: todayCount });
 
   const allClear = t("homeGreeting.allClear");
   const subtitle = todayLabel ? `${todayLabel} · ${allClear}` : allClear;

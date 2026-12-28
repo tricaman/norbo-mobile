@@ -2,6 +2,7 @@ import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useBooklet } from "@/hooks/useBooklet";
+import { formatDate } from "@/i18n/format-date";
 import { petEventsApi } from "@/services/pet-events.api";
 import type { PetBooklet } from "@/types/booklet.types";
 import type { PetEvent } from "@/types/pet-event.types";
@@ -62,6 +63,7 @@ const IDENTITY_FIELDS: { key: keyof PetBooklet; labelKey: string }[] = [
 
 function buildIdentityRows(
   booklet: PetBooklet | null,
+  language: string,
 ): { labelKey: string; value: string }[] {
   if (!booklet) return [];
   return IDENTITY_FIELDS.flatMap((f) => {
@@ -70,7 +72,7 @@ function buildIdentityRows(
       value = booklet.allergies.length > 0 ? booklet.allergies.join(", ") : null;
     } else if (f.key === "microchipImplantedAt") {
       value = booklet.microchipImplantedAt
-        ? new Date(booklet.microchipImplantedAt).toLocaleDateString()
+        ? formatDate(booklet.microchipImplantedAt, "medium", language)
         : null;
     } else {
       value = (booklet[f.key] as string | null) ?? null;
@@ -84,7 +86,7 @@ export function PetBookletTab({
   onScroll,
   contentInsetTop = 0,
 }: PetBookletTabProps): React.ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -110,7 +112,7 @@ export function PetBookletTab({
   };
 
   const booklet = bookletQuery.data ?? null;
-  const identityRows = buildIdentityRows(booklet);
+  const identityRows = buildIdentityRows(booklet, i18n.language);
   const events: PetEvent[] = registryQuery.data
     ? [...registryQuery.data.upcoming, ...registryQuery.data.past]
     : [];
@@ -273,7 +275,7 @@ export function PetBookletTab({
                     {t(
                       `petDetail.timeline.types.${event.type}` as "petDetail.timeline.types.VACCINATION",
                     )}
-                    {date ? ` · ${new Date(date).toLocaleDateString()}` : ""}
+                    {date ? ` · ${formatDate(date, "medium", i18n.language)}` : ""}
                   </Text>
                 </View>
                 <IconSymbol

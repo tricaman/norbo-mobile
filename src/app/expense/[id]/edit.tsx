@@ -1,5 +1,6 @@
 import { queryClient } from "@/app/_layout";
 import { NorboPressable } from "@/components/CustomPressable";
+import { parseAmount } from "@/components/expenses/money";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import {
   SingleSelectSheet,
@@ -30,7 +31,7 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { z } from "zod";
 
 const editSchema = z.object({
-  amount: z.string().refine((v) => parseFloat(v) > 0, "required"),
+  amount: z.string().refine((v) => parseAmount(v) > 0, "required"),
   category: z.nativeEnum(ExpenseCategory),
   occurredAt: z.date(),
   description: z.string().max(500).nullable().optional(),
@@ -73,7 +74,7 @@ function EditForm({ expense }: { expense: Expense }): React.JSX.Element {
   const { mutate, isPending } = useMutation({
     mutationFn: (values: EditFormValues) =>
       expensesApi.update(expense.id, {
-        amount: parseFloat(values.amount),
+        amount: parseAmount(values.amount),
         category: values.category,
         occurredAt: values.occurredAt.toISOString(),
         description: values.description ?? null,

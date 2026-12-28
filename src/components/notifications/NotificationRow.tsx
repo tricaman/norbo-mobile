@@ -1,8 +1,7 @@
 import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
+import { formatDate } from "@/i18n/format-date";
 import type { InboxNotification } from "@/types/notifications.types";
-import { format } from "date-fns";
-import { enUS, it as itLocale } from "date-fns/locale";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
@@ -21,11 +20,10 @@ export function NotificationRow({
   const { theme } = useUnistyles();
   const read = !!item.readAt;
 
-  const dateLocale = i18n.language?.startsWith("it") ? itLocale : enUS;
   const dateLabel = (() => {
     const d = new Date(item.createdAt);
     if (Number.isNaN(d.getTime())) return "";
-    return format(d, "d MMM", { locale: dateLocale });
+    return formatDate(d, "dayMonth", i18n.language);
   })();
 
   return (

@@ -7,12 +7,11 @@ import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useMutation } from "@/hooks/useMutation";
 import { useCompleteReminder } from "@/hooks/useReminders";
+import { formatDate } from "@/i18n/format-date";
 import { remindersApi } from "@/services/reminders.api";
 import type { Reminder } from "@/types/reminder.types";
 import { ReminderStatus } from "@/types/reminder.types";
 import { useQuery } from "@tanstack/react-query";
-import { format, parseISO } from "date-fns";
-import { enUS, it as itLocale } from "date-fns/locale";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -47,7 +46,6 @@ function ReminderDetail({
   const { theme } = useUnistyles();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const dateLocale = i18n.language.startsWith("it") ? itLocale : enUS;
 
   const canTransition =
     reminder.status === ReminderStatus.PENDING ||
@@ -138,9 +136,7 @@ function ReminderDetail({
     );
   }
 
-  const dueLabel = format(parseISO(reminder.dueAt), "PPP", {
-    locale: dateLocale,
-  });
+  const dueLabel = formatDate(reminder.dueAt, "full", i18n.language);
   const subjectLabel = t(
     `reminders.subject.${reminder.subjectType}` as "reminders.subject.HEALTH_EVENT",
   );
@@ -307,9 +303,7 @@ function ReminderDetail({
                   ]}
                 >
                   {t("reminderDetail.snoozedUntil", {
-                    date: format(parseISO(reminder.snoozedUntil), "PPP", {
-                      locale: dateLocale,
-                    }),
+                    date: formatDate(reminder.snoozedUntil, "full", i18n.language),
                   })}
                 </Text>
               </View>
@@ -327,9 +321,7 @@ function ReminderDetail({
                   ]}
                 >
                   {t("reminderDetail.completedAt", {
-                    date: format(parseISO(reminder.completedAt), "PPP", {
-                      locale: dateLocale,
-                    }),
+                    date: formatDate(reminder.completedAt, "full", i18n.language),
                   })}
                 </Text>
               </View>

@@ -1,10 +1,11 @@
+import { useExpenseCurrency } from "@/hooks/useExpenseCurrency";
 import type { ExpensePeriod, ExpenseSummary } from "@/types/expense.types";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
-import { formatCurrency } from "./expense-format";
+import { expenseCurrency, formatCurrency } from "./money";
 
 interface ExpensesHeroProps {
   summary: ExpenseSummary;
@@ -23,13 +24,15 @@ export function ExpensesHero({
   summary,
   period,
 }: ExpensesHeroProps): React.ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
+  const currency = useExpenseCurrency();
 
   const eyebrow = headerKeyForPeriod(period);
   const totalLabel = formatCurrency(
     summary.total.amount,
-    summary.total.currency,
+    expenseCurrency(summary.total, currency),
+    i18n.language,
   );
 
   return (

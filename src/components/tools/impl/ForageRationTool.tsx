@@ -10,6 +10,7 @@ import {
 } from "@/hooks/useDogs";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useWeightHistory } from "@/hooks/useWeightHistory";
+import { formatDate } from "@/i18n/format-date";
 import { careKnowledgeApi } from "@/services/care-knowledge.api";
 import type { ServiceToolInput } from "@/shared/services-contract";
 import type { ForageGuideline } from "@/types/care-knowledge.types";
@@ -26,7 +27,7 @@ const ForageRationTool: ToolComponent<"forage-ration"> = ({
   initialInputs,
   onInputsChange,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { farmAnimals } = useFarmAnimals();
   const { equines } = useEquines();
   const animals = [...farmAnimals, ...equines];
@@ -148,7 +149,7 @@ const ForageRationTool: ToolComponent<"forage-ration"> = ({
                   />
                   <ToolResultCard
                     label={t("tools.forageRation.reorderDate")}
-                    value={reorderDate.toLocaleDateString()}
+                    value={formatDate(reorderDate, "medium", i18n.language)}
                   />
                   {selected ? (
                     <ConsumableReminderButton

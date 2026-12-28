@@ -707,7 +707,8 @@ const en = {
         placeholder: "search for a place or address",
         sectionPlaces: "places",
         sectionAddresses: "addresses",
-        cityCount: "{{count}} places",
+        cityCount_one: "{{count}} place",
+        cityCount_other: "{{count}} places",
         empty: "no results. try the name of the town",
         degraded: "address search unavailable, showing our places only",
       },
@@ -1165,8 +1166,8 @@ const en = {
   homeGreeting: {
     helloWithName: "hi, {{name}}",
     helloFallback: "hi",
-    todayOne: "1 thing today",
-    todayMany: "{{count}} things today",
+    today_one: "{{count}} thing today",
+    today_other: "{{count}} things today",
     allClear: "all under control",
   },
   pets: {
@@ -1443,14 +1444,14 @@ const en = {
     bodyRequired: "enter a description",
   },
   petDetail: {
-    ageDay: "day",
-    ageDays: "days",
-    ageWeek: "week",
-    ageWeeks: "weeks",
-    ageMonth: "month",
-    ageMonths: "months",
-    ageYear: "year",
-    ageYears: "years",
+    ageDays_one: "{{count}} day",
+    ageDays_other: "{{count}} days",
+    ageWeeks_one: "{{count}} week",
+    ageWeeks_other: "{{count}} weeks",
+    ageMonths_one: "{{count}} month",
+    ageMonths_other: "{{count}} months",
+    ageYears_one: "{{count}} year",
+    ageYears_other: "{{count}} years",
     sterilized: "neutered",
     editPhoto: "edit photo",
     tabs: {
@@ -1459,7 +1460,6 @@ const en = {
       expenses: "expenses",
       weight: "weight",
       booklet: "booklet",
-      care: "care",
     },
     stats: {
       weight: "weight",
@@ -1501,7 +1501,6 @@ const en = {
       },
     },
     photos: {
-      empty: "photos will appear here",
       addPhoto: "add photo",
     },
     expenses: {
@@ -1516,9 +1515,6 @@ const en = {
       latest: "current weight",
       chartMinData: "log at least 2 weights to see the chart",
       history: "history",
-    },
-    care: {
-      empty: "care tips coming soon",
     },
     booklet: {
       identitySection: "identity details",
@@ -1575,8 +1571,8 @@ const en = {
     emptyAlbumSubtitle: "add photos to this album",
     noAlbums: "no albums yet",
     noAlbumsSubtitle: "create an album to organize your pet's photos",
-    photoCount: "{{count}} photo",
-    photoCount_plural: "{{count}} photos",
+    photoCount_one: "{{count}} photo",
+    photoCount_other: "{{count}} photos",
   },
   avatar: {
     changePhoto: "change photo",

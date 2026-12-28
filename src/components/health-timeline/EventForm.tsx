@@ -1,4 +1,5 @@
 import { NorboPressable } from "@/components/CustomPressable";
+import { parseAmount } from "@/components/expenses/money";
 import {
   AttachmentSection,
   MAX_ATTACHMENTS,
@@ -148,7 +149,7 @@ export function EventForm({
   const selectedType = useWatch({ control: form.control, name: "type" });
   const costValue = useWatch({ control: form.control, name: "cost" });
 
-  const parsedCost = parseFloat(costValue ?? "");
+  const parsedCost = parseAmount(costValue ?? "");
   const costIsValid = !isNaN(parsedCost) && parsedCost > 0;
 
   // Capability gates from the global PET_EVENT_CAPABILITIES map.

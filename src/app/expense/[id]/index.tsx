@@ -3,19 +3,18 @@ import { NorboPressable } from "@/components/CustomPressable";
 import {
   EXPENSE_CATEGORY_COLORS,
   EXPENSE_CATEGORY_ICON,
-  formatCurrency,
 } from "@/components/expenses/expense-format";
+import { formatCurrency } from "@/components/expenses/money";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { QueryBoundary } from "@/components/ui/QueryBoundary";
 import { Screen } from "@/components/ui/Screen";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useMutation } from "@/hooks/useMutation";
+import { formatDate } from "@/i18n/format-date";
 import { expensesApi } from "@/services/expenses.api";
 import type { Expense } from "@/types/expense.types";
 import { useQuery } from "@tanstack/react-query";
-import { format, parseISO } from "date-fns";
-import { enUS, it as itLocale } from "date-fns/locale";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
@@ -45,7 +44,6 @@ function ExpenseDetail({ expense }: { expense: Expense }): React.JSX.Element {
   const { theme } = useUnistyles();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const dateLocale = i18n.language?.startsWith("it") ? itLocale : enUS;
 
   const { mutate: deleteMutation } = useMutation({
     mutationFn: () => expensesApi.delete(expense.id),
@@ -78,9 +76,7 @@ function ExpenseDetail({ expense }: { expense: Expense }): React.JSX.Element {
   const color =
     EXPENSE_CATEGORY_COLORS[expense.category] ?? theme.colors.primary;
   const icon = EXPENSE_CATEGORY_ICON[expense.category] ?? "creditcard";
-  const dateLabel = format(parseISO(expense.occurredAt), "d MMMM yyyy", {
-    locale: dateLocale,
-  });
+  const dateLabel = formatDate(expense.occurredAt, "full", i18n.language);
   const categoryLabel = t(
     `expenses.categories.${expense.category}` as "expenses.categories.VET",
   );
@@ -122,7 +118,7 @@ function ExpenseDetail({ expense }: { expense: Expense }): React.JSX.Element {
               <IconSymbol name={icon} size={22} tintColor={color} />
             </View>
             <Text style={[styles.amount, { color: theme.colors.textPrimary }]}>
-              {formatCurrency(expense.amount, expense.currency)}
+              {formatCurrency(expense.amount, expense.currency, i18n.language)}
             </Text>
           </View>
           <Text

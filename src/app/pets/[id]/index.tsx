@@ -13,18 +13,16 @@ import { PetExpensesTab } from "@/components/pets/expenses/PetExpensesTab";
 import { PetPhotosTab } from "@/components/pets/photos/PetPhotosTab";
 import { PetWeightTab } from "@/components/pets/weights/PetWeightTab";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
-import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useMutation } from "@/hooks/useMutation";
 import { usePhotoCount } from "@/hooks/usePhotoAlbums";
 import { useWeightHistory } from "@/hooks/useWeightHistory";
+import { formatDate } from "@/i18n/format-date";
 import { petsApi } from "@/services/pets.api";
 import { remindersApi } from "@/services/reminders.api";
 import { LifeStatus, Sex, type Pet } from "@/types/pet.types";
 import { formatPetAge } from "@/utils/age";
 import { formatWeight } from "@/utils/weight";
 import { useQuery } from "@tanstack/react-query";
-import { format } from "date-fns";
-import { enUS, it as itLocale } from "date-fns/locale";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useCallback, useState } from "react";
@@ -45,8 +43,7 @@ type PetDetailTab =
   | "photos"
   | "expenses"
   | "weight"
-  | "booklet"
-  | "care";
+  | "booklet";
 
 const HERO_HEIGHT = 280;
 const COLLAPSED_HERO_HEIGHT = 56;
@@ -174,8 +171,6 @@ function PetDetailContent({ pet, petId }: { pet: Pet; petId: string }) {
   const photoCountLabel =
     photoCountQuery.data != null ? String(photoCountQuery.data) : "—";
 
-  const dateLocale = i18n.language.startsWith("it") ? itLocale : enUS;
-
   const nextReminderQuery = useQuery({
     queryKey: ["reminders", { petId, filter: "all" }],
     queryFn: () =>
@@ -185,9 +180,7 @@ function PetDetailContent({ pet, petId }: { pet: Pet; petId: string }) {
     enabled: !!petId && !isDeceased,
   });
   const nextReminderLabel = nextReminderQuery.data?.dueAt
-    ? format(new Date(nextReminderQuery.data.dueAt), "d MMM", {
-        locale: dateLocale,
-      })
+    ? formatDate(nextReminderQuery.data.dueAt, "dayMonth", i18n.language)
     : "—";
 
   const { mutate: deletePet } = useMutation({
@@ -257,23 +250,7 @@ function PetDetailContent({ pet, petId }: { pet: Pet; petId: string }) {
       label: t("petDetail.tabs.booklet"),
       icon: "doc.text",
     },
-    { key: "care", label: t("petDetail.tabs.care"), icon: "heart" },
   ];
-
-  const PLACEHOLDER: Record<PetDetailTab, { icon: string; message: string }> = {
-    timeline: {
-      icon: "calendar",
-      message: t("petDetail.timeline.empty"),
-    },
-    photos: { icon: "photo", message: t("petDetail.photos.empty") },
-    expenses: {
-      icon: "creditcard",
-      message: t("petDetail.expenses.empty"),
-    },
-    weight: { icon: "scalemass", message: t("petDetail.weight.empty") },
-    booklet: { icon: "doc.text", message: t("petDetail.booklet.registryEmpty") },
-    care: { icon: "heart", message: t("petDetail.care.empty") },
-  };
 
   const STATS: {
     icon: string;
@@ -332,42 +309,12 @@ function PetDetailContent({ pet, petId }: { pet: Pet; petId: string }) {
           onScroll={scrollHandler}
           contentInsetTop={headerHeight}
         />
-      ) : activeTab === "booklet" ? (
+      ) : (
         <PetBookletTab
           petId={petId}
           onScroll={scrollHandler}
           contentInsetTop={headerHeight}
         />
-      ) : (
-        <Animated.ScrollView
-          key={activeTab}
-          style={styles.tabContent}
-          onScroll={scrollHandler}
-          scrollEventThrottle={16}
-          contentContainerStyle={[
-            styles.tabContentInner,
-            {
-              paddingTop: headerHeight + theme.spacing["3xl"],
-              paddingBottom: SCREEN_BOTTOM_PADDING + insets.bottom,
-            },
-          ]}
-        >
-          <View style={styles.placeholder}>
-            <IconSymbol
-              name={PLACEHOLDER[activeTab].icon}
-              size={32}
-              tintColor={theme.colors.textTertiary}
-            />
-            <Text
-              style={[
-                styles.placeholderText,
-                { color: theme.colors.textTertiary },
-              ]}
-            >
-              {PLACEHOLDER[activeTab].message}
-            </Text>
-          </View>
-        </Animated.ScrollView>
       )}
 
       {/* ── Header overlay (absolute) ───────────────── */}
@@ -732,24 +679,6 @@ const styles = StyleSheet.create((theme) => ({
     top: 0,
     left: 0,
     right: 0,
-  },
-  tabContent: {
-    flex: 1,
-  },
-  tabContentInner: {
-    flexGrow: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingTop: theme.spacing["3xl"],
-  },
-  placeholder: {
-    alignItems: "center",
-    gap: theme.spacing.md,
-    paddingHorizontal: theme.spacing["3xl"],
-  },
-  placeholderText: {
-    ...theme.typography.footnote,
-    textAlign: "center",
   },
   // Collapsed header
   collapsedName: {

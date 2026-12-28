@@ -3,6 +3,7 @@ import { CategoryBreakdown } from "@/components/expenses/CategoryBreakdown";
 import { ExpenseHistoryRow } from "@/components/expenses/ExpenseHistoryRow";
 import { ExpensesHero } from "@/components/expenses/ExpensesHero";
 import { ExpenseTrendChart } from "@/components/expenses/ExpenseTrendChart";
+import { formatCurrency } from "@/components/expenses/money";
 import { PeriodChips } from "@/components/expenses/PeriodChips";
 import { PetFilterChips } from "@/components/expenses/PetFilterChips";
 import { IconSymbol } from "@/components/ui/IconSymbol";
@@ -27,7 +28,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 export default function ExpensesTab(): React.JSX.Element {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -184,11 +185,11 @@ export default function ExpensesTab(): React.JSX.Element {
                           { color: theme.colors.textPrimary },
                         ]}
                       >
-                        {new Intl.NumberFormat(undefined, {
-                          style: "currency",
-                          currency: summary.total.currency,
-                          maximumFractionDigits: 0,
-                        }).format(row.amount)}
+                        {formatCurrency(
+                          row.amount,
+                          summary.total.currency,
+                          i18n.language,
+                        )}
                       </Text>
                     </View>
                   ))}

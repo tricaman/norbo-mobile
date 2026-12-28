@@ -73,7 +73,8 @@ export const typography = {
   caption: {
     fontSize: s(11),
     fontWeight: "600" as const,
-    lineHeight: s(13),
+    // Devanagari and Bengali have marks above and below the letters.
+    lineHeight: s(16),
     letterSpacing: 0.08,
     textTransform: "uppercase" as const,
   },

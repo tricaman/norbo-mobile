@@ -1,8 +1,7 @@
 import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
+import { formatDate } from "@/i18n/format-date";
 import type { Expense } from "@/types/expense.types";
-import { format } from "date-fns";
-import { enUS, it as itLocale } from "date-fns/locale";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
@@ -10,8 +9,8 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import {
   EXPENSE_CATEGORY_COLORS,
   EXPENSE_CATEGORY_ICON,
-  formatCurrency,
 } from "./expense-format";
+import { formatCurrency } from "./money";
 
 interface ExpenseHistoryRowProps {
   item: Expense;
@@ -29,11 +28,10 @@ export function ExpenseHistoryRow({
   const color = EXPENSE_CATEGORY_COLORS[item.category] ?? theme.colors.primary;
   const icon = EXPENSE_CATEGORY_ICON[item.category] ?? "creditcard";
 
-  const dateLocale = i18n.language?.startsWith("it") ? itLocale : enUS;
   const dateLabel = (() => {
     const d = new Date(item.occurredAt);
     if (Number.isNaN(d.getTime())) return "";
-    return format(d, "d MMM", { locale: dateLocale });
+    return formatDate(d, "dayMonth", i18n.language);
   })();
 
   const categoryLabel = t(
@@ -67,7 +65,7 @@ export function ExpenseHistoryRow({
           style={[styles.cost, { color: theme.colors.textPrimary }]}
           numberOfLines={1}
         >
-          {formatCurrency(item.amount, item.currency)}
+          {formatCurrency(item.amount, item.currency, i18n.language)}
         </Text>
       </View>
     </NorboPressable>

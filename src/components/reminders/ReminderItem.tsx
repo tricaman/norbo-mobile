@@ -1,11 +1,12 @@
 import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { springs } from "@/hooks/useSpring";
+import { formatRelative } from "@/i18n/format-date";
+import { FORWARD } from "@/i18n/layout-direction";
 import type { Reminder } from "@/types/reminder.types";
 import { ReminderStatus, ReminderSubjectType } from "@/types/reminder.types";
 import type { HapticWeight } from "@/utils/haptics";
-import { formatDistanceToNowStrict, isPast, parseISO } from "date-fns";
-import { enUS, it as itLocale } from "date-fns/locale";
+import { isPast, parseISO } from "date-fns";
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Text, View } from "react-native";
@@ -115,7 +116,6 @@ export function ReminderItem({
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const translateX = useSharedValue(0);
-  const dateLocale = i18n.language.startsWith("it") ? itLocale : enUS;
 
   const canTransition =
     reminder.status === ReminderStatus.PENDING ||
@@ -186,11 +186,14 @@ export function ReminderItem({
   const panGesture = Gesture.Pan()
     .activeOffsetX([-10, 10])
     .onUpdate((e) => {
-      const clamped = Math.max(-totalActionWidth, Math.min(0, e.translationX));
+      const clamped = Math.max(
+        -totalActionWidth,
+        Math.min(0, e.translationX * FORWARD),
+      );
       translateX.value = clamped;
     })
     .onEnd((e) => {
-      if (e.translationX < SWIPE_THRESHOLD) {
+      if (e.translationX * FORWARD < SWIPE_THRESHOLD) {
         translateX.value = withSpring(-totalActionWidth, springs.snappy);
       } else {
         translateX.value = withSpring(0, springs.snappy);
@@ -199,7 +202,12 @@ export function ReminderItem({
     .runOnJS(false);
 
   const animatedRow = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.value }],
+    transform: [{ translateX: translateX.value * FORWARD }],
+  }));
+
+  // At rest a long label would peek out from behind the card's round corner.
+  const animatedActions = useAnimatedStyle(() => ({
+    opacity: translateX.value < 0 ? 1 : 0,
   }));
 
   function close(): void {
@@ -222,10 +230,7 @@ export function ReminderItem({
     );
   }
 
-  const relativeDate = formatDistanceToNowStrict(parseISO(reminder.dueAt), {
-    locale: dateLocale,
-    addSuffix: true,
-  });
+  const relativeDate = formatRelative(reminder.dueAt, i18n.language);
 
   const subjectLabel = t(
     `reminders.subject.${reminder.subjectType}` as "reminders.subject.HEALTH_EVENT",
@@ -248,7 +253,9 @@ export function ReminderItem({
 
   return (
     <View style={styles.container}>
-      <View style={[styles.actions, { width: totalActionWidth }]}>
+      <Animated.View
+        style={[styles.actions, { width: totalActionWidth }, animatedActions]}
+      >
         <SwipeAction
           icon="checkmark"
           label={t("reminders.actions.done")}
@@ -288,7 +295,7 @@ export function ReminderItem({
           haptic="error"
           onPress={handleDelete}
         />
-      </View>
+      </Animated.View>
 
       <GestureDetector gesture={panGesture}>
         <Animated.View

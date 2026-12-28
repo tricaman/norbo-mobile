@@ -1,3 +1,4 @@
+import { currencySymbol, formatCurrency } from "@/components/expenses/money";
 import { AddPetBanner } from "@/components/tools/AddPetBanner";
 import {
   ToolNumberField,
@@ -6,6 +7,7 @@ import {
   ToolUnitToggle,
 } from "@/components/tools/ui";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useExpenseCurrency } from "@/hooks/useExpenseCurrency";
 import { petsApi } from "@/services/pets.api";
 import { ExpenseCategory } from "@/shared/pet-event-schemas";
 import type { ServiceToolInput } from "@/shared/services-contract";
@@ -35,7 +37,8 @@ const MaintenanceCostTool: ToolComponent<"maintenance-cost"> = ({
   initialInputs,
   onInputsChange,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const currency = useExpenseCurrency();
   const petsQuery = useQuery({
     queryKey: ["pets"],
     queryFn: () => petsApi.list().then((r) => r.data),
@@ -83,7 +86,7 @@ const MaintenanceCostTool: ToolComponent<"maintenance-cost"> = ({
             label={t("tools.maintenanceCost.amount")}
             value={lines[cat].amount}
             onChangeValue={(v) => setLine(cat, { amount: v })}
-            unit="€"
+            unit={currencySymbol(currency, i18n.language)}
             placeholder="0"
           />
           <ToolUnitToggle<Frequency>
@@ -102,11 +105,11 @@ const MaintenanceCostTool: ToolComponent<"maintenance-cost"> = ({
         <>
           <ToolResultCard
             label={t("tools.maintenanceCost.monthly")}
-            value={`€ ${monthly.toFixed(2)}`}
+            value={formatCurrency(monthly, currency, i18n.language)}
           />
           <ToolResultCard
             label={t("tools.maintenanceCost.yearly")}
-            value={`€ ${(monthly * 12).toFixed(2)}`}
+            value={formatCurrency(monthly * 12, currency, i18n.language)}
           />
         </>
       ) : null}

@@ -1,5 +1,6 @@
 import { queryClient } from "@/app/_layout";
 import { NorboPressable } from "@/components/CustomPressable";
+import { parseAmount } from "@/components/expenses/money";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import {
   SingleSelectSheet,
@@ -12,6 +13,7 @@ import { Screen } from "@/components/ui/Screen";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
+import { getExpenseCurrency } from "@/hooks/useExpenseCurrency";
 import { useForm } from "@/hooks/useForm";
 import { useMediaUpload } from "@/hooks/useMediaUpload";
 import { useMutation } from "@/hooks/useMutation";
@@ -31,7 +33,7 @@ import { z } from "zod";
 
 const expenseFormSchema = z.object({
   petId: z.string().uuid({ message: "required" }),
-  amount: z.string().refine((v) => parseFloat(v) > 0, "required"),
+  amount: z.string().refine((v) => parseAmount(v) > 0, "required"),
   category: z.nativeEnum(ExpenseCategory),
   occurredAt: z.date(),
   description: z.string().max(500).nullable().optional(),
@@ -83,12 +85,11 @@ export default function NewExpenseScreen(): React.JSX.Element {
   });
 
   const { mutate, isPending } = useMutation({
-    mutationFn: (values: ExpenseFormValues) =>
+    mutationFn: async (values: ExpenseFormValues) =>
       expensesApi.create({
         petId: values.petId,
-        amount: parseFloat(values.amount),
-        // Currency intentionally omitted: backend resolves the user's
-        // preferred currency so cross-pet summaries stay aggregable.
+        amount: parseAmount(values.amount),
+        currency: await getExpenseCurrency(),
         category: values.category,
         description: values.description ?? null,
         occurredAt: values.occurredAt.toISOString(),

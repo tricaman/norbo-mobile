@@ -1,10 +1,11 @@
 import { NorboPressable } from "@/components/CustomPressable";
 import { CategoryBreakdown } from "@/components/expenses/CategoryBreakdown";
-import { formatCurrency } from "@/components/expenses/expense-format";
 import { ExpenseHistoryRow } from "@/components/expenses/ExpenseHistoryRow";
+import { expenseCurrency, formatCurrency } from "@/components/expenses/money";
 import { PeriodChips } from "@/components/expenses/PeriodChips";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
+import { useExpenseCurrency } from "@/hooks/useExpenseCurrency";
 import { expensesApi } from "@/services/expenses.api";
 import type { ExpensePeriod } from "@/types/expense.types";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
@@ -27,12 +28,13 @@ export function PetExpensesTab({
   onScroll,
   contentInsetTop = 0,
 }: PetExpensesTabProps): React.JSX.Element {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
   const [period, setPeriod] = useState<ExpensePeriod>("year");
+  const currency = useExpenseCurrency();
 
   const summaryQuery = useQuery({
     queryKey: ["expenses-summary", { period, petId }],
@@ -109,7 +111,11 @@ export function PetExpensesTab({
                     { color: theme.colors.textPrimary },
                   ]}
                 >
-                  {formatCurrency(summary.total.amount, summary.total.currency)}
+                  {formatCurrency(
+                    summary.total.amount,
+                    expenseCurrency(summary.total, currency),
+                    i18n.language,
+                  )}
                 </Text>
               </View>
               {summary.byCategory.length > 0 && (

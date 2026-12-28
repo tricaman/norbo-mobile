@@ -18,10 +18,9 @@ import DateTimePicker, {
   type AndroidNativeProps,
   type DateTimePickerEvent,
 } from "@react-native-community/datetimepicker";
-import { format } from "date-fns";
-import { enUS, it as itLocale } from "date-fns/locale";
 import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
+import { formatDate } from "@/i18n/format-date";
 
 interface DateFieldProps {
   /** Currently selected date (or `null` for unset). */
@@ -62,11 +61,10 @@ export function DateField({
   const [modalVisible, setModalVisible] = useState(false);
   const [draft, setDraft] = useState<Date | null>(null);
 
-  const locale = i18n.language?.startsWith("it") ? itLocale : enUS;
   const fallback = useMemo(() => maximumDate ?? new Date(), [maximumDate]);
 
   const displayText = value
-    ? format(value, "PPP", { locale })
+    ? formatDate(value, "full", i18n.language)
     : (placeholder ?? "");
 
   function handleNativeChange(_event: DateTimePickerEvent, date?: Date) {

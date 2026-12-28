@@ -7,7 +7,8 @@ import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { CategoryDonut } from "./CategoryDonut";
-import { EXPENSE_CATEGORY_COLORS, formatCurrency } from "./expense-format";
+import { EXPENSE_CATEGORY_COLORS } from "./expense-format";
+import { formatCurrency } from "./money";
 
 interface CategoryBreakdownProps {
   summary: ExpenseSummary;
@@ -16,7 +17,7 @@ interface CategoryBreakdownProps {
 export function CategoryBreakdown({
   summary,
 }: CategoryBreakdownProps): React.JSX.Element {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
 
   const slices = useMemo(
@@ -42,7 +43,7 @@ export function CategoryBreakdown({
           slices={slices}
           total={totalAmount}
           centerLabel={t("expenses.total")}
-          centerValue={formatCurrency(totalAmount, currency)}
+          centerValue={formatCurrency(totalAmount, currency, i18n.language)}
         />
         <View style={styles.legend}>
           {summary.byCategory.map((row) => (
@@ -68,7 +69,7 @@ function LegendRow({
   total: number;
   currency: string;
 }): React.JSX.Element {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const color = EXPENSE_CATEGORY_COLORS[row.category] ?? theme.colors.primary;
   const percent = total > 0 ? Math.round((row.amount / total) * 100) : 0;
@@ -90,7 +91,7 @@ function LegendRow({
         style={[styles.legendValue, { color: theme.colors.textPrimary }]}
         numberOfLines={1}
       >
-        {formatCurrency(row.amount, currency)}
+        {formatCurrency(row.amount, currency, i18n.language)}
       </Text>
       <Text
         style={[styles.legendPercent, { color: theme.colors.textTertiary }]}
