@@ -485,8 +485,8 @@ const styles = StyleSheet.create((theme) => ({
   attribution: {
     position: "absolute",
     bottom: theme.spacing.sm,
-    // The Google logo holds the other corner, and must stay readable.
-    [Platform.OS === "android" ? "right" : "left"]: theme.spacing.sm,
+    // The logo of the map holds the other corner, and must stay readable.
+    right: theme.spacing.sm,
     backgroundColor: theme.colors.surfaceOverlay,
     paddingHorizontal: theme.spacing.xs,
     borderRadius: theme.radius.xs,
