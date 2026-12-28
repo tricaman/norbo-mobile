@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { mediaApi, uploadFileToR2 } from "@/services/media.api";
@@ -366,7 +367,7 @@ const styles = StyleSheet.create((theme) => ({
   pdfLabel: {
     ...theme.typography.caption,
     fontWeight: "700",
-    letterSpacing: 0.5,
+    letterSpacing: tracking(0.5),
   },
   removeBadge: {
     position: "absolute",

@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import React from "react";
 import {
   Controller,
@@ -56,7 +57,7 @@ const styles = StyleSheet.create((theme) => ({
     ...theme.typography.footnote,
     color: theme.colors.primary,
     textTransform: "lowercase",
-    letterSpacing: 0.8,
+    letterSpacing: tracking(0.8),
   },
   input: {
     ...theme.typography.body,

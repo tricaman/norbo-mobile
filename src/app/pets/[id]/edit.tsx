@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { queryClient } from "@/app/_layout";
 import { NorboPressable } from "@/components/CustomPressable";
 import { AvatarUploader } from "@/components/media/AvatarUploader";
@@ -356,7 +357,7 @@ const styles = StyleSheet.create((theme) => ({
     ...theme.typography.footnote,
     color: theme.colors.primary,
     textTransform: "lowercase",
-    letterSpacing: 0.8,
+    letterSpacing: tracking(0.8),
     paddingTop: theme.spacing.sm,
     paddingBottom: theme.spacing.xs,
   },
@@ -406,7 +407,7 @@ const styles = StyleSheet.create((theme) => ({
   managementTitle: {
     ...theme.typography.caption,
     textTransform: "uppercase",
-    letterSpacing: 0.8,
+    letterSpacing: tracking(0.8),
     paddingHorizontal: theme.spacing.sm,
   },
   managementBtn: {

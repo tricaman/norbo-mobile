@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { NorboPressable } from "@/components/CustomPressable";
 import { ToolResultCard, ToolSection } from "@/components/tools/ui";
 import { QueryBoundary } from "@/components/ui/QueryBoundary";
@@ -171,7 +172,7 @@ const styles = StyleSheet.create((theme) => ({
     ...theme.typography.footnote,
     color: theme.colors.primary,
     textTransform: "lowercase",
-    letterSpacing: 1,
+    letterSpacing: tracking(1),
     paddingHorizontal: theme.spacing.xs,
   },
   picker: {

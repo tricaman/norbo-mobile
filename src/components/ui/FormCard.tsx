@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { Card } from "@/components/ui/Card";
 import { Divider } from "@/components/ui/Divider";
 import React from "react";
@@ -55,7 +56,7 @@ const styles = StyleSheet.create((theme) => ({
     ...theme.typography.footnote,
     color: theme.colors.primary,
     textTransform: "lowercase",
-    letterSpacing: 0.8,
+    letterSpacing: tracking(0.8),
     paddingBottom: theme.spacing.sm,
   },
 }));

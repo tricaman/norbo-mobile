@@ -1,3 +1,4 @@
+import { tracking } from "./tracking";
 import { Platform } from "react-native";
 import * as Device from "expo-device";
 
@@ -75,7 +76,7 @@ export const typography = {
     fontWeight: "600" as const,
     // Devanagari and Bengali have marks above and below the letters.
     lineHeight: s(16),
-    letterSpacing: 0.08,
+    letterSpacing: tracking(0.08),
     textTransform: "uppercase" as const,
   },
 } as const;
@@ -120,27 +121,27 @@ export const monoTypography = {
     fontSize: s(13),
     fontWeight: "500" as const,
     lineHeight: s(18),
-    letterSpacing: 0.5,
+    letterSpacing: tracking(0.5),
   },
   captionMono: {
     fontFamily: "DMMono-Regular",
     fontSize: s(11),
     fontWeight: "400" as const,
     lineHeight: s(14),
-    letterSpacing: 2,
+    letterSpacing: tracking(2),
   },
   labelMono: {
     fontFamily: "DMMono-Medium",
     fontSize: s(15),
     fontWeight: "500" as const,
     lineHeight: s(20),
-    letterSpacing: 1,
+    letterSpacing: tracking(1),
   },
   ttlMono: {
     fontFamily: "DMMono-Medium",
     fontSize: s(11),
     fontWeight: "500" as const,
     lineHeight: s(14),
-    letterSpacing: 0.5,
+    letterSpacing: tracking(0.5),
   },
 } as const;

@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { UpdateHeaderButton } from "@/components/app/UpdateHeaderButton";
 import { SeasonEmblem } from "@/components/season";
 import React from "react";
@@ -55,6 +56,6 @@ const styles = StyleSheet.create((theme) => ({
   title: {
     ...theme.typography.title1,
     color: theme.colors.textPrimary,
-    letterSpacing: 2,
+    letterSpacing: tracking(2),
   },
 }));

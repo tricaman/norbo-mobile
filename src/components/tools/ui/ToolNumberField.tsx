@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import React from "react";
 import { Text, TextInput, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
@@ -73,7 +74,7 @@ const styles = StyleSheet.create((theme) => ({
     ...theme.typography.footnote,
     color: theme.colors.primary,
     textTransform: "lowercase",
-    letterSpacing: 0.8,
+    letterSpacing: tracking(0.8),
   },
   inputRow: {
     flexDirection: "row",

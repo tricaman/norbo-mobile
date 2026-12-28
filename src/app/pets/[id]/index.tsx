@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { NorboPressable } from "@/components/CustomPressable";
 import { SeasonParticles } from "@/components/season";
 import { PetCategoryIcon } from "@/components/pets/wizard/PetCategoryIcon";
@@ -613,7 +614,7 @@ const styles = StyleSheet.create((theme) => ({
     ...theme.typography.caption,
     color: theme.colors.textOnPrimary,
     fontWeight: "600",
-    letterSpacing: 0.5,
+    letterSpacing: tracking(0.5),
   },
   heroName: {
     ...theme.typography.title1,

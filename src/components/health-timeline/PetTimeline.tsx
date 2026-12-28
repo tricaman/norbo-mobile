@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { queryClient } from "@/app/_layout";
 import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
@@ -298,7 +299,7 @@ const styles = StyleSheet.create((theme) => ({
   sectionLabel: {
     ...theme.typography.caption,
     fontWeight: "600",
-    letterSpacing: 0.6,
+    letterSpacing: tracking(0.6),
   },
   emptyState: {
     alignItems: "center",

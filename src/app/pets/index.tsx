@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { NorboPressable } from "@/components/CustomPressable";
 import { PetCard } from "@/components/pets/PetCard";
 import { PetsEmptyHero } from "@/components/pets/PetsEmptyHero";
@@ -217,7 +218,7 @@ const styles = StyleSheet.create((theme) => ({
   memorialTitle: {
     ...theme.typography.caption,
     textTransform: "uppercase",
-    letterSpacing: 0.8,
+    letterSpacing: tracking(0.8),
     flex: 1,
   },
   memorialGrid: {

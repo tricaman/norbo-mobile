@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import React, { useMemo } from "react";
 import { Text, View } from "react-native";
 import Svg, { Circle, G } from "react-native-svg";
@@ -122,7 +123,7 @@ const styles = StyleSheet.create((theme) => ({
   centerLabel: {
     ...theme.typography.caption,
     textTransform: "uppercase",
-    letterSpacing: 1,
+    letterSpacing: tracking(1),
   },
   centerValue: {
     ...theme.typography.title2,

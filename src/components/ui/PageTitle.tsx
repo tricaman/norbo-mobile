@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import React from "react";
 import { Text, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
@@ -72,7 +73,7 @@ const styles = StyleSheet.create((theme) => ({
   title: {
     flexShrink: 1,
     ...theme.typography.title1,
-    letterSpacing: 2,
+    letterSpacing: tracking(2),
   },
   subtitle: {
     ...theme.typography.footnote,

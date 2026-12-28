@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { queryClient } from "@/app/_layout";
 import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
@@ -427,7 +428,7 @@ const styles = StyleSheet.create((theme) => ({
   fieldLabel: {
     ...theme.typography.caption,
     fontWeight: "600",
-    letterSpacing: 0.5,
+    letterSpacing: tracking(0.5),
   },
   title: {
     ...theme.typography.title2,

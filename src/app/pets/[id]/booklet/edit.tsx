@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { queryClient } from "@/app/_layout";
 import { DateField } from "@/components/ui/DateField";
 import { FormCard } from "@/components/ui/FormCard";
@@ -282,7 +283,7 @@ const styles = StyleSheet.create((theme) => ({
     ...theme.typography.footnote,
     color: theme.colors.primary,
     textTransform: "lowercase",
-    letterSpacing: 0.8,
+    letterSpacing: tracking(0.8),
     paddingTop: theme.spacing.sm,
     paddingBottom: theme.spacing.xs,
   },

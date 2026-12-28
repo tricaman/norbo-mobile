@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import React from "react";
 import { StyleProp, Text, TextStyle } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -20,7 +21,7 @@ const styles = StyleSheet.create((theme) => ({
     ...theme.typography.footnote,
     color: theme.colors.primary,
     textTransform: "lowercase",
-    letterSpacing: 1,
+    letterSpacing: tracking(1),
     paddingHorizontal: theme.spacing.xs,
     paddingBottom: theme.spacing.xs,
   },

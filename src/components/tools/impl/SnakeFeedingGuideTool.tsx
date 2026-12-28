@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { ToolSpeciesChips } from "@/components/tools/ToolSpeciesChips";
 import { ToolNumberField, ToolResultCard, ToolSection, ToolUnitToggle } from "@/components/tools/ui";
 import { QueryBoundary } from "@/components/ui/QueryBoundary";
@@ -186,14 +187,14 @@ const styles = StyleSheet.create((theme) => ({
     ...theme.typography.footnote,
     color: theme.colors.primary,
     textTransform: "lowercase",
-    letterSpacing: 0.8,
+    letterSpacing: tracking(0.8),
   },
   noteBlock: { gap: theme.spacing.xs },
   noteLabel: {
     ...theme.typography.footnote,
     color: theme.colors.primary,
     textTransform: "lowercase",
-    letterSpacing: 1,
+    letterSpacing: tracking(1),
   },
   notes: { gap: theme.spacing.xs },
   note: { ...theme.typography.footnote, color: theme.colors.textSecondary },

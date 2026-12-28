@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { queryClient } from "@/app/_layout";
 import { NorboPressable } from "@/components/CustomPressable";
 import {
@@ -210,7 +211,7 @@ const styles = StyleSheet.create((theme) => ({
   fieldLabel: {
     ...theme.typography.caption,
     fontWeight: "600",
-    letterSpacing: 0.5,
+    letterSpacing: tracking(0.5),
   },
   receipt: { width: "100%", height: 200, borderRadius: theme.radius.md },
   deleteBtn: {

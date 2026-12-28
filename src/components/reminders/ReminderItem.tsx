@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { springs } from "@/hooks/useSpring";
@@ -492,6 +493,6 @@ const styles = StyleSheet.create((theme) => ({
   },
   metaOverdue: {
     fontWeight: "600",
-    letterSpacing: 0.2,
+    letterSpacing: tracking(0.2),
   },
 }));

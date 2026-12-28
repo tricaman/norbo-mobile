@@ -1,3 +1,4 @@
+import { tracking } from "@/theme/tracking";
 import { NorboPressable } from "@/components/CustomPressable";
 
 import { useAuth } from "@/hooks/useAuth";
@@ -165,7 +166,7 @@ const styles = StyleSheet.create((theme) => ({
   tagline: {
     fontFamily: "DMMono-Regular",
     fontSize: 11,
-    letterSpacing: 3,
+    letterSpacing: tracking(3),
     textTransform: "lowercase" as const,
     textAlign: "center" as const,
     color: theme.colors.textTertiary,
