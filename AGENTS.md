@@ -13,7 +13,7 @@ Bare Expo workflow, React Native 0.83+ New Architecture enabled. iOS + Android o
 - Native WebSocket API only. No socket.io-client.
 - All HTTP via `api.service.ts` (axios). Never import axios elsewhere.
 - Notifee handles all notifications. `PING_ACTIONS` category registered at app startup before any notification arrives.
-- date-fns only for dates. No moment.js, no dayjs, no raw Date manipulation.
+- date-fns only for dates. No moment.js, no dayjs, no raw Date manipulation. A date on screen goes through `src/i18n/format-date.ts` (see LANGUAGES).
 - English only: code, comments, logs, commit messages.
 - `src/shared/` mirrors framework-free contracts from norbo-api. Files with a "DO NOT EDIT" banner (e.g. `services-contract/`) are generated — edit the source in norbo-api and run `pnpm sync:contracts` there. The Services Tool System reads its `{ id, inputSchema, schemaVersion }` from `src/shared/services-contract`; the component + `persistsResult` flag are the frontend's own (see TOOLS).
 
@@ -44,7 +44,7 @@ Real tools live in `src/components/tools/impl/`, each a default-export `ToolComp
 - `DogCalorieTool` — **numeric calc** (RER/MER formula in-component; persists inputs; vet disclaimer).
 - `AquariumVolumeTool` — **geometric calc** (gross/effective volume + indicative stocking, L/gal toggle; persists inputs).
 - `ReptileGuideTool` — **structured content, no calc, no persistence**: fetches curated profiles from `careKnowledgeApi.reptileEnvironment()` (`/care-knowledge/...`), pre-selects by the pet's species, renders target temp/humidity ranges.
-- `PetPlacesTool` — **full-screen map** (a fourth pattern), a thin wrapper over the shared `places/PlacesMapView.tsx`, which takes `allowedKinds` / `defaultKinds` from `kind-meta.ts`. ONE map of all 10 kinds (`dog-friendly-places` was merged in on 2026-08-22): `ALL_PLACE_KINDS` is derived from `KIND_GROUPS`, the drawer's sections — adding a group (other species, amenity filters) is ONE entry there plus one i18n key, never a UI change and never a second tool. `defaultKinds` is what personalizes the first open (services for everyone, `DOG_ONLY_KINDS` only for dog owners via `useDogs`); a persisted selection always wins, so the wrapper waits for the pets query only when there is none. Never deref `KIND_META[kind]` directly: use `getKindMeta()` (a newer server can serve unknown kinds → crash). Engine details: `react-native-maps` `PROVIDER_DEFAULT` (Apple Maps iOS / Google Maps Android — Android key via `ANDROID_MAPS_API_KEY`, see `app.config.ts`), viewport-driven `usePlacesNearby` (bbox snapped to 2 decimals, 500 ms debounce, `keepPreviousData`, mirrors the server's 3° span cap), hand-rendered `supercluster` clustering (`tracksViewChanges={false}` on every marker is mandatory for FPS), inline `PlaceDetailSheet` Modal (no `router.push` — the tool stays pure), location permission requested ONLY from the "near me" FAB after an in-app rationale (never on mount; denied ⇒ map still fully works from the Italy fallback region). Persists the layer selection only — the contract schema deliberately has no coordinates. Supporting pieces in `src/components/tools/places/` (`kind-meta.ts` is the single source for per-kind icon/label). ODbL attribution must stay visible on the map. **Address search**: `useAddressSearch` always queries our own `/places/search` first (free) and only calls a geocoder when the server replies `confident: false`. `geocode.ts` is the ONLY file that branches on `Platform.OS`, and that split is a legal boundary, not a preference — Google's terms forbid showing Geocoding results next to a non-Google map, so iOS uses Apple's `CLGeocoder` (via expo-location, free, no permission needed) and Android uses our proxy. **Never add an iOS fallback to the proxy.** Layers are chosen in `PlaceFilterDrawer` (left slide-in over a transparent Modal, so Android back closes it and it covers the screen header); the burger sits beside the search bar and badges the active count only while something is hidden. The top overlays (search row, results) live in ONE absolutely-positioned column with `pointerEvents="box-none"` — without it the container eats map pans in its empty gaps. Two persistence rules in `PlacesMapView`: `lastNotified` is seeded with the initial selection so mounting never PUTs a selection the user didn't choose (it would overwrite a not-yet-loaded server value and fire a bogus `tool_completed`), and closing the drawer flushes the 800 ms debounce so a toggle survives leaving the screen immediately after.
+- `PetPlacesTool` — **full-screen map** (a fourth pattern), a thin wrapper over the shared `places/PlacesMapView.tsx`, which takes `allowedKinds` / `defaultKinds` from `kind-meta.ts`. ONE map of all 10 kinds (`dog-friendly-places` was merged in on 2026-08-22): `ALL_PLACE_KINDS` is derived from `KIND_GROUPS`, the drawer's sections — adding a group (other species, amenity filters) is ONE entry there plus one i18n key, never a UI change and never a second tool. `defaultKinds` is what personalizes the first open (services for everyone, `DOG_ONLY_KINDS` only for dog owners via `useDogs`); a persisted selection always wins, so the wrapper waits for the pets query only when there is none. Never deref `KIND_META[kind]` directly: use `getKindMeta()` (a newer server can serve unknown kinds → crash). Engine details: `react-native-maps` `PROVIDER_DEFAULT` (Apple Maps iOS / Google Maps Android — Android key via `ANDROID_MAPS_API_KEY`, see `app.config.ts`), viewport-driven `usePlacesNearby` (bbox snapped to 2 decimals, 500 ms debounce, `keepPreviousData`, mirrors the server's 3° span cap), hand-rendered `supercluster` clustering (`tracksViewChanges={false}` on every marker is mandatory for FPS), inline `PlaceDetailSheet` Modal (no `router.push` — the tool stays pure), location permission requested ONLY from the "near me" FAB after an in-app rationale (never on mount; denied ⇒ map still fully works from the Italy fallback region). Persists the layer selection only — the contract schema deliberately has no coordinates. Supporting pieces in `src/components/tools/places/` (`kind-meta.ts` is the single source for per-kind icon/label). ODbL attribution must stay visible on the map. On Android it sits opposite the Google logo, which must stay readable too. **Address search**: `useAddressSearch` always queries our own `/places/search` first (free) and only calls a geocoder when the server replies `confident: false`. `geocode.ts` is the ONLY file that branches on `Platform.OS`, and that split is a legal boundary, not a preference — Google's terms forbid showing Geocoding results next to a non-Google map, so iOS uses Apple's `CLGeocoder` (via expo-location, free, no permission needed) and Android uses our proxy. **Never add an iOS fallback to the proxy.** Layers are chosen in `PlaceFilterDrawer` (left slide-in over a transparent Modal, so Android back closes it and it covers the screen header); the burger sits beside the search bar and badges the active count only while something is hidden. The top overlays (search row, results) live in ONE absolutely-positioned column with `pointerEvents="box-none"` — without it the container eats map pans in its empty gaps. Two persistence rules in `PlacesMapView`: `lastNotified` is seeded with the initial selection so mounting never PUTs a selection the user didn't choose (it would overwrite a not-yet-loaded server value and fire a bogus `tool_completed`), and closing the drawer flushes the 800 ms debounce so a toggle survives leaving the screen immediately after.
 
 Tools never import persistence/premium/telemetry — they only read `initialInputs`/`pet` and call `onInputsChange`. They debounce input changes with `useDebounce` before notifying (the loader persists). Adding a tool = the three sources of truth only (contract + this registry + backend catalog) + its i18n keys; never the loader/persistence/UI blocks.
 
@@ -135,6 +135,38 @@ On `LandingView`, `DitDot` plays its full entry animation (bouncy disc,
 then staggered arcs).
 Native splash changes require `npx expo prebuild --clean` + native rebuild;
 hot reload does NOT pick them up.
+
+## LANGUAGES
+
+16 languages, one file each in `src/i18n/locales/`. `locales.test.ts` fails on a
+missing key, a missing plural form, a placeholder that differs from English, or
+an English sentence left in another language.
+
+- **Plurals**: `t(key, { count })` with `count` as a number, one key per form
+  (`_one`, `_few`, `_other`...). Hermes has no `Intl.PluralRules`, so
+  `src/i18n/i18n.ts` installs `FallbackPluralRules` (`plural-rules.ts`). A new
+  language needs its rule there. Indonesian, Japanese and Chinese keep `_one`
+  for exactly 1, unlike CLDR.
+- **Dates**: `formatDate(date, style, i18n.language)`, `formatRelative` and
+  `chartMonth` from `src/i18n/format-date.ts`. Never a date-fns locale or
+  pattern in a component: order, separators and month names change by language.
+- **Money**: `formatCurrency` and `currencySymbol` from
+  `src/components/expenses/money.ts`, and `parseAmount` on every typed amount
+  (most languages type "12,50"). A new expense takes `getExpenseCurrency()`: the
+  currency already in use, else the one of the phone's region. The server adds
+  amounts up without converting, so an account must stay on one currency.
+- **Right to left** (Arabic, Urdu): `syncLayoutDirection` mirrors the app through
+  `I18nManager` and reloads it, because the native side reads the direction only
+  at launch. React Native then swaps `left`/`right`, rows and `textAlign` by
+  itself, but NOT transforms, gestures or measured coordinates: use `FORWARD`
+  for a horizontal sign and `PHYSICAL_LEFT` for a measured offset, both from
+  `src/i18n/layout-direction.ts`. An icon that points somewhere goes in
+  `DIRECTIONAL` in `IconSymbol.tsx`.
+- **Android 15+ text**: `plugins/withAndroidTextBounds.js` turns
+  `useBoundsForWidth` off. With it on, a text sized to its content loses its last
+  word in Hindi, Bengali and Arabic. It is a native change: prebuild and rebuild.
+- `IconSymbol` draws a question mark for a name missing from `ICON_MAP`. Add the
+  mapping with the first use.
 
 ## NAVIGATION
 
@@ -492,12 +524,11 @@ decision logic goes in `src/utils/` and the react-native glue stays in
   would fail on Hermes, and `setTimeout` keeps returning a number. Test files
   are excluded. `@types/node` is pinned to the 24 line, the runtime's.
 
-The app program currently reports 10 PRE-EXISTING errors (`useForm`,
-`useExpenseNudge`, the pet event forms, the weights screen, `Toast`,
-`onboarding/terms`), given the gitignored `.expo/types/router.d.ts` that
+The app program currently reports 9 PRE-EXISTING errors (`useForm`,
+`useExpenseNudge`, the pet event forms, the weights screen, `Toast`), given the gitignored `.expo/types/router.d.ts` that
 `expo start` writes for typed routes. Without it (a fresh clone), `useSegments()`
-falls back to `[string]` and tsc adds 4 TS2493 in `src/app/_layout.tsx`: 14.
-That is the baseline: a clean run is 10 (or 14), not 0.
+falls back to `[string]` and tsc adds 4 TS2493 in `src/app/_layout.tsx`: 13.
+That is the baseline: a clean run is 9 (or 13), not 0.
 
 ## BADGES / GAMIFICATION
 
@@ -530,7 +561,7 @@ Entry point: profile tab → `/badges` (`src/app/badges/index.tsx`, registered i
 - `useMarkBadgeSeen()` is deliberately silent (no haptic, no toast, no error
   surface): it is UI bookkeeping, and a lost call costs one modal shown twice.
 - Numeric i18n interpolation must be stringified (`String(value)`) — the typed
-  `t()` rejects numbers.
+  `t()` rejects numbers. `count` is the exception: it stays a number.
 - The `achievements` toggle in `src/app/settings/notifications.tsx` opts out of
   unlock pushes. `src/types/preferences.schema.ts` is a hand-kept mirror of the
   API's `preferences.schema.ts` — change both together.
