@@ -363,6 +363,8 @@ const styles = StyleSheet.create((theme) => ({
     right: 0,
     bottom: 0,
     flexDirection: "row" as const,
+    // A code reads left to right in every language.
+    direction: "ltr" as const,
     gap: theme.spacing.sm,
   },
   hiddenInput: {

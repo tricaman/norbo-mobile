@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
+import { I18nManager } from "react-native";
 
 const ICON_MAP: Record<string, React.ComponentProps<typeof Ionicons>["name"]> =
   {
@@ -101,7 +102,28 @@ const ICON_MAP: Record<string, React.ComponentProps<typeof Ionicons>["name"]> =
     "house.fill": "home-sharp",
     cog: "cog-outline",
     "cog.fill": "cog-sharp",
+    "checkmark.shield.fill": "shield-checkmark",
+    "cross.case": "medical-outline",
+    "heart.slash": "heart-dislike-outline",
+    "heart.text.clipboard": "clipboard-outline",
+
+    // Reminders & expenses
+    wrench: "build-outline",
+    "cart.fill": "cart",
+    "flag.fill": "flag",
+    "arrow.uturn.backward": "arrow-undo-outline",
+    bag: "bag-outline",
+    tray: "file-tray-outline",
   };
+
+/** Icons that point somewhere, and so turn around in a mirrored layout. */
+const DIRECTIONAL = new Set([
+  "chevron.left",
+  "chevron.right",
+  "arrow.right.circle",
+  "arrow.right.square",
+  "arrow.uturn.backward",
+]);
 
 export type IconSymbolName = keyof typeof ICON_MAP;
 
@@ -119,5 +141,16 @@ export function IconSymbol({
   color,
 }: IconSymbolProps) {
   const iconName = ICON_MAP[name] ?? "help-circle-outline";
-  return <Ionicons name={iconName} size={size} color={tintColor ?? color} />;
+  return (
+    <Ionicons
+      name={iconName}
+      size={size}
+      color={tintColor ?? color}
+      style={
+        I18nManager.isRTL && DIRECTIONAL.has(name)
+          ? { transform: [{ scaleX: -1 }] }
+          : undefined
+      }
+    />
+  );
 }

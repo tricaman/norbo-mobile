@@ -2,6 +2,7 @@ import { SeasonParticles } from "@/components/season";
 import { Screen } from "@/components/ui/Screen";
 import { TabHeader } from "@/components/ui/TabHeader";
 import { springs } from "@/hooks/useSpring";
+import { FORWARD } from "@/i18n/layout-direction";
 import { getTabDirection } from "@/utils/tabDirection";
 import { useIsFocused } from "@react-navigation/native";
 import React, { useEffect } from "react";
@@ -48,7 +49,7 @@ export function TabScreen({
           : dir === "left"
             ? -TAB_SLIDE_OFFSET
             : 0;
-      translateX.value = offset;
+      translateX.value = offset * FORWARD;
       opacity.value = 0;
       translateX.value = withSpring(0, TAB_SLIDE_SPRING);
       opacity.value = withSpring(1, TAB_SLIDE_SPRING);

@@ -19,8 +19,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
 import { useEffect, useRef } from "react";
-import { AppState, type AppStateStatus } from "react-native";
+import {
+  AppState,
+  I18nManager,
+  Platform,
+  type AppStateStatus,
+} from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useUnistyles } from "react-native-unistyles";
 
@@ -28,6 +34,14 @@ import { useUnistyles } from "react-native-unistyles";
 SplashScreen.preventAutoHideAsync();
 
 export const queryClient = new QueryClient();
+
+// A pushed screen comes from the end the text reads toward. iOS mirrors its
+// own push animation.
+const PUSH = !I18nManager.isRTL
+  ? "slide_from_right"
+  : Platform.OS === "ios"
+    ? "default"
+    : "slide_from_left";
 
 export default function RootLayout() {
   const { theme } = useUnistyles();
@@ -216,10 +230,11 @@ export default function RootLayout() {
 
 function AppInner() {
   useSeasonSync();
-  const { theme } = useUnistyles();
+  const { theme, rt } = useUnistyles();
 
   return (
     <UpdateGate>
+      <StatusBar style={rt.themeName === "dark" ? "light" : "dark"} />
       <Stack
         screenOptions={{
           headerShown: false,
@@ -243,111 +258,111 @@ function AppInner() {
       <Stack.Screen name="(tabs)" options={{ animation: "fade" }} />
       <Stack.Screen
         name="settings/account"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="settings/language"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="settings/theme"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="settings/notifications"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="pets/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="pets/new"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="pets/[id]/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="pets/[id]/edit"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="pets/[id]/events/new"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="pets/[id]/events/[eventId]/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="pets/[id]/events/[eventId]/edit"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="pets/[id]/weights/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="pets/[id]/weights/new"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="pets/[id]/booklet/edit"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="reminder/new"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="reminder/[id]/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="reminder/[id]/edit"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="expense/new"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="expense/[id]/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="expense/[id]/edit"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="news/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="badges/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="invites/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="news/[id]/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="reminders/index"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="tool/category/[category]"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       <Stack.Screen
         name="tool/[toolId]"
-        options={{ animation: "slide_from_right" }}
+        options={{ animation: PUSH }}
       />
       </Stack>
     </UpdateGate>

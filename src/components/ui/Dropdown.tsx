@@ -1,4 +1,5 @@
 import { IconSymbol } from "@/components/ui/IconSymbol";
+import { PHYSICAL_LEFT } from "@/i18n/layout-direction";
 import React, { useMemo, useState } from "react";
 import {
   LayoutChangeEvent,
@@ -79,7 +80,7 @@ export function Dropdown({ visible, onClose, items, anchor }: DropdownProps) {
     }
     return {
       position: "absolute",
-      left,
+      [PHYSICAL_LEFT]: left,
       top,
       opacity: cardSize ? 1 : 0,
     };

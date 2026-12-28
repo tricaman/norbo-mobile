@@ -1,6 +1,7 @@
 import { NorboPressable } from "@/components/CustomPressable";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { springs } from "@/hooks/useSpring";
+import { PHYSICAL_LEFT } from "@/i18n/layout-direction";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ScrollView,
@@ -184,7 +185,8 @@ const styles = StyleSheet.create((theme) => ({
   },
   indicator: {
     position: "absolute",
-    left: 0,
+    // The tab offsets it slides to are measured from the physical left.
+    [PHYSICAL_LEFT]: 0,
     bottom: 0,
     height: INDICATOR_HEIGHT,
     borderTopLeftRadius: INDICATOR_HEIGHT,

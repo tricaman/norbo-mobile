@@ -4,6 +4,7 @@ import {
   isSupportedLanguage,
   type Language,
 } from "@/i18n/detect-language";
+import { syncLayoutDirection } from "@/i18n/layout-direction";
 import { usersApi } from "@/services/users.api";
 import { useAuthStore } from "@/stores/auth.store";
 import { create } from "zustand";
@@ -83,6 +84,7 @@ export const useLanguageStore = create<LanguageState>((set, get) => ({
     set({ language });
     void i18n.changeLanguage(language);
     scheduleServerSync(language);
+    syncLayoutDirection(language);
   },
 
   hydrate: () => {
@@ -92,6 +94,7 @@ export const useLanguageStore = create<LanguageState>((set, get) => ({
     // Make sure the account's preferredLanguage matches the device/app
     // language so notifications are localised correctly.
     scheduleServerSync(language);
+    syncLayoutDirection(language);
   },
 }));
 

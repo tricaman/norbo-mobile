@@ -4,13 +4,22 @@ import type { PlaceKind } from "@/types/place.types";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import {
+  I18nManager,
+  Modal,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, {
   FadeIn,
   FadeOut,
   SlideInLeft,
+  SlideInRight,
   SlideOutLeft,
+  SlideOutRight,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
@@ -168,8 +177,10 @@ export function PlaceFilterDrawer({
             />
 
             <Animated.View
-              entering={SlideInLeft.duration(240)}
-              exiting={SlideOutLeft.duration(EXIT_MS)}
+              entering={(I18nManager.isRTL ? SlideInRight : SlideInLeft).duration(240)}
+              exiting={(I18nManager.isRTL ? SlideOutRight : SlideOutLeft).duration(
+                EXIT_MS,
+              )}
               style={[
                 styles.panel,
                 { paddingTop: insets.top, paddingBottom: insets.bottom },

@@ -5,7 +5,7 @@ import { isRtlLanguage } from "@/seasons/season.utils";
 import { useSeasonsStore } from "@/stores/seasons.store";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Text, View } from "react-native";
+import { I18nManager, Text, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { EmblemGlyph } from "./_EmblemGlyph";
 
@@ -41,18 +41,20 @@ export function SeasonGreeting() {
   const accent =
     rt.themeName === "dark" ? season.pack.accent.dark : season.pack.accent.light;
   const rtl = isRtlLanguage(season.greeting.language);
+  // React Native already mirrors rows and text alignment in a mirrored app.
+  const flip = rtl !== I18nManager.isRTL;
 
   return (
     <View style={styles.wrap}>
-      <View style={styles.card(accent, rtl)}>
+      <View style={styles.card(accent, flip)}>
         <View style={styles.tile(accent)}>
           <EmblemGlyph path={season.pack.emblem} size={22} color={accent} />
         </View>
         <View style={styles.texts}>
-          <Text style={styles.title(rtl)} numberOfLines={1}>
+          <Text style={styles.title(rtl, flip)} numberOfLines={1}>
             {season.greeting.title}
           </Text>
-          <Text style={styles.body(rtl)} numberOfLines={2}>
+          <Text style={styles.body(rtl, flip)} numberOfLines={2}>
             {season.greeting.body}
           </Text>
         </View>
@@ -81,12 +83,12 @@ const styles = StyleSheet.create((theme) => ({
     paddingHorizontal: theme.spacing["3xl"],
     paddingBottom: theme.spacing.lg,
   },
-  card: (accent: string, rtl: boolean) => ({
-    flexDirection: rtl ? "row-reverse" : "row",
+  card: (accent: string, flip: boolean) => ({
+    flexDirection: flip ? "row-reverse" : "row",
     alignItems: "center",
     gap: theme.spacing.md,
-    paddingStart: rtl ? theme.spacing.xs : theme.spacing.md,
-    paddingEnd: rtl ? theme.spacing.md : theme.spacing.xs,
+    paddingStart: flip ? theme.spacing.xs : theme.spacing.md,
+    paddingEnd: flip ? theme.spacing.md : theme.spacing.xs,
     paddingVertical: theme.spacing.md,
     borderRadius: theme.radius.lg,
     borderWidth: 1,
@@ -106,16 +108,16 @@ const styles = StyleSheet.create((theme) => ({
     flex: 1,
     gap: 2,
   },
-  title: (rtl: boolean) => ({
+  title: (rtl: boolean, flip: boolean) => ({
     ...theme.typography.subhead,
     color: theme.colors.textPrimary,
-    textAlign: rtl ? "right" : "left",
+    textAlign: flip ? "right" : "left",
     writingDirection: rtl ? "rtl" : "ltr",
   }),
-  body: (rtl: boolean) => ({
+  body: (rtl: boolean, flip: boolean) => ({
     ...theme.typography.footnote,
     color: theme.colors.textSecondary,
-    textAlign: rtl ? "right" : "left",
+    textAlign: flip ? "right" : "left",
     writingDirection: rtl ? "rtl" : "ltr",
   }),
   close: {
