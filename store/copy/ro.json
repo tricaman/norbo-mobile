@@ -1,0 +1,58 @@
+{
+  "appLanguage": "ro",
+  "captions": {
+    "booklet": [
+      "Carnet de sănătate",
+      "vaccinuri, vizite și greutate"
+    ],
+    "reminders": [
+      "Memento pentru vaccin",
+      "și deparazitare"
+    ],
+    "home": [
+      "Câini, pisici și nu numai",
+      "toate într-un singur loc"
+    ],
+    "album": [
+      "Album foto",
+      "pentru fiecare animal"
+    ],
+    "tools": [
+      "Ghiduri și calcule",
+      "hrană, plante toxice, costuri"
+    ]
+  },
+  "demo": {
+    "owner": "Ioana",
+    "star": "dog",
+    "pets": {
+      "dog": "Max",
+      "cat": "Mia",
+      "rabbit": "Pufi",
+      "fish": "Coral",
+      "bird": "Kiwi",
+      "tortoise": "Tico"
+    },
+    "events": {
+      "polyvalent": "Vaccin polivalent",
+      "rabies": "Vaccin antirabic",
+      "checkup": "Control anual",
+      "parasite": "Antiparazitar",
+      "weight": "Verificarea greutății",
+      "dental": "Detartraj"
+    },
+    "reminders": {
+      "parasite": "Pastilă de deparazitare",
+      "vaccine": "Vaccin trivalent",
+      "rabbit": "Tăiatul unghiilor",
+      "water": "Schimbat apa din acvariu",
+      "checkup": "Control la veterinar"
+    },
+    "albums": [
+      "Primele luni",
+      "În parc",
+      "La zăpadă",
+      "Vara"
+    ]
+  }
+}

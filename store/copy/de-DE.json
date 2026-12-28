@@ -1,0 +1,70 @@
+{
+  "appLanguage": "de-DE",
+  "captions": {
+    "booklet": [
+      "Digitales Gesundheitsheft",
+      "Impfungen, Tierarzt, Gewicht"
+    ],
+    "reminders": [
+      "Erinnerung an Impfungen",
+      "und Wurmkuren"
+    ],
+    "home": [
+      "Hund, Katze und mehr",
+      "alle an einem Ort"
+    ],
+    "expenses": [
+      "Tierarztkosten im Blick",
+      "für jedes Tier"
+    ],
+    "album": [
+      "Fotoalbum",
+      "für jedes Tier"
+    ],
+    "tools": [
+      "Ratgeber und Rechner",
+      "Futter, giftige Pflanzen, Kosten"
+    ]
+  },
+  "demo": {
+    "owner": "Lena",
+    "star": "dog",
+    "pets": {
+      "dog": "Bruno",
+      "cat": "Mia",
+      "rabbit": "Flocke",
+      "fish": "Koralle",
+      "bird": "Kiwi",
+      "tortoise": "Berta"
+    },
+    "events": {
+      "polyvalent": "Kombi-Impfung",
+      "rabies": "Tollwutimpfung",
+      "checkup": "Jahresuntersuchung",
+      "parasite": "Zeckenschutz",
+      "weight": "Gewichtskontrolle",
+      "dental": "Zahnreinigung"
+    },
+    "reminders": {
+      "parasite": "Wurmkur",
+      "vaccine": "Katzenschnupfen-Impfung",
+      "rabbit": "Krallen schneiden",
+      "water": "Wasserwechsel im Aquarium",
+      "checkup": "Kontrolle beim Tierarzt"
+    },
+    "expenses": {
+      "visit": "Tierarztbesuch",
+      "vaccine": "Impfung",
+      "food": "Trockenfutter",
+      "grooming": "Hundesalon",
+      "accessory": "Neues Körbchen",
+      "aquarium": "Aquarienfilter"
+    },
+    "albums": [
+      "Erste Monate",
+      "Im Park",
+      "Im Schnee",
+      "Sommer"
+    ]
+  }
+}

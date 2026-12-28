@@ -1,0 +1,58 @@
+{
+  "appLanguage": "zh-CN",
+  "captions": {
+    "booklet": [
+      "宠物健康手册",
+      "疫苗、就诊和体重"
+    ],
+    "reminders": [
+      "疫苗到期提醒",
+      "驱虫也不会忘"
+    ],
+    "home": [
+      "狗狗、猫咪和更多宠物",
+      "集中在一个地方"
+    ],
+    "album": [
+      "宠物相册",
+      "每只宠物单独整理"
+    ],
+    "tools": [
+      "指南和计算工具",
+      "食量、有毒植物、花费"
+    ]
+  },
+  "demo": {
+    "owner": "小雨",
+    "star": "dog",
+    "pets": {
+      "dog": "旺财",
+      "cat": "咪咪",
+      "rabbit": "团团",
+      "fish": "珊瑚",
+      "bird": "豆豆",
+      "tortoise": "慢慢"
+    },
+    "events": {
+      "polyvalent": "犬联疫苗",
+      "rabies": "狂犬疫苗",
+      "checkup": "年度体检",
+      "parasite": "体外驱虫",
+      "weight": "称体重",
+      "dental": "洗牙"
+    },
+    "reminders": {
+      "parasite": "体内驱虫药",
+      "vaccine": "猫三联疫苗",
+      "rabbit": "剪指甲",
+      "water": "水族箱换水",
+      "checkup": "兽医复查"
+    },
+    "albums": [
+      "小时候",
+      "公园",
+      "雪天",
+      "夏天"
+    ]
+  }
+}

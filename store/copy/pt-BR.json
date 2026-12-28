@@ -1,0 +1,58 @@
+{
+  "appLanguage": "pt-BR",
+  "captions": {
+    "booklet": [
+      "Carteira de vacinação",
+      "vacinas, consultas e peso"
+    ],
+    "reminders": [
+      "Lembrete de vacinas",
+      "e de antipulgas"
+    ],
+    "home": [
+      "Cachorros, gatos e mais",
+      "todos em um só lugar"
+    ],
+    "album": [
+      "Álbum de fotos",
+      "de cada pet"
+    ],
+    "tools": [
+      "Guias e calculadoras",
+      "ração, plantas tóxicas, gastos"
+    ]
+  },
+  "demo": {
+    "owner": "Ana",
+    "star": "dog",
+    "pets": {
+      "dog": "Bento",
+      "cat": "Mel",
+      "rabbit": "Floco",
+      "fish": "Coral",
+      "bird": "Kiwi",
+      "tortoise": "Tuca"
+    },
+    "events": {
+      "polyvalent": "Vacina V10",
+      "rabies": "Vacina antirrábica",
+      "checkup": "Consulta anual",
+      "parasite": "Antipulgas e carrapatos",
+      "weight": "Controle de peso",
+      "dental": "Limpeza dos dentes"
+    },
+    "reminders": {
+      "parasite": "Vermífugo",
+      "vaccine": "Vacina V4",
+      "rabbit": "Cortar as unhas",
+      "water": "Troca de água do aquário",
+      "checkup": "Consulta de rotina"
+    },
+    "albums": [
+      "Primeiros meses",
+      "No parque",
+      "Viagem",
+      "Verão"
+    ]
+  }
+}

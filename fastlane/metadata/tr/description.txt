@@ -1,4 +1,4 @@
-Norbo, evcil hayvanlarınızın hayatını tek bir yerde düzenleyen uygulamadır.
+Norbo; kedi, köpek ve diğer evcil hayvanlarınızın sağlık karnesini, aşı hatırlatmalarını ve masraflarını tek yerde toplar.
 
 Aşılar, veteriner ziyaretleri, parazit tedavileri, kilo, fotoğraflar ve masraflar: hepsi elinizin altında, doğru zamanda gelen hatırlatıcılarla. Artık dağınık notlar, unutulan randevular ya da kaybolan fişler yok.
 
@@ -9,7 +9,7 @@ AKILLI HATIRLATICILAR
 Bir sonraki aşıyı, parazit tedavisini, veteriner randevusunu, akvaryum su değişimini ya da teraryum temizliğini planlayın. Norbo doğru zamanda uyarır ve bildirime tek dokunuş, uygulamayı açmadan "tamam" olarak işaretler.
 
 EKSİKSİZ SAĞLIK GEÇMİŞİ
-Aşıları, ziyaretleri, tedavileri, kiloyu, su parametrelerini, beslenmeyi, alerjileri, ilaçları takip edin. Her olay için fotoğraf, not, ek ve maliyet.
+Aşıları, ziyaretleri, tedavileri, kiloyu, su parametrelerini, beslenmeyi, alerjileri, ilaçları takip edin. Her olay için fotoğraf, not, ek ve maliyet. Norbo kişisel bir kayıttır, veterinerin verdiği resmî belgelerin yerini tutmaz.
 
 FOTOĞRAF ALBÜMÜ
 Evcil hayvanınızın tüm fotoğrafları tek bir yerde, kronolojik olarak düzenlenmiş.
@@ -17,8 +17,8 @@ Evcil hayvanınızın tüm fotoğrafları tek bir yerde, kronolojik olarak düze
 MASRAF TAKİBİ
 Veteriner, mama, aksesuar, bakım: gerçekte ne kadar harcadığınızı evcil hayvan ve kategori bazında öğrenin.
 
-BAKIM REHBERLERİ
-Her hayvan kategorisi için özenle hazırlanmış bakım bilgileri. Veterinerin yerini tutmaz, ama temel bilgileri unutmamanıza yardım eder.
+ARAÇLAR VE REHBERLER
+Hizmetler bölümünde hayvanlarınıza göre seçilmiş hesaplayıcılar ve rehberler var: mama ve su ihtiyacı, zehirli yiyecekler ve bitkiler, kafes ve teraryumlar için en küçük ölçüler. Sonuçlar tahminidir, veterinerin yerini tutmaz.
 
 CİDDİ GİZLİLİK
 - Reklam yok

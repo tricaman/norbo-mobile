@@ -1,4 +1,4 @@
-Norbo es la app para organizar la vida de tus mascotas en un solo sitio.
+Norbo reúne en un solo sitio la cartilla, los recordatorios y los gastos de tus perros, gatos y demás mascotas.
 
 Vacunas, visitas al veterinario, antiparasitarios, peso, fotos y gastos: todo a mano, con recordatorios que llegan en el momento justo. Se acabaron las notas dispersas, las citas olvidadas y los tickets perdidos.
 
@@ -9,7 +9,7 @@ RECORDATORIOS INTELIGENTES
 Programa la próxima vacuna, el antiparasitario, la cita con el veterinario, el cambio de agua del acuario o la limpieza del terrario. Norbo te avisa en el momento adecuado y un toque en la notificación basta para marcar "hecho" sin abrir la app.
 
 HISTORIAL SANITARIO COMPLETO
-Registra vacunas, visitas, tratamientos, peso, parámetros del agua, alimentación, alergias y medicaciones. Cada evento con fotos, notas, archivos adjuntos y coste.
+Registra vacunas, visitas, tratamientos, peso, parámetros del agua, alimentación, alergias y medicaciones. Cada evento con fotos, notas, archivos adjuntos y coste. Norbo es un registro personal y no sustituye a los documentos oficiales que entrega el veterinario.
 
 ÁLBUM DE FOTOS
 Todas las fotos de tu mascota en un sitio, ordenadas cronológicamente.
@@ -17,8 +17,8 @@ Todas las fotos de tu mascota en un sitio, ordenadas cronológicamente.
 CONTROL DE GASTOS
 Veterinario, comida, accesorios, peluquería: descubre cuánto gastas realmente, por mascota y por categoría.
 
-GUÍAS DE CUIDADO
-Información de cuidado preparada con esmero para cada categoría de animal. No sustituyen al veterinario, pero te ayudan a no olvidar lo básico.
+HERRAMIENTAS Y GUÍAS
+En la sección Servicios tienes calculadoras y guías elegidas según tus animales: necesidades de comida y agua, alimentos y plantas tóxicas, espacio mínimo de jaulas y terrarios. Los resultados son estimaciones y no sustituyen al veterinario.
 
 PRIVACIDAD DE VERDAD
 - Sin publicidad

@@ -1,0 +1,70 @@
+{
+  "appLanguage": "es-ES",
+  "captions": {
+    "booklet": [
+      "Cartilla sanitaria",
+      "vacunas, visitas y peso"
+    ],
+    "reminders": [
+      "Recordatorio de vacunas",
+      "y antiparasitarios"
+    ],
+    "home": [
+      "Perros, gatos y más",
+      "todos en un solo sitio"
+    ],
+    "expenses": [
+      "Gastos veterinarios",
+      "de cada mascota"
+    ],
+    "album": [
+      "Álbum de fotos",
+      "de cada mascota"
+    ],
+    "tools": [
+      "Guías y calculadoras",
+      "comida, plantas tóxicas, gastos"
+    ]
+  },
+  "demo": {
+    "owner": "Lucía",
+    "star": "dog",
+    "pets": {
+      "dog": "Toby",
+      "cat": "Luna",
+      "rabbit": "Copito",
+      "fish": "Coral",
+      "bird": "Kiwi",
+      "tortoise": "Tula"
+    },
+    "events": {
+      "polyvalent": "Vacuna polivalente",
+      "rabies": "Vacuna de la rabia",
+      "checkup": "Revisión anual",
+      "parasite": "Antiparasitario",
+      "weight": "Control de peso",
+      "dental": "Limpieza dental"
+    },
+    "reminders": {
+      "parasite": "Pastilla antiparasitaria",
+      "vaccine": "Vacuna trivalente",
+      "rabbit": "Cortar las uñas",
+      "water": "Cambio de agua del acuario",
+      "checkup": "Revisión veterinaria"
+    },
+    "expenses": {
+      "visit": "Visita al veterinario",
+      "vaccine": "Vacuna",
+      "food": "Pienso",
+      "grooming": "Peluquería",
+      "accessory": "Cama nueva",
+      "aquarium": "Filtro del acuario"
+    },
+    "albums": [
+      "Primeros meses",
+      "En el parque",
+      "En la nieve",
+      "Verano"
+    ]
+  }
+}

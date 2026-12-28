@@ -1,0 +1,59 @@
+{
+  "appLanguage": "en",
+  "captions": {
+    "booklet": [
+      "Pet health record",
+      "vaccines, vet visits, weight"
+    ],
+    "reminders": [
+      "Vaccine reminders",
+      "and flea & tick treatments"
+    ],
+    "home": [
+      "Dogs, cats and more",
+      "all in one place"
+    ],
+    "weight": [
+      "Weight tracker",
+      "for every pet"
+    ],
+    "album": [
+      "Photo albums",
+      "for every pet"
+    ],
+    "tools": [
+      "Guides and calculators",
+      "from dogs to tortoises"
+    ]
+  },
+  "demo": {
+    "owner": "Emma",
+    "star": "dog",
+    "pets": {
+      "dog": "Cooper",
+      "cat": "Luna",
+      "rabbit": "Clover",
+      "fish": "Coral",
+      "bird": "Kiwi",
+      "tortoise": "Shelly"
+    },
+    "events": {
+      "polyvalent": "DHPP vaccine",
+      "rabies": "Rabies vaccine",
+      "checkup": "Annual checkup",
+      "parasite": "Flea & tick treatment",
+      "weight": "Weight check",
+      "dental": "Teeth cleaning"
+    },
+    "reminders": {
+      "parasite": "Flea & tick treatment",
+      "vaccine": "FVRCP vaccine",
+      "rabbit": "Nail trim",
+      "checkup": "Vet checkup",
+      "dewormer": "Deworming tablet",
+      "insurance": "Insurance renewal",
+      "rabies": "Rabies vaccine"
+    },
+    "album": "From puppy to today"
+  }
+}

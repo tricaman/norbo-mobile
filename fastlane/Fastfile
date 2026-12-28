@@ -88,6 +88,24 @@ platform :ios do
   end
 end
 
+platform :android do
+  desc "Publish the Google Play listing in every language: titles, texts and screenshots"
+  desc "Usage: fastlane android metadata [dry_run:true]"
+  lane :metadata do |options|
+    # Google publishes the listing right after the upload, without a new build:
+    # run it with dry_run:true first. Only images that differ are uploaded.
+    upload_to_play_store(
+      json_key: "fastlane/google-play-sa.json",
+      metadata_path: "fastlane/metadata-android",
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      sync_image_upload: true,
+      validate_only: options[:dry_run].to_s == "true",
+    )
+  end
+end
+
 # Token App Store Connect via API Key (.p8) — niente login Apple ID / 2FA.
 # Unico punto in cui vivono key_id e issuer_id (identificatori pubblici); il
 # segreto è solo il contenuto del .p8, gitignorato.

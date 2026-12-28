@@ -1,4 +1,4 @@
-Norbo este aplicația care îți organizează viața animalelor într-un singur loc.
+Norbo adună într-un singur loc carnetul de sănătate, memento-urile și cheltuielile pentru câini, pisici și celelalte animale ale tale.
 
 Vaccinuri, vizite la veterinar, antiparazitare, greutate, fotografii și cheltuieli: totul la îndemână, cu memento-uri care vin la momentul potrivit. Gata cu notițele împrăștiate, programările uitate sau bonurile pierdute.
 
@@ -9,7 +9,7 @@ MEMENTO-URI INTELIGENTE
 Programează următorul vaccin, antiparazitarul, vizita la veterinar, schimbul de apă al acvariului sau curățarea terariului. Norbo te anunță la momentul potrivit și o singură atingere pe notificare marchează "făcut", fără să deschizi aplicația.
 
 ISTORIC MEDICAL COMPLET
-Urmărește vaccinuri, vizite, tratamente, greutate, parametrii apei, hrănire, alergii, medicamente. Fiecare eveniment cu fotografii, note, atașamente și cost.
+Urmărește vaccinuri, vizite, tratamente, greutate, parametrii apei, hrănire, alergii, medicamente. Fiecare eveniment cu fotografii, note, atașamente și cost. Norbo este o evidență personală și nu înlocuiește documentele oficiale eliberate de medicul veterinar.
 
 ALBUM FOTO
 Toate fotografiile animalului tău într-un singur loc, organizate cronologic.
@@ -17,8 +17,8 @@ Toate fotografiile animalului tău într-un singur loc, organizate cronologic.
 GESTIUNEA CHELTUIELILOR
 Veterinar, mâncare, accesorii, toaletare: află cât cheltuiești cu adevărat, pe animal și pe categorie.
 
-GHIDURI DE ÎNGRIJIRE
-Informații de îngrijire pregătite manual pentru fiecare categorie de animal. Nu înlocuiesc veterinarul, dar te ajută să nu uiți elementele de bază.
+INSTRUMENTE ȘI GHIDURI
+În secțiunea Servicii găsești calcule și ghiduri alese pentru animalele tale: necesarul de hrană și apă, alimente și plante toxice, dimensiuni minime pentru cuști și terarii. Rezultatele sunt estimări și nu înlocuiesc medicul veterinar.
 
 CONFIDENȚIALITATE SERIOASĂ
 - Fără reclame

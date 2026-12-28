@@ -1,4 +1,4 @@
-Norbo organizes your pets' lives in one place.
+Norbo keeps the health record, reminders and expenses of your dogs, cats and other pets in one place.
 
 Vaccines, vet visits, parasite treatments, weight, photos and expenses are always at hand, and reminders arrive at the right time. You no longer need scattered notes, and receipts don't get lost.
 
@@ -9,7 +9,7 @@ REMINDERS
 Schedule the next vaccine, parasite treatment, vet appointment, aquarium water change or terrarium cleaning. Norbo notifies you at the right time, and you can mark the reminder as done straight from the notification, without opening the app.
 
 HEALTH HISTORY
-Track vaccines, vet visits, treatments, weight, water parameters, feeding, allergies and medications. Each event can hold notes, attachments and a cost. When someone asks "which vaccine did they get?" or "how much did they weigh six months ago?", the answer is right there.
+Track vaccines, vet visits, treatments, weight, water parameters, feeding, allergies and medications. Each event can hold notes, attachments and a cost. When someone asks "which vaccine did they get?" or "how much did they weigh six months ago?", the answer is right there. Norbo is a personal record and doesn't replace the official documents issued by your vet.
 
 PHOTO ALBUMS
 All your pet's photos in one place, sorted by date.

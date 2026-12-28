@@ -1,0 +1,67 @@
+{
+  "appLanguage": "it",
+  "captions": {
+    "booklet": [
+      "Libretto sanitario",
+      "vaccini, visite e peso"
+    ],
+    "reminders": [
+      "Promemoria vaccini",
+      "e antiparassitari"
+    ],
+    "home": [
+      "Cani, gatti e non solo",
+      "tutti in un posto solo"
+    ],
+    "expenses": [
+      "Spese veterinarie",
+      "per ogni animale"
+    ],
+    "album": [
+      "Album fotografico",
+      "di ogni animale"
+    ],
+    "tools": [
+      "Guide e calcolatori",
+      "dal cane alla tartaruga"
+    ]
+  },
+  "demo": {
+    "owner": "Giulia",
+    "star": "dog",
+    "pets": {
+      "dog": "Milo",
+      "cat": "Luna",
+      "rabbit": "Coco",
+      "fish": "Blu",
+      "bird": "Kiwi",
+      "tortoise": "Ugo"
+    },
+    "events": {
+      "polyvalent": "Vaccino polivalente",
+      "rabies": "Vaccino antirabbico",
+      "checkup": "Visita annuale",
+      "parasite": "Antiparassitario",
+      "weight": "Controllo peso",
+      "dental": "Pulizia dei denti"
+    },
+    "reminders": {
+      "parasite": "Antiparassitario",
+      "vaccine": "Vaccino trivalente",
+      "rabbit": "Vaccino mixomatosi",
+      "checkup": "Visita di controllo",
+      "dewormer": "Pastiglia per i vermi",
+      "insurance": "Rinnovo assicurazione",
+      "rabies": "Vaccino antirabbico"
+    },
+    "expenses": {
+      "visit": "Visita veterinaria",
+      "vaccine": "Vaccino",
+      "food": "Crocchette",
+      "grooming": "Toelettatura",
+      "accessory": "Cuccia nuova",
+      "aquarium": "Filtro acquario"
+    },
+    "album": "Da cucciolo a oggi"
+  }
+}

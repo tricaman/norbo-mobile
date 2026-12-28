@@ -1,4 +1,4 @@
-Norbo ist die App, die das Leben deiner Tiere an einem Ort organisiert.
+Norbo vereint Gesundheitsheft, Impfpass, Erinnerungen und Kosten für Hund, Katze und alle anderen Tiere an einem Ort.
 
 Impfungen, Tierarztbesuche, Parasitenbehandlungen, Gewicht, Fotos und Ausgaben: alles griffbereit, mit Erinnerungen genau im richtigen Moment. Nie wieder verstreute Notizen, vergessene Termine oder verlorene Quittungen.
 
@@ -9,7 +9,7 @@ INTELLIGENTE ERINNERUNGEN
 Plane die nächste Impfung, Parasitenbehandlung, den Tierarzttermin, den Wasserwechsel im Aquarium oder die Terrariumreinigung. Norbo meldet sich rechtzeitig, ein Tipp auf die Benachrichtigung genügt — du musst die App nicht einmal öffnen.
 
 VOLLSTÄNDIGE GESUNDHEITSCHRONIK
-Verfolge Impfungen, Tierarztbesuche, Behandlungen, Gewicht, Wasserwerte, Fütterung, Allergien, Medikamente. Jedes Ereignis mit Fotos, Notizen, Anhängen und Kosten.
+Verfolge Impfungen, Tierarztbesuche, Behandlungen, Gewicht, Wasserwerte, Fütterung, Allergien, Medikamente. Jedes Ereignis mit Fotos, Notizen, Anhängen und Kosten. Norbo ist ein persönliches Heft und ersetzt nicht den amtlichen Heimtierausweis.
 
 FOTOALBUM
 Alle Fotos deines Tieres an einem Ort, chronologisch sortiert.
@@ -17,8 +17,8 @@ Alle Fotos deines Tieres an einem Ort, chronologisch sortiert.
 KOSTENVERFOLGUNG
 Tierarzt, Futter, Zubehör, Pflege: sieh, was du wirklich ausgibst — pro Tier und pro Kategorie.
 
-PFLEGEINFOS
-Sorgfältig erstellte Pflegehinweise für jede Tierkategorie. Kein Ersatz für den Tierarzt, aber Hilfe, damit du die Grundlagen nie vergisst.
+RATGEBER UND RECHNER
+Im Bereich „Dienste“ findest du Rechner und Ratgeber passend zu deinen Tieren: Futter- und Wasserbedarf, giftige Lebensmittel und Pflanzen, Mindestgrößen für Käfige und Terrarien. Die Ergebnisse sind Schätzwerte und ersetzen nicht den Tierarzt.
 
 ECHTE PRIVATSPHÄRE
 - Keine Werbung

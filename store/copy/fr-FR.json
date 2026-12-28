@@ -1,0 +1,70 @@
+{
+  "appLanguage": "fr-FR",
+  "captions": {
+    "booklet": [
+      "Carnet de santé",
+      "vaccins, visites et poids"
+    ],
+    "reminders": [
+      "Rappels de vaccins",
+      "et d'antiparasitaires"
+    ],
+    "home": [
+      "Chiens, chats et autres",
+      "tous au même endroit"
+    ],
+    "expenses": [
+      "Frais vétérinaires",
+      "pour chaque animal"
+    ],
+    "album": [
+      "Album photo",
+      "pour chaque animal"
+    ],
+    "tools": [
+      "Guides et calculateurs",
+      "repas, plantes toxiques, budget"
+    ]
+  },
+  "demo": {
+    "owner": "Camille",
+    "star": "dog",
+    "pets": {
+      "dog": "Oslo",
+      "cat": "Luna",
+      "rabbit": "Caramel",
+      "fish": "Corail",
+      "bird": "Kiwi",
+      "tortoise": "Gaston"
+    },
+    "events": {
+      "polyvalent": "Vaccin CHPPiL",
+      "rabies": "Vaccin contre la rage",
+      "checkup": "Visite annuelle",
+      "parasite": "Antiparasitaire",
+      "weight": "Contrôle du poids",
+      "dental": "Détartrage"
+    },
+    "reminders": {
+      "parasite": "Vermifuge",
+      "vaccine": "Vaccin typhus-coryza",
+      "rabbit": "Coupe des griffes",
+      "water": "Changement d'eau de l'aquarium",
+      "checkup": "Visite de contrôle"
+    },
+    "expenses": {
+      "visit": "Visite vétérinaire",
+      "vaccine": "Vaccin",
+      "food": "Croquettes",
+      "grooming": "Toilettage",
+      "accessory": "Nouveau panier",
+      "aquarium": "Filtre d'aquarium"
+    },
+    "albums": [
+      "Premiers mois",
+      "Au parc",
+      "À la neige",
+      "Été"
+    ]
+  }
+}

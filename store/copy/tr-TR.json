@@ -1,0 +1,58 @@
+{
+  "appLanguage": "tr-TR",
+  "captions": {
+    "booklet": [
+      "Dijital aşı karnesi",
+      "aşı, veteriner ve kilo"
+    ],
+    "reminders": [
+      "Aşı hatırlatmaları",
+      "parazit ilaçları dahil"
+    ],
+    "home": [
+      "Kedi, köpek ve diğerleri",
+      "hepsi tek yerde"
+    ],
+    "album": [
+      "Fotoğraf albümü",
+      "her hayvan için"
+    ],
+    "tools": [
+      "Rehber ve hesaplayıcılar",
+      "mama, zehirli bitkiler, masraf"
+    ]
+  },
+  "demo": {
+    "owner": "Elif",
+    "star": "cat",
+    "pets": {
+      "dog": "Karamel",
+      "cat": "Tarçın",
+      "rabbit": "Ponçik",
+      "fish": "Mercan",
+      "bird": "Mavi",
+      "tortoise": "Tosbik"
+    },
+    "events": {
+      "polyvalent": "Karma aşı",
+      "rabies": "Kuduz aşısı",
+      "checkup": "Yıllık kontrol",
+      "parasite": "Dış parazit damlası",
+      "weight": "Kilo kontrolü",
+      "dental": "Diş temizliği"
+    },
+    "reminders": {
+      "parasite": "İç parazit ilacı",
+      "vaccine": "Kuduz aşısı",
+      "rabbit": "Tırnak kesimi",
+      "water": "Akvaryum su değişimi",
+      "checkup": "Veteriner kontrolü"
+    },
+    "albums": [
+      "Evde",
+      "Uyku zamanı",
+      "Portreler",
+      "Dışarıda"
+    ]
+  }
+}

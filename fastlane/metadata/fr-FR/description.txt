@@ -1,4 +1,4 @@
-Norbo est l'application pour organiser la vie de vos animaux au même endroit.
+Norbo réunit au même endroit le carnet de santé, les rappels et les dépenses de vos chiens, chats et autres animaux.
 
 Vaccins, visites chez le vétérinaire, antiparasitaires, poids, photos et dépenses : tout à portée de main, avec des rappels qui arrivent au bon moment. Fini les notes éparpillées, les rendez-vous oubliés et les tickets perdus.
 
@@ -9,7 +9,7 @@ RAPPELS INTELLIGENTS
 Programmez le prochain vaccin, l'antiparasitaire, le rendez-vous chez le vétérinaire, le changement d'eau de l'aquarium ou le nettoyage du terrarium. Norbo vous prévient au bon moment et une touche sur la notification suffit pour valider, sans ouvrir l'app.
 
 SUIVI SANITAIRE COMPLET
-Suivez vaccins, visites, traitements, poids, paramètres de l'eau, alimentation, allergies, médicaments. Chaque événement avec photos, notes, pièces jointes et coût.
+Suivez vaccins, visites, traitements, poids, paramètres de l'eau, alimentation, allergies, médicaments. Chaque événement avec photos, notes, pièces jointes et coût. Norbo est un suivi personnel et ne remplace pas les documents officiels remis par le vétérinaire.
 
 ALBUM PHOTO
 Toutes les photos de votre animal en un seul endroit, classées chronologiquement.
@@ -17,8 +17,8 @@ Toutes les photos de votre animal en un seul endroit, classées chronologiquemen
 SUIVI DES DÉPENSES
 Vétérinaire, alimentation, accessoires, toilettage : découvrez ce que vous dépensez vraiment, par animal et par catégorie.
 
-FICHES DE SOINS
-Informations de soin élaborées à la main pour chaque catégorie d'animal. Pas un substitut au vétérinaire, mais une aide pour ne jamais oublier les bases.
+OUTILS ET GUIDES
+La section Services propose des calculateurs et des guides choisis selon vos animaux : besoins en nourriture et en eau, aliments et plantes toxiques, tailles minimales des cages et des terrariums. Les résultats sont des estimations et ne remplacent pas le vétérinaire.
 
 VRAIE CONFIDENTIALITÉ
 - Pas de publicité

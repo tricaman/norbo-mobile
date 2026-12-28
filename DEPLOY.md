@@ -327,6 +327,13 @@ below); the version must already exist on ASC in `PREPARE_FOR_SUBMISSION`.
 **Android:** Play Console → track (Internal/Closed testing → Production) → carica/promuovi l'AAB →
 compila release notes → rollout.
 
+**Google Play listing** (titles, texts, screenshots, no build): edit `fastlane/metadata-android/`,
+run `fastlane android metadata dry_run:true`, then the same without `dry_run`. It covers 16
+languages, and the long description is a link to the App Store one in `fastlane/metadata/`.
+The screenshots come from `scripts/seed-screenshot-user.mjs` (demo data on a local API), one
+capture per screen in `store/raw/<locale>/` and `scripts/caption-screenshots.mjs`; the captions
+are in `store/copy/<locale>.json`.
+
 > 🔴 **Data safety (Play) e App Privacy (ASC): controllali a ogni release che tocca
 > dipendenze, endpoint o campi persistiti.** Le risposte esatte, con l'evidenza nel codice,
 > stanno in **[`docs/PLAY-DATA-SAFETY.md`](docs/PLAY-DATA-SAFETY.md)**: non ricompilare il

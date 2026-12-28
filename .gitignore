@@ -66,3 +66,6 @@ fastlane/README.md
 fastlane/*.json
 fastlane/google-play*.json
 fastlane/metadata/android/
+
+# Raw store captures (about 90 MB): only the captioned images are versioned
+store/raw/

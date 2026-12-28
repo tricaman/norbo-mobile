@@ -1,0 +1,58 @@
+{
+  "appLanguage": "id",
+  "captions": {
+    "booklet": [
+      "Buku kesehatan hewan",
+      "vaksin, dokter, berat badan"
+    ],
+    "reminders": [
+      "Pengingat vaksin",
+      "dan obat cacing"
+    ],
+    "home": [
+      "Kucing, anjing, dan lainnya",
+      "semua di satu tempat"
+    ],
+    "album": [
+      "Album foto",
+      "untuk setiap hewan"
+    ],
+    "tools": [
+      "Panduan dan kalkulator",
+      "pakan, tanaman beracun, biaya"
+    ]
+  },
+  "demo": {
+    "owner": "Sari",
+    "star": "cat",
+    "pets": {
+      "dog": "Bruno",
+      "cat": "Mochi",
+      "rabbit": "Kapas",
+      "fish": "Koral",
+      "bird": "Kiwi",
+      "tortoise": "Kuku"
+    },
+    "events": {
+      "polyvalent": "Vaksin tricat",
+      "rabies": "Vaksin rabies",
+      "checkup": "Pemeriksaan tahunan",
+      "parasite": "Obat kutu",
+      "weight": "Timbang berat badan",
+      "dental": "Pembersihan gigi"
+    },
+    "reminders": {
+      "parasite": "Obat cacing",
+      "vaccine": "Vaksin rabies",
+      "rabbit": "Potong kuku",
+      "water": "Ganti air akuarium",
+      "checkup": "Periksa ke dokter hewan"
+    },
+    "albums": [
+      "Di rumah",
+      "Tidur siang",
+      "Potret",
+      "Di luar"
+    ]
+  }
+}
