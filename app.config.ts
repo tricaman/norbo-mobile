@@ -149,6 +149,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "./plugins/withPodfileModularHeaders.js",
     "./plugins/withNotifee.js",
     "./plugins/withAndroidNotificationIcon.js",
+    "./plugins/withAndroidTextBounds.js",
     "./plugins/withAdiRegistration.js",
     "./plugins/withGradleMemory.js",
     "./plugins/withAndroidReleaseSigning.js",
