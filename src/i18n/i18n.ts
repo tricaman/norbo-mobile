@@ -1,6 +1,7 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { detectDeviceLanguage } from "./detect-language";
+import { FallbackPluralRules } from "./plural-rules.ts";
 import en from "./locales/en";
 import it from "./locales/it";
 import ar from "./locales/ar";
@@ -38,6 +39,11 @@ export const resources = {
   "bn-BD": { translation: bn },
   "zh-CN": { translation: zh },
 } as const;
+
+// Hermes has no Intl.PluralRules; i18next reads it at every plural lookup.
+if (!Intl.PluralRules) {
+  Object.defineProperty(Intl, "PluralRules", { value: FallbackPluralRules });
+}
 
 // Initialise to the device language so the very first render is already in
 // the user's language (no flash of Italian). The language store may override
