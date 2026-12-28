@@ -485,7 +485,8 @@ const styles = StyleSheet.create((theme) => ({
   attribution: {
     position: "absolute",
     bottom: theme.spacing.sm,
-    left: theme.spacing.sm,
+    // The Google logo holds the other corner, and must stay readable.
+    [Platform.OS === "android" ? "right" : "left"]: theme.spacing.sm,
     backgroundColor: theme.colors.surfaceOverlay,
     paddingHorizontal: theme.spacing.xs,
     borderRadius: theme.radius.xs,
@@ -496,7 +497,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   hint: {
     position: "absolute",
-    bottom: theme.spacing["3xl"],
+    bottom: theme.spacing["3xl"] + theme.spacing.sm,
     alignSelf: "center",
     backgroundColor: theme.colors.surface,
     paddingHorizontal: theme.spacing.md,
