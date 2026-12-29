@@ -1,13 +1,14 @@
 /**
- * Puts a caption above every Google Play screenshot.
+ * Puts a caption above every Google Play and App Store screenshot.
  *
  *   node scripts/caption-screenshots.mjs [it-IT ...]
  *
- * Reads the raw captures in `store/raw/<locale>` and the captions in
- * `store/copy/<locale>.json`, and writes the images where fastlane takes them
- * from: `fastlane/metadata-android/<locale>/images/phoneScreenshots`. Without
- * arguments it runs on every locale that has captures. An output is never
- * edited by hand.
+ * Reads the raw captures in `store/raw/<locale>` (Android) and in its `iphone`
+ * and `ipad` folders, and the captions in `store/copy/<locale>.json`, and
+ * writes the images where fastlane takes them from:
+ * `fastlane/metadata-android/<locale>/images/phoneScreenshots` and
+ * `fastlane/screenshots/<App Store locale>`. Without arguments it runs on every
+ * locale that has captures. An output is never edited by hand.
  *
  * Output is JPEG because Google Play refuses a PNG with an alpha channel, and
  * `rsvg-convert` always writes one. Requires `rsvg-convert` (`brew install
@@ -19,6 +20,7 @@
 
 import { execFileSync } from "node:child_process";
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -36,8 +38,24 @@ const raw = join(root, "store/raw");
 /** The light theme's `primary` and `background`, and the dark theme's `accentBorder` (`src/theme`). */
 const COLORS = { page: "#5B7553", title: "#FAF6EE", detail: "#EFD08A" };
 
-/** Pixels cut from the top of a capture: Android's status bar, 24dp at 420 dpi. */
-const STATUS_BAR = 63;
+/** For each set, the pixels of the status bar, cut from a capture, the type size as a share of its width and the JPEG quality. */
+const FORMATS = {
+  play: { statusBar: 63, type: 0.062, quality: 95 },
+  iphone: { statusBar: 186, type: 0.062, quality: 85 },
+  ipad: { statusBar: 64, type: 0.045, quality: 85 },
+};
+
+/** The App Store codes of the languages that Google Play names differently. */
+const APP_STORE = {
+  ar: "ar-SA",
+  "hi-IN": "hi",
+  "it-IT": "it",
+  "ja-JP": "ja",
+  "ru-RU": "ru",
+  "tr-TR": "tr",
+  ur: "ur-PK",
+  "zh-CN": "zh-Hans",
+};
 
 /** The font of the scripts Poppins lacks. */
 const FONTS = {
@@ -72,15 +90,17 @@ const xml = (text) =>
  * @param {Buffer} png
  * @param {readonly string[]} caption
  * @param {string} font
+ * @param {typeof FORMATS[keyof typeof FORMATS]} format
  */
-function page(png, [title, detail], font) {
+function page(png, [title, detail], font, format) {
   const width = png.readUInt32BE(16);
   const height = png.readUInt32BE(20);
-  const size = Math.round(width * 0.062);
+  const { statusBar, type } = format;
+  const size = Math.round(width * type);
   const first = Math.round(height * 0.045) + size;
   const second = first + Math.round(size * 1.25);
   const top = second + Math.round(size * 0.85);
-  const visible = height - STATUS_BAR;
+  const visible = height - statusBar;
   const scale = Math.min((height - top - height * 0.03) / visible, 0.88);
   const w = Math.round(width * scale);
   const x = Math.round((width - w) / 2);
@@ -92,7 +112,7 @@ function page(png, [title, detail], font) {
 <text x="${width / 2}" y="${first}" font-weight="700" font-size="${size}" fill="${COLORS.title}">${xml(title)}</text>
 <text x="${width / 2}" y="${second}" font-weight="600" font-size="${Math.round(size * 0.86)}" fill="${COLORS.detail}">${xml(detail)}</text>
 </g>
-<image x="${x}" y="${top - Math.round(STATUS_BAR * scale)}" width="${w}" height="${Math.round(height * scale)}" preserveAspectRatio="none" clip-path="url(#screen)" href="data:image/png;base64,${png.toString("base64")}"/>
+<image x="${x}" y="${top - Math.round(statusBar * scale)}" width="${w}" height="${Math.round(height * scale)}" preserveAspectRatio="none" clip-path="url(#screen)" href="data:image/png;base64,${png.toString("base64")}"/>
 </svg>`;
 }
 
@@ -103,34 +123,45 @@ for (const locale of locales) {
   const { captions } = JSON.parse(
     readFileSync(join(root, "store/copy", `${locale}.json`), "utf8"),
   );
-  const output = join(
-    root,
-    "fastlane/metadata-android",
-    locale,
-    "images/phoneScreenshots",
-  );
-  mkdirSync(output, { recursive: true });
+  const sets = [
+    {
+      from: join(raw, locale),
+      to: join(root, "fastlane/metadata-android", locale, "images/phoneScreenshots"),
+      prefix: "",
+      format: FORMATS.play,
+    },
+    ...["iphone", "ipad"].map((device) => ({
+      from: join(raw, locale, device),
+      to: join(root, "fastlane/screenshots", APP_STORE[locale] ?? locale),
+      prefix: `${device}-`,
+      format: FORMATS[device],
+    })),
+  ].filter(({ from }) => existsSync(from));
 
-  for (const name of readdirSync(join(raw, locale)).filter((file) => file.endsWith(".png")).sort()) {
-    const screen = name.slice(0, -4).replace(/^\d\d-/, "");
+  for (const { from, to, prefix, format } of sets) {
+    mkdirSync(to, { recursive: true });
 
-    if (!captions[screen]) {
-      throw new Error(`No caption "${screen}" in ${locale}.json`);
+    for (const name of readdirSync(from).filter((file) => file.endsWith(".png")).sort()) {
+      const screen = name.slice(0, -4).replace(/^\d\d-/, "");
+
+      if (!captions[screen]) {
+        throw new Error(`No caption "${screen}" in ${locale}.json`);
+      }
+
+      const svg = join(temporary, "page.svg");
+      const png = join(temporary, "page.png");
+      const target = join(to, prefix + name.replace(/\.png$/, ".jpg"));
+
+      writeFileSync(svg, page(readFileSync(join(from, name)), captions[screen], FONTS[locale] ?? "Poppins", format));
+      execFileSync("rsvg-convert", ["--unlimited", svg, "-o", png], {
+        // The fontconfig backend, not CoreText: only it reads FONTCONFIG_FILE.
+        env: { ...process.env, FONTCONFIG_FILE: fontConfig, PANGOCAIRO_BACKEND: "fc" },
+      });
+      execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", String(format.quality), png, "--out", target], {
+        stdio: "ignore",
+      });
+      console.log(target.slice(root.length));
     }
-
-    const svg = join(temporary, "page.svg");
-    const png = join(temporary, "page.png");
-    const target = join(output, name.replace(/\.png$/, ".jpg"));
-
-    writeFileSync(svg, page(readFileSync(join(raw, locale, name)), captions[screen], FONTS[locale] ?? "Poppins"));
-    execFileSync("rsvg-convert", ["--unlimited", svg, "-o", png], {
-      // The fontconfig backend, not CoreText: only it reads FONTCONFIG_FILE.
-      env: { ...process.env, FONTCONFIG_FILE: fontConfig, PANGOCAIRO_BACKEND: "fc" },
-    });
-    execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "95", png, "--out", target], {
-      stdio: "ignore",
-    });
-    console.log(target.slice(root.length));
   }
 }
 
