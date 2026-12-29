@@ -1525,7 +1525,7 @@ const ja = {
     toolCount_one: "{{count}} ツール",
     toolCount_other: "{{count}} ツール",
     prefilledFor: "{{name}}用に事前入力済み",
-    allPets: "すべてのペット",
+    allPets: "全ペット",
     categoryToolsTitle: "{{label}}のツール",
     prefilledTapToEdit: "事前入力済み · タップして編集",
     selectPet: "ペットを選択",

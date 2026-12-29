@@ -95,10 +95,7 @@ export function ToolRow({ tool, onPress, right }: ToolRowProps): React.JSX.Eleme
           badge={tool.badge}
           variant={highlighted ? "kicker" : "pill"}
         />
-        <Text
-          style={[styles.title, highlighted ? styles.titleHighlighted : null]}
-          numberOfLines={1}
-        >
+        <Text style={[styles.title, highlighted ? styles.titleHighlighted : null]}>
           {tool.title}
         </Text>
         <Text style={styles.caption} numberOfLines={2}>

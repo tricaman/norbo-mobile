@@ -7,6 +7,7 @@ import { TabScreen } from "@/components/ui/TabScreen";
 import { SCREEN_BOTTOM_PADDING } from "@/constants/layout";
 import { useAvailableTools } from "@/hooks/useTools";
 import { petsApi } from "@/services/pets.api";
+import { scaleSize } from "@/theme/tokens";
 import type { Pet, PetCategory } from "@/types/pet.types";
 import type { ToolMetadata } from "@/types/tool.types";
 import { useQuery } from "@tanstack/react-query";
@@ -216,6 +217,9 @@ const styles = StyleSheet.create((theme) => ({
     ...theme.typography.caption,
     color: theme.colors.textTertiary,
     textTransform: "lowercase",
+    // Wraps the label, so the tool name keeps the width on narrow phones.
+    maxWidth: scaleSize(60),
+    textAlign: "right",
   },
   divider: {
     height: theme.hairline,

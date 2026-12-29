@@ -50,9 +50,7 @@ export function CategoryToolsCard({
       </View>
 
       <View style={styles.content}>
-        <Text style={styles.title} numberOfLines={1}>
-          {t("servicesHub.forYourPet", { label })}
-        </Text>
+        <Text style={styles.title}>{t("servicesHub.forYourPet", { label })}</Text>
         <Text style={styles.subtitle} numberOfLines={1}>
           {`${t("servicesHub.toolCount", { count: toolCount })} · ${t(
             "servicesHub.prefilledFor",
