@@ -10,6 +10,7 @@ import {
   matchFont,
   vec,
 } from "@shopify/react-native-skia";
+import { axisLabel } from "@/utils/axis-label";
 import React, { useMemo, useState } from "react";
 import { Platform, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
@@ -24,11 +25,8 @@ export interface LineChartPoint {
 interface LineChartProps {
   points: LineChartPoint[];
   height?: number;
-  /**
-   * Format a Y-axis tick value for display.
-   * Defaults to rounding or showing one decimal for small values.
-   */
-  formatYLabel?: (value: number) => string;
+  /** Format a Y-axis tick value, given the distance between two ticks. */
+  formatYLabel?: (value: number, step: number) => string;
   /**
    * When true the Y-axis starts at 0 instead of auto-scaling from the
    * minimum value. Useful for absolute quantities (expenses, counts).
@@ -51,16 +49,10 @@ const chartFont = matchFont({
   fontStyle: "normal",
 });
 
-function defaultFormatYLabel(value: number): string {
-  if (value >= 1000) return `${Math.round(value / 1000)}k`;
-  if (value < 10 && value !== Math.round(value)) return value.toFixed(1);
-  return Math.round(value).toString();
-}
-
 export function LineChart({
   points,
   height = 200,
-  formatYLabel = defaultFormatYLabel,
+  formatYLabel = axisLabel,
   zeroBaseline = false,
 }: LineChartProps): React.ReactElement | null {
   const { theme } = useUnistyles();
@@ -178,7 +170,7 @@ export function LineChart({
             key={`yl-${i}`}
             x={4}
             y={toY(tick) + 4}
-            text={formatYLabel(tick)}
+            text={formatYLabel(tick, yStep)}
             font={chartFont}
             color={theme.colors.textTertiary}
           />
