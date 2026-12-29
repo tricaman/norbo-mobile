@@ -98,9 +98,7 @@ export function ToolRow({ tool, onPress, right }: ToolRowProps): React.JSX.Eleme
         <Text style={[styles.title, highlighted ? styles.titleHighlighted : null]}>
           {tool.title}
         </Text>
-        <Text style={styles.caption} numberOfLines={2}>
-          {tool.description}
-        </Text>
+        <Text style={styles.caption}>{tool.description}</Text>
       </View>
       <View style={styles.rowRight}>
         {/* The badge is the badged row's right-hand meta: keeping "all pets"

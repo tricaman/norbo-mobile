@@ -64,10 +64,14 @@ export const radius = {
   pill: 100,
 } as const;
 
+/**
+ * Type scale. The titles have tall lines: with less, Android cuts the marks
+ * above Hindi and Bengali letters.
+ */
 export const typography = {
   display: { fontSize: s(34), fontWeight: "400" as const, lineHeight: s(41) },
-  title1: { fontSize: s(28), fontWeight: "500" as const, lineHeight: s(34) },
-  title2: { fontSize: s(22), fontWeight: "500" as const, lineHeight: s(28) },
+  title1: { fontSize: s(28), fontWeight: "500" as const, lineHeight: s(40) },
+  title2: { fontSize: s(22), fontWeight: "500" as const, lineHeight: s(32) },
   body: { fontSize: s(17), fontWeight: "400" as const, lineHeight: s(22) },
   subhead: { fontSize: s(15), fontWeight: "500" as const, lineHeight: s(20) },
   footnote: { fontSize: s(13), fontWeight: "400" as const, lineHeight: s(18) },
