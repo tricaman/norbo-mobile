@@ -334,6 +334,13 @@ The screenshots come from `scripts/seed-screenshot-user.mjs` (demo data on a loc
 capture per screen in `store/raw/<locale>/` and `scripts/caption-screenshots.mjs`; the captions
 are in `store/copy/<locale>.json`.
 
+**App Store screenshots:** same captions, on 6.9 inch iPhone and 13 inch iPad simulator captures in
+`store/raw/<locale>/{iphone,ipad}/`. The caption script writes `fastlane/screenshots/`, and
+`fastlane ios screenshots app_version:X.Y.Z` replaces the ones online. Apple locks them while a
+version is in review or on sale, so they go up with the next version. When the lane keeps logging
+"Server error got 500" after the uploads, stop it and check on ASC that no picture is missing and
+that each set is in order.
+
 > 🔴 **Data safety (Play) e App Privacy (ASC): controllali a ogni release che tocca
 > dipendenze, endpoint o campi persistiti.** Le risposte esatte, con l'evidenza nel codice,
 > stanno in **[`docs/PLAY-DATA-SAFETY.md`](docs/PLAY-DATA-SAFETY.md)**: non ricompilare il
