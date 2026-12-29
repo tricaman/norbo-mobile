@@ -1,3 +1,4 @@
+import { scaleSize, uiScale } from "@/theme/tokens";
 import { tracking } from "@/theme/tracking";
 import { NorboPressable } from "@/components/CustomPressable";
 import { SeasonParticles } from "@/components/season";
@@ -46,8 +47,10 @@ type PetDetailTab =
   | "weight"
   | "booklet";
 
-const HERO_HEIGHT = 280;
+const HERO_HEIGHT = scaleSize(280);
 const COLLAPSED_HERO_HEIGHT = 56;
+// On tablets the hero is far wider than tall: a centered crop cuts the heads off.
+const HERO_PHOTO_POSITION = uiScale > 1 ? { top: "20%" as const } : "center";
 // Map scroll → collapse 1:1 so the body content slides exactly with the
 // shrinking header (no parallax mismatch, no feedback loop).
 const SCROLL_THRESHOLD = HERO_HEIGHT - COLLAPSED_HERO_HEIGHT;
@@ -334,6 +337,7 @@ function PetDetailContent({ pet, petId }: { pet: Pet; petId: string }) {
                 source={{ uri: pet.photoUrl }}
                 style={{ flex: 1 }}
                 contentFit="cover"
+                contentPosition={HERO_PHOTO_POSITION}
               />
             </Animated.View>
           ) : (
@@ -635,7 +639,7 @@ const styles = StyleSheet.create((theme) => ({
   statsCard: {
     flexDirection: "row",
     alignItems: "stretch",
-    height: 72,
+    height: scaleSize(72),
     ...theme.card,
   },
   statCell: {

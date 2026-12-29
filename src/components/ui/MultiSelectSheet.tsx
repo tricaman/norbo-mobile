@@ -292,7 +292,7 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: theme.radius.pill,
     borderWidth: theme.hairline,
     alignSelf: "flex-start",
-    height: 36,
+    minHeight: 36,
   },
   triggerLabel: {
     ...theme.typography.footnote,

@@ -1,3 +1,4 @@
+import { scaleSize } from "@/theme/tokens";
 import { tracking } from "@/theme/tracking";
 import React, { useMemo } from "react";
 import { Text, View } from "react-native";
@@ -30,8 +31,8 @@ interface CategoryDonutProps {
 export function CategoryDonut({
   slices,
   total,
-  size = 140,
-  thickness = 16,
+  size = scaleSize(140),
+  thickness = scaleSize(16),
   centerLabel,
   centerValue,
 }: CategoryDonutProps): React.ReactElement {
