@@ -332,7 +332,8 @@ run `fastlane android metadata dry_run:true`, then the same without `dry_run`. I
 languages, and the long description is a link to the App Store one in `fastlane/metadata/`.
 The screenshots come from `scripts/seed-screenshot-user.mjs` (demo data on a local API), one
 capture per screen in `store/raw/<locale>/` and `scripts/caption-screenshots.mjs`; the captions
-are in `store/copy/<locale>.json`.
+are in `store/copy/<locale>.json`. Tablet captures are 1600x2560 at 320 dpi, in
+`store/raw/<locale>/tablet/`; the same images go up as 7 and 10 inch.
 
 **App Store screenshots:** same captions, on 6.9 inch iPhone and 13 inch iPad simulator captures in
 `store/raw/<locale>/{iphone,ipad}/`. The caption script writes `fastlane/screenshots/`, and

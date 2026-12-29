@@ -3,12 +3,13 @@
  *
  *   node scripts/caption-screenshots.mjs [it-IT ...]
  *
- * Reads the raw captures in `store/raw/<locale>` (Android) and in its `iphone`
- * and `ipad` folders, and the captions in `store/copy/<locale>.json`, and
- * writes the images where fastlane takes them from:
- * `fastlane/metadata-android/<locale>/images/phoneScreenshots` and
- * `fastlane/screenshots/<App Store locale>`. Without arguments it runs on every
- * locale that has captures. An output is never edited by hand.
+ * Reads the raw captures in `store/raw/<locale>` (Android phone) and in its
+ * `tablet`, `iphone` and `ipad` folders, and the captions in
+ * `store/copy/<locale>.json`, and writes the images where fastlane takes them
+ * from: `fastlane/metadata-android/<locale>/images` (the tablet ones serve as
+ * both 7 and 10 inch) and `fastlane/screenshots/<App Store locale>`. Without
+ * arguments it runs on every locale that has captures. An output is never edited
+ * by hand.
  *
  * Output is JPEG because Google Play refuses a PNG with an alpha channel, and
  * `rsvg-convert` always writes one. Requires `rsvg-convert` (`brew install
@@ -38,9 +39,14 @@ const raw = join(root, "store/raw");
 /** The light theme's `primary` and `background`, and the dark theme's `accentBorder` (`src/theme`). */
 const COLORS = { page: "#5B7553", title: "#FAF6EE", detail: "#EFD08A" };
 
-/** For each set, the pixels of the status bar, cut from a capture, the type size as a share of its width and the JPEG quality. */
+/**
+ * For each set, the pixels of the status bar, cut from a capture, the type size as a share of the page
+ * width, the JPEG quality, and the page when it is not the size of the capture: Google asks 9:16 of
+ * tablet screenshots.
+ */
 const FORMATS = {
   play: { statusBar: 63, type: 0.062, quality: 95 },
+  tablet: { statusBar: 72, type: 0.05, quality: 85, width: 1440, height: 2560 },
   iphone: { statusBar: 186, type: 0.062, quality: 85 },
   ipad: { statusBar: 64, type: 0.045, quality: 85 },
 };
@@ -93,16 +99,16 @@ const xml = (text) =>
  * @param {typeof FORMATS[keyof typeof FORMATS]} format
  */
 function page(png, [title, detail], font, format) {
-  const width = png.readUInt32BE(16);
-  const height = png.readUInt32BE(20);
-  const { statusBar, type } = format;
+  const captureWidth = png.readUInt32BE(16);
+  const captureHeight = png.readUInt32BE(20);
+  const { statusBar, type, width = captureWidth, height = captureHeight } = format;
   const size = Math.round(width * type);
   const first = Math.round(height * 0.045) + size;
   const second = first + Math.round(size * 1.25);
   const top = second + Math.round(size * 0.85);
-  const visible = height - statusBar;
-  const scale = Math.min((height - top - height * 0.03) / visible, 0.88);
-  const w = Math.round(width * scale);
+  const visible = captureHeight - statusBar;
+  const scale = Math.min((height - top - height * 0.03) / visible, (width * 0.88) / captureWidth);
+  const w = Math.round(captureWidth * scale);
   const x = Math.round((width - w) / 2);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
@@ -112,7 +118,7 @@ function page(png, [title, detail], font, format) {
 <text x="${width / 2}" y="${first}" font-weight="700" font-size="${size}" fill="${COLORS.title}">${xml(title)}</text>
 <text x="${width / 2}" y="${second}" font-weight="600" font-size="${Math.round(size * 0.86)}" fill="${COLORS.detail}">${xml(detail)}</text>
 </g>
-<image x="${x}" y="${top - Math.round(statusBar * scale)}" width="${w}" height="${Math.round(height * scale)}" preserveAspectRatio="none" clip-path="url(#screen)" href="data:image/png;base64,${png.toString("base64")}"/>
+<image x="${x}" y="${top - Math.round(statusBar * scale)}" width="${w}" height="${Math.round(captureHeight * scale)}" preserveAspectRatio="none" clip-path="url(#screen)" href="data:image/png;base64,${png.toString("base64")}"/>
 </svg>`;
 }
 
@@ -130,6 +136,12 @@ for (const locale of locales) {
       prefix: "",
       format: FORMATS.play,
     },
+    ...["sevenInch", "tenInch"].map((size) => ({
+      from: join(raw, locale, "tablet"),
+      to: join(root, "fastlane/metadata-android", locale, `images/${size}Screenshots`),
+      prefix: "",
+      format: FORMATS.tablet,
+    })),
     ...["iphone", "ipad"].map((device) => ({
       from: join(raw, locale, device),
       to: join(root, "fastlane/screenshots", APP_STORE[locale] ?? locale),
