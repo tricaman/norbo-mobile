@@ -118,7 +118,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // Fonte di verità = Play Console, non questo file. Il prossimo è il massimo
     // su TUTTI i track + 1: production 24, alpha 9, beta 7, internal 2 → 25
     // (letto via Play API il 2026-12-08).
-    versionCode: 26,
+    versionCode: 27,
     googleServicesFile: `./${firebaseDir}/google-services.json`,
     // Google Maps SDK key (tool "luoghi dog friendly") — SOLO Android: iOS usa
     // Apple Maps (PROVIDER_DEFAULT) e non richiede chiavi. ECCEZIONE alla
