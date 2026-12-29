@@ -1,5 +1,6 @@
-Novità di questa versione:
+Novità della versione 1.15:
 
 • Le spese ora usano la valuta del tuo telefono, o quella che usi già, e puoi scrivere i centesimi con la virgola.
 • Testi, date e plurali rivisti in tutte le 16 lingue. In arabo e urdu l'app si legge da destra a sinistra.
 • Corretti il link ai termini di servizio durante la registrazione e alcune icone mancanti.
+• La scala del grafico del peso ora mostra i decimali e su iPad sono stati corretti alcuni testi tagliati.

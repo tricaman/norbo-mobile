@@ -56,7 +56,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: appName,
   slug: "norbo",
-  version: "1.15.0",
+  version: "1.15.1",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   scheme: "norbo",
@@ -69,7 +69,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // dell'app prod, non questo file. Ultimo su App Store prod: 11 (1.13.0,
     // letto via ASC API il 2026-12-08). Ultimo UAT: 7 (cronologia separata,
     // non confrontare i due numeri).
-    buildNumber: "13",
+    buildNumber: "14",
     googleServicesFile: `./${firebaseDir}/GoogleService-Info.plist`,
     // Adds the `com.apple.developer.applesignin` entitlement (["Default"]) at
     // prebuild for every variant — required by the native Sign in with Apple

@@ -1,5 +1,6 @@
-Bu sürümdeki yenilikler:
+1.15 sürümündeki yenilikler:
 
 • Giderler artık telefonunun para birimini ya da zaten kullandığın para birimini kullanıyor; kuruşları virgülle veya noktayla yazabilirsin.
 • Eksik çeviriler tamamlandı ve tarihler artık Türkçe.
 • Kayıt sırasındaki hizmet şartları bağlantısı ve bazı eksik simgeler düzeltildi.
+• Ağırlık grafiğinin ölçeği artık ondalıkları gösteriyor; iPad'de kesilen bazı yazılar düzeltildi.

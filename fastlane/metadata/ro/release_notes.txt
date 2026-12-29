@@ -1,5 +1,6 @@
-Noutăți în această versiune:
+Noutăți în versiunea 1.15:
 
 • Cheltuielile folosesc acum moneda telefonului tău sau pe cea pe care o folosești deja, iar zecimalele se pot scrie cu virgulă sau cu punct.
 • Am completat traducerile lipsă și diacriticele, iar datele apar în română.
 • Am reparat linkul către termenii serviciului de la înregistrare și câteva pictograme lipsă.
+• Scala graficului de greutate afișează acum zecimale, iar pe iPad am corectat câteva texte tăiate.

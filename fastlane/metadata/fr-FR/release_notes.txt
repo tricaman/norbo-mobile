@@ -1,5 +1,6 @@
-Nouveautés de cette version :
+Nouveautés de la version 1.15 :
 
 • Les dépenses utilisent désormais la devise de votre téléphone, ou celle que vous utilisez déjà, et les centimes se saisissent avec une virgule ou un point.
 • Traductions manquantes ajoutées, et dates affichées en français.
 • Corrigés : le lien vers les conditions d'utilisation à l'inscription et quelques icônes manquantes.
+• L'échelle du graphique de poids affiche désormais les décimales et, sur iPad, quelques textes coupés ont été corrigés.

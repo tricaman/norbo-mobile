@@ -1,5 +1,6 @@
-Neu in dieser Version:
+Neu in Version 1.15:
 
 • Ausgaben stehen jetzt in der Währung deines Telefons oder in der, die du schon nutzt, und Cent kannst du mit Komma oder Punkt eingeben.
 • Fehlende Übersetzungen ergänzt, Datumsangaben stehen jetzt auf Deutsch.
 • Behoben: der Link zu den Nutzungsbedingungen bei der Anmeldung und einige fehlende Symbole.
+• Die Skala im Gewichtsdiagramm zeigt jetzt Nachkommastellen, und auf dem iPad sind einige abgeschnittene Texte behoben.

@@ -1,5 +1,6 @@
-Yang baru di versi ini:
+Yang baru di versi 1.15:
 
 • Pengeluaran kini memakai mata uang ponselmu, atau yang sudah kamu pakai, dan angka desimal bisa ditulis dengan koma atau titik.
 • Terjemahan yang belum ada sudah dilengkapi, dan tanggal kini tampil dalam bahasa Indonesia.
 • Memperbaiki tautan ketentuan layanan saat mendaftar dan beberapa ikon yang hilang.
+• Skala grafik berat kini menampilkan angka desimal, dan beberapa teks yang terpotong di iPad sudah diperbaiki.

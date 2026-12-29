@@ -1,5 +1,6 @@
-Novidades desta versão:
+Novidades da versão 1.15:
 
 • As despesas agora usam a moeda do seu celular, ou a que você já usa, e os centavos podem ser digitados com vírgula ou ponto.
 • Completamos as traduções que faltavam, e as datas aparecem em português.
 • Corrigidos o link dos termos de serviço no cadastro e alguns ícones que faltavam.
+• A escala do gráfico de peso agora mostra casas decimais e, no iPad, alguns textos cortados foram corrigidos.
